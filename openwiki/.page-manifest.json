@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/machine-readable-surfaces.md": {
+      "pageVersion": "sha256:0642b414c984e6f050d4b4dc8e41da336a1993adba820708ae3d1537f2eefb4c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "29fc7b85-ead4-4403-a217-c8a24dcf4de9",
+      "gitHead": "4b4cb574db9b677dc868af232926235ff69349e8",
+      "sourceFingerprint": "sha256:d56a820a56a4c286f7e89b456b7d60c8f7dfd186b5b3a58a50883535014d9761"
+    },
+    "/openwiki/architecture/overview.md": {
+      "pageVersion": "sha256:0def85e26448500ea086135d4eacb17b081bec36478db9bc6fc2350d8d62bb5b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "29fc7b85-ead4-4403-a217-c8a24dcf4de9",
+      "gitHead": "4b4cb574db9b677dc868af232926235ff69349e8",
+      "sourceFingerprint": "sha256:d56a820a56a4c286f7e89b456b7d60c8f7dfd186b5b3a58a50883535014d9761"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:cbb1f2b57900d2fddd08045c72ec907375d407a6da5ff45f31c690e43164a154",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "29fc7b85-ead4-4403-a217-c8a24dcf4de9",
+      "gitHead": "4b4cb574db9b677dc868af232926235ff69349e8",
+      "sourceFingerprint": "sha256:d56a820a56a4c286f7e89b456b7d60c8f7dfd186b5b3a58a50883535014d9761"
+    }
+  }
+}

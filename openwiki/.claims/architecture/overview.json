@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0def85e26448500ea086135d4eacb17b081bec36478db9bc6fc2350d8d62bb5b",
+  "claims": [
+    {
+      "id": "claim_e525ed641f6b4f35a8263a891dfa9605",
+      "statement": "psd401.ai is a Next.js 16 App Router site on React 19 with no database for content: concepts are markdown files under src/content read from the filesystem, and the only runtime backend is the Field Notes subscription flow on AWS (DynamoDB and SES).",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
+    },
+    {
+      "id": "claim_95a9f9de94a74227a52680b369fdfc3d",
+      "statement": "src/lib/site.ts defines the five permanently numbered standing sections (01 Guidance, 02 Writing, 03 Presentations, 04 Software, 05 Open Adaptive District) that the masthead renders, while the unnumbered reference library (use cases, tools, research under /practice) is kept out of SECTIONS and footer-linked; ALL_SECTIONS is the union of both.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/site.ts",
+          "version": "repo-file-v1:sha256:142f16b030efa634ba028f0e65fe89790c7c55bcffc4d7e1213ebfa51c6454a1"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd0816062bd24236b1d1b24510ae3405",
+      "statement": "A concept's canonical URL is its frontmatter resource field, not a path derived from site.ts; the sitemap, search, JSON-LD and related-content read that field, and concept pages use it as their canonical URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/writing/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:6c8651a6d705fea5fc22e9f3b3a3b8edddd39d34ceb63064acca0220d25d5341"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_1dc3d114258a4abc936429d6294a63b2",
+      "statement": "Pre-redesign URLs keep resolving through permanent redirects in next.config.js, while /tools, /articles and /use-cases intentionally have no redirects because their paths were kept; STATIC_ROUTES may list only real pages and scripts/links-audit.ts fetches every redirect and static route.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_1398e678d383455a9f16b6b36b8f90e5",
+      "statement": "Concept routes such as /writing/[slug] call the shared content loader: getConcept rejects slugs containing a slash, backslash or double dot, reads the single file for that slug, and returns null when the file is missing or fails schema validation, which renders as a 404.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/writing/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:6c8651a6d705fea5fc22e9f3b3a3b8edddd39d34ceb63064acca0220d25d5341"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_28a670eae4ca414f8034ed5b45933b1e",
+      "statement": "The content loader never treats the OKF reserved filenames index.md and log.md as concepts, and at runtime a file with unparseable or schema-invalid frontmatter is logged and dropped from listings instead of throwing; strict failure is enforced in CI by content:validate.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ad1da5343de42019ff246ccdbe04173",
+      "statement": "Loader results are wrapped in React cache, so a page and a layout that read the same content directory share one filesystem read per request.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c28e86cdc564cd5909b59732c9317eb",
+      "statement": "Requests whose Accept header asks for text/markdown without text/html are rewritten by next.config.js before routing: the home page, trust pages and concept URLs are served as markdown, unmatched markdown requests get a markdown 404 through a fallback rewrite, and browsers always send text/html so they are unaffected.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_50200b21e54d455fa30fb878e58987b3",
+      "statement": "Pages are server components by default; the 'use client' boundary is limited to interactive pieces (Masthead, ThemeToggle, SubscribeForm, ContentIndex, MarkdownContent, FieldNotesAction, OadCopyButtons) and the root providers.tsx, which supplies next-themes with the data-theme attribute that drives dark mode.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/providers.tsx",
+          "version": "repo-file-v1:sha256:663d663723074f792f0c3861012a30e772c2d60705aae26f48ba5d0248c27e34"
+        },
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx",
+          "version": "repo-file-v1:sha256:9cb3ca8a8d8ab46699e8c9bcdddc484187e3f2d0bda5192bdedee8ba47dff218"
+        },
+        {
+          "resource": "repo://src/components/ds/Masthead.tsx",
+          "version": "repo-file-v1:sha256:fbf532e3d1c4aa00755f5fe69386d74686264e2d206331d3800bbe60abbd090e"
+        },
+        {
+          "resource": "repo://src/components/ds/forms.tsx",
+          "version": "repo-file-v1:sha256:af851e5b120c5477bf940261e6047224f768dcb0c1a88703e918d4e5b7d1bcd2"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfce802f0d7d457583025dc2927c742a",
+      "statement": "Each page wrapper sets one data-section value that the design tokens map to --sec, with practice mapped to the ink colour rather than a section colour; the homepage is the only page that sets several section bands.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx",
+          "version": "repo-file-v1:sha256:ee5cd40b0a8b9319455a4328ee4c4529a031439aa3af4d7f489023ada28fe3f1"
+        },
+        {
+          "resource": "repo://src/components/TrustPage.tsx",
+          "version": "repo-file-v1:sha256:82b464cdea159673674f874793c44b1c592023f4f2a611d4c81dd0c482add077"
+        },
+        {
+          "resource": "repo://src/styles/tokens/colors.css",
+          "version": "repo-file-v1:sha256:95cb10c8c5de08cd06bd7a9111272f288dd9839d94605a24f57e1103e4f1864a"
+        }
+      ]
+    },
+    {
+      "id": "claim_13621ad1830c46f2ae5cbd4e1a5cf76b",
+      "statement": "The root layout self-hosts four next/font families and loads Google Analytics with lazyOnload, so the privacy page must describe that analytics behaviour.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx",
+          "version": "repo-file-v1:sha256:da1022fffe20ed8026c33fd6bf277cb197927350c9cc004b7c711e66796eba30"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a958ac2d74541b48672385e5873fbb1",
+      "statement": "Site counts are computed from the content bundle by getCounts, and calendar dates are parsed as UTC so they do not shift by a day in the server's local timezone.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx",
+          "version": "repo-file-v1:sha256:ee5cd40b0a8b9319455a4328ee4c4529a031439aa3af4d7f489023ada28fe3f1"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        },
+        {
+          "resource": "repo://src/lib/format.ts",
+          "version": "repo-file-v1:sha256:0a3509bec326d920c3eb24817ba5de45b4ceb37a2aac6c7bafdaad6785581beb"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bab9048f19043279779a4a613d15d97",
+      "statement": "Open Adaptive District documents are rendered twice from the same HTML: at /open-adaptive-district/<slug> inside site chrome and at the printable /openadaptivedistrict/<file> URLs, which are generated from the same loader data with dynamicParams disabled.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/openadaptivedistrict/%5Bfile%5D/route.ts",
+          "version": "repo-file-v1:sha256:2f87c484ee45aad8f9debaa2cb85d047632677efc076c2b2836c8dad7ef860dd"
+        },
+        {
+          "resource": "repo://src/lib/oad.ts",
+          "version": "repo-file-v1:sha256:1bf3609f71f2f00324b8f31bf1fbb21508528d9fd190809f6a3cd79cbf32e81b"
+        }
+      ]
+    },
+    {
+      "id": "claim_96c6bec8807b4cd68e9606b5849c1cd0",
+      "statement": "Trust pages about, contact and privacy keep one markdown body in src/lib/trust-pages.ts that serves both the HTML route and the Accept text/markdown response, so the two representations cannot drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        },
+        {
+          "resource": "repo://src/lib/trust-pages.ts",
+          "version": "repo-file-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f"
+        }
+      ]
+    },
+    {
+      "id": "claim_edb4f156d43f47db98278875a814c936",
+      "statement": "The repository has no unit-test files; route-level verification is performed by scripts, including content validation, links:audit for every static route and redirect, and agent:audit for markdown negotiation, 404s and trust pages.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+        },
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:52.442Z"
+  }
+}
