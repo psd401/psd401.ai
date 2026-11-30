@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0642b414c984e6f050d4b4dc8e41da336a1993adba820708ae3d1537f2eefb4c",
+  "claims": [
+    {
+      "id": "claim_f75714966d1f4ec9af64faeac8acb266",
+      "statement": "llms.txt is an index: it lists each indexable document as a title, URL and one-line description grouped by the ORDER headings, with counts from getCounts, and never inlines document bodies; full text is served separately by llms-full.txt.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/llms-full.txt/route.ts",
+          "version": "repo-file-v1:sha256:a6ba6c059f6e1faea102d8aa0fce72514c95aec1146eea0a712a4a7c570523f7"
+        },
+        {
+          "resource": "repo://src/app/llms.txt/route.ts",
+          "version": "repo-file-v1:sha256:12917cd2d57aee2b1013cfcdb16b89a05d5deb0365bd3e8bd066809e204699ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_f12adc48a8624c8cab6569a2911d207e",
+      "statement": "llms.txt and llms-full.txt exclude draft documents, because both build their lists from indexable(getAllConcepts()); llms-full.txt prefixes each document with a small metadata header (title, type, url, date, tags).",
+      "evidence": [
+        {
+          "resource": "repo://src/app/llms-full.txt/route.ts",
+          "version": "repo-file-v1:sha256:a6ba6c059f6e1faea102d8aa0fce72514c95aec1146eea0a712a4a7c570523f7"
+        },
+        {
+          "resource": "repo://src/app/llms.txt/route.ts",
+          "version": "repo-file-v1:sha256:12917cd2d57aee2b1013cfcdb16b89a05d5deb0365bd3e8bd066809e204699ef"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c11f9c45685a44748cb2dc1285446752",
+      "statement": "The sitemap is generated from content: its entries are STATIC_ROUTES, the use-case category pages from getCategories, and the canonical resource URL of every indexable concept, with the newest indexable concept date used as lastmod for static routes; Open Adaptive District printable /openadaptivedistrict copies are excluded in favor of their canonical in-site routes.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/sitemap.xml/route.ts",
+          "version": "repo-file-v1:sha256:27006e337b244a72bcb90218c2629c09edfb415f04c96cb67c45953072cfa653"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0a5d3e72dd644d5958448b128841dbc",
+      "statement": "STATIC_ROUTES in all-content.ts is a hand-maintained literal array built from SECTIONS hrefs and PRACTICE_HUB plus fixed paths (/, /use-cases, /tools, /articles, /about, /contact, /privacy) with hand-written priority and changefreq; no build-time check verifies that its paths exist, and scripts/links-audit.ts does not read it.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_327e639bce54452d8b44b85500767d3e",
+      "statement": "/api/content.json returns a structured manifest of every concept from getAllConcepts with type, title, description, url, a markdown pointer, date, tags, status and section but no bodies; it applies no draft filter, so draft entries appear with status draft, and CORS is open.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/content.json/route.ts",
+          "version": "repo-file-v1:sha256:1d03f866c4c30be27335670ebd2505130cef8ec15702117dc9f43d88be54119b"
+        }
+      ]
+    },
+    {
+      "id": "claim_66ff62baf9d24b90bc0ece9849adf6f1",
+      "statement": "/feed.xml is an RSS 2.0 feed over the newest 50 indexable concepts across all content types, each item's category set to its section name followed by its tags.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/feed.xml/route.ts",
+          "version": "repo-file-v1:sha256:1929cd37830bbf9155b8207a3b4b6f3520fe3e9d26c9d3029e2338afcdf7817d"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea6497e7e6f4469ea3439af66c01370b",
+      "statement": "Markdown negotiation is gated by WANTS_MARKDOWN in next.config.js, a header rule matching an Accept value that contains text/markdown and not text/html, so browser requests (which send text/html) never match and continue to receive HTML from the same URL.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b02b4a3b8bd4ce38152d3e8f6ca5074",
+      "statement": "The .md rewrites for /<dir>/<slug>.md and /use-cases/<category>/<slug>.md are placed in beforeFiles ahead of the negotiation rules, so a .md slug is not read as a plain slug by the Accept-based rules.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_098d50800b9f4923ae1b1641f1989600",
+      "statement": "markdownResponse in agent-markdown.ts returns text/markdown with Vary Accept, Cache-Control s-maxage=3600 with stale-while-revalidate=86400, and Access-Control-Allow-Origin set to *.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/agent-markdown.ts",
+          "version": "repo-file-v1:sha256:f48b7acf2ee5456378495029dcc51c0a903d6c5327aa61713c969eb7fd89841a"
+        }
+      ]
+    },
+    {
+      "id": "claim_d550d23dc49348b49e50e06c8fd16bac",
+      "statement": "The /markdown/[page] route serves home markdown, the trust page markdown bodies for about, contact and privacy, and a 404 markdown body for not-found; the fallback rewrite in next.config.js sends only negotiated requests that would otherwise 404 to /markdown/not-found, so agents get an agent-readable 404 while browsers receive the normal HTML 404.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        },
+        {
+          "resource": "repo://src/app/not-found.tsx",
+          "version": "repo-file-v1:sha256:00461ebbff044a254f5dd4b873195c6c74e18e27bc225b11cca5764ba7e1f45d"
+        },
+        {
+          "resource": "repo://src/lib/agent-markdown.ts",
+          "version": "repo-file-v1:sha256:f48b7acf2ee5456378495029dcc51c0a903d6c5327aa61713c969eb7fd89841a"
+        }
+      ]
+    },
+    {
+      "id": "claim_e00af02fbe1342fbbda7af9c13992653",
+      "statement": "The /about, /contact and /privacy trust pages share one markdown body defined in trust-pages.ts, which both the HTML page and the markdown negotiation response render, so the two representations cannot drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/trust-pages.ts",
+          "version": "repo-file-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9209640733145aba8090aa7ddfc5849",
+      "statement": "The raw-bundle catch-all route src/app/okf/[...path]/route.ts that the /okf/... rewrites target is not present in the checked-out working tree (src/app/okf contains only page.tsx), so the raw markdown surface and its guards cannot be verified from this checkout.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_8647f3f9724e4a6cb0ca8c532111cdcc",
+      "statement": "/robots.txt is served from src/app/api/robots/route.ts through an afterFiles rewrite; it allows * and a named list of AI crawlers, repeats Disallow /search in each named group, and points at llms.txt, llms-full.txt, the OKF bundle and the content API.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/api/robots/route.ts",
+          "version": "repo-file-v1:sha256:35fd046534ba66b62508377991d5754625c69a23a06ea9339e7440abf6266d8a"
+        }
+      ]
+    },
+    {
+      "id": "claim_129d8d68da6741da8049e52dfbae1656",
+      "statement": "The redirects array in next.config.js issues 308 permanent redirects for pre-redesign URLs (/blog, /policies, /aistudio, /openadaptivedistrict and its index.html, and the archived action-plan URL); /tools, /articles and /use-cases are deliberately not redirected, and no wildcard is used under /openadaptivedistrict so printable pages and the first-draft archive keep resolving.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c0dc1eb24024ba2b537ea7336f8a2a0",
+      "statement": "scripts/links-audit.ts rebuilds pre-redesign URLs from the pinned git baseline commit e776864, refuses to run if required content directories are absent from that ref, and passes a redirect only when it resolves to a 200.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc053f5fc6c94a07b25baf51ea1228e4",
+      "statement": "scripts/agent-audit.ts exercises the agent surfaces over real HTTP: Accept text/markdown responses with Vary Accept, markdown parity with each concept's .md source, browser HTML responses, markdown and HTML 404s, homepage metadata and JSON-LD, trust pages in both shapes and in the sitemap, and the existing machine surfaces including /okf/index.md.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed7028c90bfc445c83ce51a9f9ac2829",
+      "statement": "Draft handling is not uniform: only draft software product pages set robots noindex, while drafts are dropped from the sitemap, llms.txt, llms-full.txt and feed, and api/content.json still lists them with their status field.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/content.json/route.ts",
+          "version": "repo-file-v1:sha256:1d03f866c4c30be27335670ebd2505130cef8ec15702117dc9f43d88be54119b"
+        },
+        {
+          "resource": "repo://src/app/software/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:15f8dcd66247189eba687cf47ec7c52668274dd7552b867b84d6994bb6cf7b0d"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_8278cac901db492597720d9606e8781d",
+      "statement": "All machine surfaces read concepts through getAllConcepts, which aggregates getConcepts per directory; getConcepts excludes the reserved OKF filenames index.md and log.md, so bundle index files never appear as documents on any machine surface.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:18:52.442Z"
+  }
+}

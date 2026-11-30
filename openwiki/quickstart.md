@@ -1,19 +1,68 @@
 ---
 type: Guide
 title: psd401.ai OpenWiki quickstart
-description: Entry point to the psd401.ai knowledge base. Overview of the Peninsula School District AI site (Next.js 16, OKF content bundle, Field Notes newsletter), a task-routing table to source files, symbols, checks and validation commands, and links to every wiki page.
-tags: [quickstart, navigation, psd401, nextjs, okf]
+description: Entry point and task-routing map for the psd401.ai repository (Peninsula School District's AI site). Covers the Next.js 16 site, the OKF content bundle, Field Notes, trust pages, the testing and audit surface, and which wiki page, entry point and check to use for each kind of change.
+tags: [quickstart, navigation, psd401, nextjs, okf, testing, trust-pages, field-notes]
 openwiki:
   roles: [repository]
   change_kinds: [navigation]
-  source_paths: [README.md, AGENTS.md, package.json]
+  source_paths: [README.md, AGENTS.md, CLAUDE.md, package.json, docs/ARCHITECTURE.md, openwiki/index.md]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:18:52.442Z
+sources:
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-7eb3baf3e9deaac32df9d548
+    resource: repo://amplify.yml
+  - id: openwiki-source-4bc425e7f1981c364cf98e11
+    resource: repo://next.config.js
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-265e89d4576ce88967227792
+    resource: repo://scripts/agent-audit.ts
+  - id: openwiki-source-99968ca2db041c219bc34b7d
+    resource: repo://scripts/content-validate.ts
+  - id: openwiki-source-e2af09e97f4d33122a635149
+    resource: repo://scripts/field-notes-selftest.ts
+  - id: openwiki-source-0cb4486e618e3343746c13d5
+    resource: repo://scripts/field-notes-send.ts
+  - id: openwiki-source-3afed8861dcfde25369bd3e5
+    resource: repo://scripts/links-audit.ts
+  - id: openwiki-source-1e5d3eed97a6af672bdaec5b
+    resource: repo://scripts/okf-build.ts
+  - id: openwiki-source-8d46e58add4326fa55236087
+    resource: repo://src/app/layout.tsx
+  - id: openwiki-source-7e5ed59b199e4f45df56568d
+    resource: repo://src/app/markdown/%5Bpage%5D/route.ts
+  - id: openwiki-source-d2cbd855c55eb93b5660937f
+    resource: repo://src/app/okf/page.tsx
+  - id: openwiki-source-b017d3405ac0463fc79ec577
+    resource: repo://src/content/index.md
+  - id: openwiki-source-3550d83f65ab2a31db913950
+    resource: repo://src/content/log.md
+  - id: openwiki-source-4c4ce3729a4d0e09e1daef16
+    resource: repo://src/lib/content.ts
+  - id: openwiki-source-bfd547ed68ec1a9c959f822f
+    resource: repo://src/lib/okf.ts
+  - id: openwiki-source-d06fe61b0ad532cf8722c738
+    resource: repo://src/lib/site.ts
+  - id: openwiki-source-e3fdcf900fa6f7a1bbaada46
+    resource: repo://src/lib/subscribe.ts
+  - id: openwiki-source-594bbe8266b7b5dc1dacb434
+    resource: repo://src/lib/trust-pages.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:18:52.442Z" }
 ---
 
 # psd401.ai wiki quickstart
 
 psd401.ai is Peninsula School District's public record of its AI work: guidance, writing, presentations, software, the Open Adaptive District protocol, plus a reference library of use cases, reviewed tools and research. It is a **Next.js 16 App Router / React 19 / TypeScript strict / Tailwind v4** site with no component library, deployed on AWS Amplify. Its distinctive design choice is that `src/content/` is simultaneously the site's source and an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf) v0.2 bundle, so human pages and machine surfaces (`llms.txt`, `/okf`, `Accept: text/markdown`, `/api/content.json`) come from the same files. Content is licensed CC BY-NC-SA 4.0.
 
-There is no unit-test runner. The repo's tests are `bun run content:validate`, `bun run field-notes:selftest`, type-check/lint/build, and two HTTP audits (`links:audit`, `agent:audit`). The working contract for agents is [AGENTS.md](../AGENTS.md); `CLAUDE.md` adds the command list and architecture notes.
+The repository has no unit-test runner. Its verification surface is the content gate (`bun run content:validate`), the Field Notes consent-flow self-test (`bun run field-notes:selftest`), type-check, lint and build, plus two HTTP audits against a running server (`bun run links:audit` and `bun run agent:audit`). The working contract for agents is [AGENTS.md](../AGENTS.md); `CLAUDE.md` adds the command list and architecture notes.
+
+This `openwiki/` folder is generated. Do not hand-edit it: change the source or docs and let the OpenWiki update workflow regenerate the pages. Each folder's `index.md` (starting with [index.md](index.md) at the top) is generated too, and provides the folder navigation.
 
 ## Pages
 
@@ -24,38 +73,67 @@ There is no unit-test runner. The repo's tests are `bun run content:validate`, `
 | Architecture | [Machine-readable surfaces](architecture/machine-readable-surfaces.md) | llms.txt, /okf, markdown negotiation, sitemap, redirects |
 | Architecture | [Open Adaptive District](architecture/open-adaptive-district.md) | Dual rendering of protocol documents, two stylesheets |
 | Architecture | [Site UI](architecture/site-ui.md) | Design system, section colours, JSON-LD, search, related content |
+<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+| Architecture | [Trust pages](architecture/trust-pages.md) | About, contact and privacy from one markdown source; privacy text tied to data collection |
 | Workflow | [Publishing content](workflows/publishing-content.md) | Scaffold, validate, publish, house style |
 | Integration | [Field Notes newsletter](integrations/field-notes-newsletter.md) | Double opt-in on DynamoDB and SES, issue sending |
+<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+| Testing | [Validation, tests and audits](testing/validation-and-audits.md) | What each check covers and does not cover, and which one to run |
 | Operations | [CI and deploy](operations/ci-and-deploy.md) | GitHub Actions, Amplify, bun, audits, automation |
 
 ## Task routing
 
-Run commands from the repo root. "Fast" checks are the default; items marked conditional are slower and only needed for the stated reason.
+Run commands from the repo root. Every `bun run` command below is defined in `package.json`. The "minimal validation" column is the least that proves the change; the rule list at the end sets the rest.
 
 | Change area / intent | Wiki page | Entry points | Key symbols | Focused check | Minimal validation |
 | --- | --- | --- | --- | --- | --- |
-| Add or edit a post, policy, talk, tool, use case | [Publishing](workflows/publishing-content.md) | `scripts/content-new.ts`, `src/content/<dir>/` | `SCHEMAS`, `DIR_FOR_TYPE` | `scripts/content-validate.ts` | `bun run okf:build && bun run content:validate` |
-| Add a frontmatter field or content type | [Content bundle](architecture/content-bundle.md) | `src/lib/schemas.ts`, `src/lib/okf.ts`, `src/lib/site.ts` | `okfBase`, `OKF_TYPES`, `DIR_TO_TYPE`, `DIR_TO_URL`, `SECTIONS` | `content:validate` | `bun run content:validate && bun run type-check` (conditional `bun run build` if routes added) |
-| Change how pages read content, counts, search or related links | [Content bundle](architecture/content-bundle.md), [Site UI](architecture/site-ui.md) | `src/lib/content.ts`, `search.ts`, `related.ts`, `all-content.ts` | `getConcepts`, `getCounts`, `searchContent`, `getRelated`, `getAllConcepts` | `content:validate` (no unit tests) | `bun run type-check` |
-| Change llms.txt, sitemap, feed, content.json, `.md` rewrites, Accept negotiation | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js`, `src/lib/agent-markdown.ts`, `src/app/llms.txt/route.ts`, `src/app/okf/[...path]/route.ts` | `WANTS_MARKDOWN`, `markdownResponse`, `STATIC_ROUTES`, `indexable` | `scripts/agent-audit.ts` | `bun run type-check`; conditional `bun run build && bun run start` then `bun run agent:audit` |
-| Add or move a public URL / redirect | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js` `redirects`, `STATIC_ROUTES` | `redirects` | `scripts/links-audit.ts` | conditional: `bun run build && bun run start` then `bun run links:audit` |
-| Edit an Open Adaptive District document or its rendering | [OAD](architecture/open-adaptive-district.md) | `src/lib/oad.ts`, `src/content/open-adaptive-district/`, `public/openadaptivedistrict/oad.css`, `src/styles/ds.css` | `getOadDocs`, `renderOadHtml`, `getOadPrintable`, `protocolSchema` | `content:validate`; `links:audit` for `printable` changes | `bun run content:validate` |
+| Add or edit a post, policy, talk, tool, use case | [Publishing](workflows/publishing-content.md) | `scripts/content-new.ts`, `src/content/<dir>/` | `SCHEMAS`, `DIR_TO_TYPE` | `scripts/content-validate.ts` | `bun run okf:build && bun run content:validate` |
+| Add a frontmatter field or content type | [Content bundle](architecture/content-bundle.md) | `src/lib/schemas.ts`, `src/lib/okf.ts`, `src/lib/site.ts` | `okfBase`, `OKF_TYPES`, `DIR_TO_TYPE`, `DIR_TO_URL`, `SECTIONS` | `content:validate` | `bun run okf:build && bun run content:validate && bun run type-check` (add `bun run build` if routes were added) |
+| Change how pages read content, counts, search or related links | [Content bundle](architecture/content-bundle.md), [Site UI](architecture/site-ui.md) | `src/lib/content.ts`, `src/lib/search.ts`, `src/lib/related.ts`, `src/lib/all-content.ts` | `getConcepts`, `getCounts`, `searchContent`, `getRelated`, `getAllConcepts` | `content:validate` (no unit tests) | `bun run type-check` |
+| Change llms.txt, sitemap, feed, content.json, `.md` rewrites, Accept negotiation | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js`, `src/lib/agent-markdown.ts`, `src/app/markdown/[page]/route.ts`, `src/app/llms.txt/route.ts`, `src/app/api/content.json/route.ts` | `markdownResponse`, `STATIC_ROUTES`, `indexable` | `scripts/agent-audit.ts` | `bun run type-check`; conditional `bun run build && bun run start`, then `bun run agent:audit` |
+| Add or move a public URL / redirect | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js` `redirects`, `src/lib/all-content.ts` (`STATIC_ROUTES`) | `STATIC_ROUTES` | `scripts/links-audit.ts` | conditional: `bun run build && bun run start`, then `bun run links:audit` |
+<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+| Change a trust page (`/about`, `/contact`, `/privacy`) or the data it describes | [Trust pages](architecture/trust-pages.md) | `src/lib/trust-pages.ts`, `src/components/TrustPage.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/privacy/page.tsx` | `TRUST_PAGES`, `isTrustPageKey`, `trustPageMarkdown` | `scripts/agent-audit.ts` (trust pages in both shapes and in the sitemap) | `bun run type-check`; conditional `bun run agent:audit`. If data collection changed, update the privacy text in the same change |
+| Edit an Open Adaptive District document or its rendering | [OAD](architecture/open-adaptive-district.md) | `src/lib/oad.ts`, `src/content/open-adaptive-district/`, `public/openadaptivedistrict/oad.css`, `src/styles/ds.css`, `src/app/openadaptivedistrict/[file]/route.ts` | `getOadDocs`, `getOadPrintable`, `renderOadHtml`, `protocolSchema` | `content:validate`; `links:audit` when `printable` values or the five legacy OAD artefact URLs change | `bun run content:validate` |
 | UI component, styling, section colour, JSON-LD | [Site UI](architecture/site-ui.md) | `src/components/ds/`, `src/styles/ds.css`, `src/styles/tokens/`, `src/components/JsonLd.tsx` | `data-section`, `var(--sec)`, `createBlogPostingSchema` | none dedicated | `bun run type-check && bun run lint` |
-| Newsletter sign-up, confirm, unsubscribe, sending | [Field Notes](integrations/field-notes-newsletter.md) | `src/lib/field-notes/core.ts`, `src/lib/subscribe.ts`, `src/app/api/subscribe/route.ts`, `scripts/field-notes-send.ts` | `subscribe`, `confirm`, `unsubscribe`, `sendIssue`, `DynamoStore` | `scripts/field-notes-selftest.ts` | `bun run field-notes:selftest` |
-| AWS table, IAM policies, env vars for Field Notes | [Field Notes](integrations/field-notes-newsletter.md), [CI and deploy](operations/ci-and-deploy.md) | `infra/field-notes.yaml`, `docs/field-notes.md`, `amplify.yml` | `SID_INDEX`, `isSubscribeConfigured` | selftest does not cover AWS | manual check in AWS (docs/field-notes.md step 6) |
-| CI, Node or Bun version, hooks, Dependabot, deploy | [CI and deploy](operations/ci-and-deploy.md) | `.github/workflows/`, `amplify.yml`, `.husky/pre-commit` | n/a | n/a | review the workflow diff; PR CI is the real check |
+| Newsletter sign-up, confirm, unsubscribe, sending | [Field Notes](integrations/field-notes-newsletter.md) | `src/lib/field-notes/core.ts`, `src/lib/subscribe.ts`, `src/app/api/subscribe/route.ts`, `src/app/api/field-notes/confirm/route.ts`, `src/app/api/field-notes/unsubscribe/route.ts`, `scripts/field-notes-send.ts` | `subscribe`, `confirm`, `unsubscribe`, `sendIssue`, `DynamoStore` | `scripts/field-notes-selftest.ts` | `bun run field-notes:selftest` |
+| AWS table, IAM policies, env vars for Field Notes | [Field Notes](integrations/field-notes-newsletter.md), [CI and deploy](operations/ci-and-deploy.md) | `infra/field-notes.yaml`, `docs/field-notes.md`, `amplify.yml`, `src/lib/field-notes/aws.ts` | `SID_INDEX`, `DynamoStore`, `SesMailer` | the self-test does not cover AWS | manual check in AWS, following `docs/field-notes.md` |
+<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+| Which check proves a change, or what a check misses | [Validation, tests and audits](testing/validation-and-audits.md) | `scripts/content-validate.ts`, `scripts/field-notes-selftest.ts`, `scripts/links-audit.ts`, `scripts/agent-audit.ts` | `assertBaseline`, `BASELINE` | n/a | n/a |
+| CI, Node or Bun version, hooks, Dependabot, deploy | [CI and deploy](operations/ci-and-deploy.md) | `.github/workflows/ci.yml`, `amplify.yml`, `.husky/pre-commit` | n/a | n/a | review the workflow diff; PR CI is the real check |
+
+Some machine routes depend on a catch-all raw-bundle route, `src/app/okf/[...path]/route.ts`. It is referenced by the `next.config.js` rewrites that send `/<section>/<slug>.md` and `Accept: text/markdown` requests to `/okf/...`, and by `agent:audit`, but it is not present in the working tree this page was checked against. Confirm it exists before you rely on raw-markdown responses; the [machine-readable surfaces](architecture/machine-readable-surfaces.md) page tracks the gap.
+
+## Verification before you finish
+
+Run from the repo root:
+
+```bash
+bun run content:validate && bun run type-check && bun run lint && bun run build
+```
+
+<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+If you touched routes or redirects, also run `bun run start` in one terminal, then `bun run links:audit` (every pre-redesign URL still resolves) and `bun run agent:audit` (markdown negotiation, 404s, metadata, trust pages) in another. CI runs the same gates on every pull request; `bun run agent:audit -- --base https://psd401.ai` checks production. The full list of checks, what each covers and what it leaves out is in [Validation, tests and audits](testing/validation-and-audits.md).
+
+Other commands: `bun run dev` (http://localhost:3000), `bun run lint:fix`, `bun run format` / `bun run format:check`, `bun run validate` (lint, format check and content validation together). `bun run field-notes:send -- --issue <file.md> --preview out.html` renders an issue locally. `--dry-run`, `--test <addr>` and a real send need AWS (see [docs/field-notes.md](../docs/field-notes.md)).
 
 ## Rules every change should respect
 
-- One `data-section` per page; never hard-code a section colour ([Site UI](architecture/site-ui.md)).
-- Never invent a number: counts come from `getCounts()`; "what flopped" is first-class content.
-- URLs never change: no slug renames, no tidying use-case category URLs, redirects for any moved page.
-- Read content only through `src/lib/content.ts` (reserved `index.md`/`log.md` are not concepts).
-- Do not rewrite existing bylined content bodies unless asked; house style applies to new writing and chrome.
-- Treat `openwiki/` as generated; prefer fixing source and letting the workflow regenerate.
+- **One section colour per page.** Set one `data-section` on the page wrapper and read `var(--sec)`; never hard-code a section colour. The homepage is the only exception, because it indexes all five sections ([Site UI](architecture/site-ui.md), [AGENTS.md](../AGENTS.md)).
+- **Never invent a number.** Every count is computed from `src/content/` through `getCounts()`. If a number cannot be computed, leave it out. "What flopped" is first-class content, not something to bury.
+- **URLs never change.** Do not rename a slug or tidy use-case category URLs. Every pre-redesign URL still resolves through the redirects in `next.config.js`, which `links:audit` checks. Pages that move need redirects.
+- **Read content only through `src/lib/content.ts`.** It validates against `src/lib/schemas.ts` and excludes the reserved OKF filenames `index.md` and `log.md`, which are generated and are never concepts. Reading `src/content/` with `fs` directly pulls them in as ghost entries.
+- **Do not rewrite bylined bodies.** Existing markdown bodies written by named staff or summarising others' research stay as they are unless asked. House style applies to new writing and to site chrome.
+- **Drafts are not published.** New content starts with `status: draft`, which is excluded from the sitemap, `llms.txt` and the RSS feed and carries `noindex`. Removing `status: draft` is the act of publishing ([Publishing](workflows/publishing-content.md)).
+- **Field Notes sends never run unprompted.** Preview, dry-run and test sends are safe to run; a real send to subscribers is run only when a person asks for it, and needs AWS credentials ([Field Notes](integrations/field-notes-newsletter.md)).
+<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+- **Privacy text changes with data collection.** If analytics, the Field Notes store or other collection code changes, the privacy page changes in the same change ([Trust pages](architecture/trust-pages.md)).
+- **Keep the OAD pairing intact.** `public/openadaptivedistrict/oad.css` and the `.oad-doc` / `.oad-plan` blocks in `src/styles/ds.css` change together. Never rename an OAD `printable` value, and keep the action plan body as one HTML block with no blank lines ([OAD](architecture/open-adaptive-district.md)).
+- **`openwiki/` is generated.** Fix the source or docs and let the workflow regenerate the wiki; do not hand-edit generated pages or index files.
 
 ## Backlog
 
 - `src/app/*/page.tsx` list and detail pages (per-type layouts, `ContentIndex` filters): only summarised in [Overview](architecture/overview.md) and [Site UI](architecture/site-ui.md); a per-route page-composition reference was not written.
 - `docs/image-shoot-list.md` and `public/images/` (editorial photography plan): out of scope for engineering docs.
 - `.claude/skills/peninsula-ai-design/SKILL.md` design brand detail: only referenced from [Site UI](architecture/site-ui.md), not summarised.
+- The raw-bundle route `src/app/okf/[...path]/route.ts` is missing from the working tree; see the note under the routing table.

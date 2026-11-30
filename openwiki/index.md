@@ -1,10 +1,10 @@
 ---
-okf_version: "0.1"
+okf_version: "0.2"
 ---
 
 # Files
 
-- [psd401.ai OpenWiki quickstart](quickstart.md) - Entry point to the psd401.ai knowledge base. Overview of the Peninsula School District AI site (Next.js 16, OKF content bundle, Field Notes newsletter), a task-routing table to source files, symbols, checks and validation commands, and links to every wiki page.
+- [psd401.ai OpenWiki quickstart](quickstart.md) - Entry point and task-routing map for the psd401.ai repository (Peninsula School District's AI site). Covers the Next.js 16 site, the OKF content bundle, Field Notes, trust pages, the testing and audit surface, and which wiki page, entry point and check to use for each kind of change.
 
 # Directories
 
