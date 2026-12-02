@@ -13,7 +13,7 @@ status: stable
 
 > I wondered if a place such as Stanford would already have all the magic ideas and solutions. They're working at it and starting just as we are, which feels good in a way. We are all searching for answers and the first step is to try. - Justin Towner
 
-On Tuesday, January 14, 2025, a group of 6 teachers and district staff (Abbie Kiffin, Julie Bruey, Justin Towner, Mel Benner, Natalie Boyle & Kris Hagel) visited the [Stanford AI Tinkery](https://ai-tinkery.stanford.edu/) to learn how the [Stanford Accelerator for Learning](https://acceleratelearning.stanford.edu/) is sharing insights on AI in education.
+On Tuesday, January 14, 2025, a group of 6 teachers and district staff (Abbie Kiffin, Julie Bruey, Justin Towner, Mel Benner, Natalie Boyle & the CIO) visited the [Stanford AI Tinkery](https://ai-tinkery.stanford.edu/) to learn how the [Stanford Accelerator for Learning](https://acceleratelearning.stanford.edu/) is sharing insights on AI in education.
 
 ### The AI Tinkery
 

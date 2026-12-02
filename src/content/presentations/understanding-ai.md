@@ -22,7 +22,7 @@ sources:
 
 **Understanding AI in Education: From Theory to Practice**
 
-This presentation by Kris Hagel, Executive Director of Digital Learning at Peninsula School District, provided an overview of the district's journey in integrating Artificial Intelligence (AI) into education, emphasizing a thoughtful and adaptive approach.
+This presentation by the Executive Director of Digital Learning at Peninsula School District, provided an overview of the district's journey in integrating Artificial Intelligence (AI) into education, emphasizing a thoughtful and adaptive approach.
 
 **Key Takeaways:**
 

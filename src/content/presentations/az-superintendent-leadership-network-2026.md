@@ -22,7 +22,7 @@ sources:
 
 **Developing Guidance and Guardrails In PSD**
 
-Superintendent Krestin Bahr and Chief Information Officer Kris Hagel presented this session to the AZ Superintendent Leadership Network on September 30, 2026. The talk traced how Peninsula School District's AI work grew from a small teacher cohort into district guidance, what the district learned when it looked at who had and had not been trained, how it is building its own tools to keep AI use in line with what it believes about instruction, and the Open Adaptive District.
+Superintendent Krestin Bahr and the Chief Information Officer presented this session to the AZ Superintendent Leadership Network on September 30, 2026. The talk traced how Peninsula School District's AI work grew from a small teacher cohort into district guidance, what the district learned when it looked at who had and had not been trained, how it is building its own tools to keep AI use in line with what it believes about instruction, and the Open Adaptive District.
 
 **Key Takeaways:**
 

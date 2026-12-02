@@ -23,7 +23,7 @@ sources:
 
 **Prompt Alchemy: Designing AI Assistants with Prompt Chaining**
 
-This advanced workshop, presented by Kris Hagel and James Cantonwine from the Peninsula School District, moves beyond single prompts to teach "prompt chaining"—a powerful technique for designing reliable, multi-step AI assistants and agents for complex educational tasks.
+This advanced workshop, presented by the CIO and the Director of Research and Assessment from the Peninsula School District, moves beyond single prompts to teach "prompt chaining"—a powerful technique for designing reliable, multi-step AI assistants and agents for complex educational tasks.
 
 **Key Takeaways:**
 

@@ -23,7 +23,7 @@ sources:
 
 **Integrating Artificial Intelligence with Universal Design for Learning: Enhancing Inclusive Education Through MTSS**
 
-Presented at the Model Schools Conference in 2024 by Kris Hagel and John Yellowlees from the Peninsula School District, this presentation explored the powerful synergy between Artificial Intelligence (AI) and Universal Design for Learning (UDL) within a Multi-Tiered System of Supports (MTSS) framework.
+Presented at the Model Schools Conference in 2024 by the CIO and John Yellowlees from the Peninsula School District, this presentation explored the powerful synergy between Artificial Intelligence (AI) and Universal Design for Learning (UDL) within a Multi-Tiered System of Supports (MTSS) framework.
 
 **Key Takeaways:**
 

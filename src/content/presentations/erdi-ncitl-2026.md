@@ -22,7 +22,7 @@ sources:
 
 **Agents do the work**
 
-Kris Hagel, Chief Information Officer at Peninsula School District, and Ryan Gravette, Chief Technology Officer at Boise School District, give this session at the ERDI NCITL Fall Thought Leader Symposium in Chicago on October 30, 2026. Subtitled "What district technology leaders need to understand, build and govern now," it gives district technology leaders a plain definition of an AI agent, shows how Peninsula runs agents for staff and in its IT department, sets out what districts should ask of vendors, and closes with an analysis an agent ran on the district's own laptop data.
+The Chief Information Officer at Peninsula School District, and Ryan Gravette, Chief Technology Officer at Boise School District, give this session at the ERDI NCITL Fall Thought Leader Symposium in Chicago on October 30, 2026. Subtitled "What district technology leaders need to understand, build and govern now," it gives district technology leaders a plain definition of an AI agent, shows how Peninsula runs agents for staff and in its IT department, sets out what districts should ask of vendors, and closes with an analysis an agent ran on the district's own laptop data.
 
 **Key Takeaways:**
 

@@ -23,7 +23,7 @@ sources:
 
 **Crafting Clarity: Mastering AI Prompt Engineering in Education**
 
-Presented on December 4, 2024, by Kris Hagel and James Cantonwine, this presentation focused on empowering educators with the skills to master AI prompt engineering. It covered foundational concepts, advanced prompting techniques, and strategies for creating reusable AI tools, all within the context of education.
+Presented on December 4, 2024, by the CIO and the Director of Research and Assessment, this presentation focused on empowering educators with the skills to master AI prompt engineering. It covered foundational concepts, advanced prompting techniques, and strategies for creating reusable AI tools, all within the context of education.
 
 **Key Takeaways:**
 

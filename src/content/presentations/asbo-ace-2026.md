@@ -22,7 +22,7 @@ sources:
 
 **Unlocking Efficiency: Leveraging AI in Public School District Operations**
 
-Ashley Murphy and Kris Hagel give this session at the ASBO International Annual Conference & Expo (AC&E 2026) on October 15, 2026, for school business officials. It covers privacy-first AI governance, practical prompting habits, the platform and agents Peninsula School District runs on its own AWS cloud, and a set of back-office examples: transportation routing, financial reconciliation, enrollment reporting, staff evaluations and budget dashboards.
+Ashley Murphy and the CIO give this session at the ASBO International Annual Conference & Expo (AC&E 2026) on October 15, 2026, for school business officials. It covers privacy-first AI governance, practical prompting habits, the platform and agents Peninsula School District runs on its own AWS cloud, and a set of back-office examples: transportation routing, financial reconciliation, enrollment reporting, staff evaluations and budget dashboards.
 
 **Key Takeaways:**
 

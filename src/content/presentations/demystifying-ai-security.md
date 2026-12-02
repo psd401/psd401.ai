@@ -22,7 +22,7 @@ sources:
 
 **Demystifying AI Security: Building Safe Pathways for Educational Innovation**
 
-This presentation by Kris Hagel, Chief Information Officer of the Peninsula School District, delivered in February 2025, addresses the critical topic of AI security in education, providing a framework for safe and responsible AI implementation. It aims to demystify the technical aspects of AI and offers practical guidance for educators.
+This presentation by the Chief Information Officer of the Peninsula School District, delivered in February 2025, addresses the critical topic of AI security in education, providing a framework for safe and responsible AI implementation. It aims to demystify the technical aspects of AI and offers practical guidance for educators.
 
 **Key Takeaways:**
 

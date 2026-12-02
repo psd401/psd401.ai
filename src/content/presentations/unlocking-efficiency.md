@@ -23,7 +23,7 @@ sources:
 
 **Unlocking Efficiency: Leveraging AI in Public School District Operations**
 
-This presentation, delivered on Friday, May 9, 2025, by Ashley Murphy and Kris Hagel from the Peninsula School District, focuses on how Artificial Intelligence (AI) can be used to streamline operations and enhance efficiency within public school districts.
+This presentation, delivered on Friday, May 9, 2025, by Ashley Murphy and the CIO from the Peninsula School District, focuses on how Artificial Intelligence (AI) can be used to streamline operations and enhance efficiency within public school districts.
 
 **Key Takeaways:**
 

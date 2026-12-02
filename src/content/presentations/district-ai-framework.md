@@ -23,7 +23,7 @@ sources:
 
 **From Policy to Practice: Building a District-Wide AI Framework That Works**
 
-This presentation, delivered in February 2025 by Peninsula School District (PSD) Superintendent Krestin Bahr and Chief Information Officer Kris Hagel, details the district's journey in developing and implementing a comprehensive, district-wide AI framework. The focus is on practical application, stakeholder engagement, and iterative improvement.
+This presentation, delivered in February 2025 by Peninsula School District (PSD) Superintendent Krestin Bahr and the Chief Information Officer, details the district's journey in developing and implementing a comprehensive, district-wide AI framework. The focus is on practical application, stakeholder engagement, and iterative improvement.
 
 **Key Takeaways:**
 

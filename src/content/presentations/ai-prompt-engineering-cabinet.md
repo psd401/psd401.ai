@@ -32,7 +32,7 @@ This presentation, delivered at the Peninsula School District (PSD) Cabinet Retr
   - **Cognitive Verifier Pattern:** Using AI to validate assumptions, decisions, or data, acting as a knowledgeable colleague.
   - **Few-Shot Prompting:** Providing examples to guide the AI towards desired output formats or styles.
   - **Outline Expansion Pattern:** Starting with a broad outline and using AI to progressively add details and expand on specific sections.
-- **Custom Instructions and Multi-Modality:** The presentation explored how custom instructions can personalize AI interactions (using Kris Hagel's detailed example) and how AI can process various modalities like documents and images (using Claude as an example).
+- **Custom Instructions and Multi-Modality:** The presentation explored how custom instructions can personalize AI interactions (using the CIO's detailed example) and how AI can process various modalities like documents and images (using Claude as an example).
 - **Custom GPTs for Specific Tasks:** Attendees were introduced to the concept of building custom GPTs, with examples like "How(???)Writes" for analyzing writing style and "Advisory Board 2.0" for brainstorming.
 - **Real-World Applications in PSD:** The presentation highlighted practical applications of AI within the district, including using AI for instructional coaching feedback and exploring the concept of "de-implementation" to make time for new initiatives.
 

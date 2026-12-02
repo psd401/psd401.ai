@@ -22,7 +22,7 @@ sources:
 
 **Teaching the Future: Preparing Teachers for the Transformative Impact of AI**
 
-This presentation by Kris Hagel, Chief Information Officer at Peninsula School District, outlines the district's journey in preparing teachers for the transformative impact of AI in education, highlighting their proactive approach, professional development initiatives, and lessons learned.
+This presentation by the Chief Information Officer at Peninsula School District, outlines the district's journey in preparing teachers for the transformative impact of AI in education, highlighting their proactive approach, professional development initiatives, and lessons learned.
 
 **Key Takeaways:**
 

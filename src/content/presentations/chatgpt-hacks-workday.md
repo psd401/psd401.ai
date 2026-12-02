@@ -23,7 +23,7 @@ sources:
 
 **ChatGPT Hacks to Streamline Your Workday: A Guide for School Business Managers**
 
-Presented at the WASBO 2024 Business Managers Conference by Ashley Murphy and Kris Hagel, this presentation provided practical strategies for leveraging ChatGPT to enhance efficiency and decision-making in school business operations.
+Presented at the WASBO 2024 Business Managers Conference by Ashley Murphy and the CIO, this presentation provided practical strategies for leveraging ChatGPT to enhance efficiency and decision-making in school business operations.
 
 **Key Takeaways:**
 

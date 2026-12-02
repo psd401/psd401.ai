@@ -23,7 +23,7 @@ sources:
 
 **Unlocking Efficiency: Leveraging AI in Public School District Operations**
 
-Superintendent Krestin Bahr and Chief Information Officer Kris Hagel presented this session at the AASA National Conference on Education (NCE) on February 13, 2026. The presentation walks district leaders through a practical progression of AI capabilities — from foundational prompting techniques to advanced agentic workflows — showing how Peninsula School District has moved from basic AI use to operational transformation.
+Superintendent Krestin Bahr and the Chief Information Officer presented this session at the AASA National Conference on Education (NCE) on February 13, 2026. The presentation walks district leaders through a practical progression of AI capabilities — from foundational prompting techniques to advanced agentic workflows — showing how Peninsula School District has moved from basic AI use to operational transformation.
 
 **Key Takeaways:**
 

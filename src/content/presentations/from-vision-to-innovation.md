@@ -23,7 +23,7 @@ sources:
 
 **From Vision to Innovation: Aligning District Strategic Planning with Technology Leadership**
 
-Superintendent Krestin Bahr and Director of Research & Assessment James Cantonwine presented this keynote at the School Administrators of Montana (SAM) Conference on March 23, 2026. The presentation addresses how small and rural districts can turn their size into a strategic advantage when adopting AI and emerging technology — moving beyond efficiency gains toward genuine innovation anchored to district strategic priorities.
+Superintendent Krestin Bahr and the Director of Research & Assessment presented this keynote at the School Administrators of Montana (SAM) Conference on March 23, 2026. The presentation addresses how small and rural districts can turn their size into a strategic advantage when adopting AI and emerging technology — moving beyond efficiency gains toward genuine innovation anchored to district strategic priorities.
 
 **Key Takeaways:**
 

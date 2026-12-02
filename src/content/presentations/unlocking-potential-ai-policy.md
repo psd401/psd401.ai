@@ -23,7 +23,7 @@ sources:
 
 **Unlocking Potential: AI Policy in the Peninsula School District**
 
-This presentation, delivered to the Greater Phoenix Education Management Council on October 25, 2023, by Superintendent Krestin Bahr and Executive Director of Digital Learning Kris Hagel, outlines the Peninsula School District's approach to integrating AI into education, emphasizing their strategic planning, guiding principles, and practical implementation.
+This presentation, delivered to the Greater Phoenix Education Management Council on October 25, 2023, by Superintendent Krestin Bahr and the Executive Director of Digital Learning, outlines the Peninsula School District's approach to integrating AI into education, emphasizing their strategic planning, guiding principles, and practical implementation.
 
 **Key Takeaways:**
 

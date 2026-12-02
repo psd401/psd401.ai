@@ -260,6 +260,6 @@ The agent is not the strategy. The ecosystem is the strategy. Let's go build it,
 
 ---
 
-_Kris Hagel is the Chief Information Officer at Peninsula School District in Gig Harbor, Washington._
+_The author is the Chief Information Officer at Peninsula School District in Gig Harbor, Washington._
 
 _A note on AI: the ideas, arguments, and positions in this piece are my own. I used AI to assist with grammatical editing and to generate the illustrations throughout. The thinking is mine; the polish and the artwork had help._

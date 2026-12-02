@@ -23,7 +23,7 @@ sources:
 
 **Using AI to Boost Efficiency: A Guide for Washington Treasurers**
 
-This presentation, delivered at the Washington Treasurers Association Conference on April 9, 2025, by Ashley Murphy and Kris Hagel from the Peninsula School District, focuses on leveraging Artificial Intelligence (AI) to enhance efficiency in financial and operational roles within public entities.
+This presentation, delivered at the Washington Treasurers Association Conference on April 9, 2025, by Ashley Murphy and the CIO from the Peninsula School District, focuses on leveraging Artificial Intelligence (AI) to enhance efficiency in financial and operational roles within public entities.
 
 **Key Takeaways:**
 
