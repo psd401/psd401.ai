@@ -15,11 +15,11 @@ In Karen Kennedy Floyd’s English classroom at Gig Harbor High School (GHHS), t
 
 ### Putting Multilingual Students on Center Stage
 
-When Sofia K., a student at GHHS, was assigned to a team for a class TED Talk presentation, Floyd faced a challenge — she knew Sofia had the knowledge and creativity to contribute, but she didn’t speak English. Rather than letting language be an immovable obstacle, Floyd turned to HeyGen, an AI-powered avatar tool.
+When a student at GHHS was assigned to a team for a class TED Talk presentation, Floyd faced a challenge — she knew the student had the knowledge and creativity to contribute, but she didn’t speak English. Rather than letting language be an immovable obstacle, Floyd turned to HeyGen, an AI-powered avatar tool.
 
 “She did all the research, she made all the slides,” Floyd said. “Her avatar was up there on the big screen, speaking in English, doing her presentation. It gave her a voice in the classroom.”
 
-Sofia took an active role in the project. Her breakthrough came when Floyd and Sofia used HeyGen to create custom video avatars that copy their likeness and are able to translate their speech.
+The student took an active role in the project. Her breakthrough came when Floyd and the student used HeyGen to create custom video avatars that copy their likeness and are able to translate their speech.
 
 The success of the TED talk presentation inspired Floyd to expand the use of HeyGen AI for daily classroom communication. She now creates short instructional videos that can be translated into multiple languages, ensuring all of her students understand the material.
 
