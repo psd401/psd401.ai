@@ -11,13 +11,13 @@ openwiki:
   test_paths: [scripts/agent-audit.ts, scripts/links-audit.ts]
   invariants:
     - Every URL that existed before the 2026 redesign must still resolve.
-    - Markdown responses carry Vary Accept; browsers (which send text/html) never match the negotiation rules.
+    - Negotiated markdown responses from markdownResponse carry Vary Accept; browsers (which send text/html) never match the negotiation rules. The fixed llms.txt and llms-full.txt responses set no Vary header.
     - llms.txt stays an index and never inlines bodies.
     - Draft concepts are excluded from sitemap, llms.txt, llms-full.txt and feed; api/content.json lists them with their status field, and only draft software product pages carry noindex.
   validation_commands: ['bun run links:audit', 'bun run agent:audit']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:18:52.442Z
+    at: 2026-12-14T08:20:01.091Z
 sources:
   - id: openwiki-source-4bc425e7f1981c364cf98e11
     resource: repo://next.config.js
@@ -55,12 +55,11 @@ sources:
     resource: repo://src/lib/okf.ts
   - id: openwiki-source-594bbe8266b7b5dc1dacb434
     resource: repo://src/lib/trust-pages.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:18:52.442Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
 ---
 
 # Machine-readable surfaces
 
-<!-- openwiki: broken internal link [trust-pages.md] file "trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 The site's stated purpose is to be read by other districts and their agents, so these surfaces are product features, not add-ons ([AGENTS.md](../../AGENTS.md) says to keep them working). They all derive from the single concept loader described in [the content bundle](content-bundle.md). `src/lib/all-content.ts` (`getAllConcepts`) gives the machine routes one shared flat view so they cannot drift, which is how the old sitemap came to advertise non-existent `/about` and `/contact`. Those two routes now exist as trust pages (see [trust pages](trust-pages.md)).
 
 | Surface | Implementation | Notes |
@@ -77,7 +76,7 @@ The site's stated purpose is to be read by other districts and their agents, so 
 
 ## Gap: the raw bundle route is missing from the checked-out tree
 
-`src/app/okf/` contains only `page.tsx` in the working tree reviewed for this page. The catch-all route `src/app/okf/[...path]/route.ts` is listed in the git index, but no file exists at that path here. The `/<section>/<slug>.md` and `Accept: text/markdown` rewrites in `next.config.js` send requests to `/okf/...`, and `scripts/agent-audit.ts` requests `/okf/index.md`, so those paths depend on that route. Its guards and caching cannot be verified from this checkout. Confirm the file exists before relying on raw-markdown responses, and re-check this section when it is restored.
+`src/app/okf/` contains only `page.tsx` in the working tree reviewed for this page; a directory listing of `src/app/okf` returns `page.tsx` alone. The catch-all route `src/app/okf/[...path]/route.ts` is listed in the git index (`.git/index`), but no file exists at that path here, and no other source file refers to it. Re-checked against the current `next.config.js`, which still has the `/okf/...` destinations in the rewrite table above. The `/<section>/<slug>.md` and `Accept: text/markdown` rewrites in `next.config.js` send requests to `/okf/...`, and `scripts/agent-audit.ts` requests `/okf/index.md`, so those paths depend on that route. Its guards and caching cannot be verified from this checkout. Confirm the file exists before relying on raw-markdown responses, and re-check this section when it is restored.
 
 ## llms.txt is an index; llms-full.txt is the corpus
 
@@ -93,7 +92,24 @@ Counts are computed with `getCounts()`, not typed in. Drafts are removed by `ind
 2. **Use-case categories**: `getCategories()` supplies `/use-cases/<category>` entries.
 3. **Concepts**: `indexable(getAllConcepts())` supplies each concept's canonical `resource` URL, with its `date` as `lastmod`. Open Adaptive District documents are listed only under their `/open-adaptive-district/<slug>` routes. The printable `/openadaptivedistrict/*.html` copies are excluded, because they canonicalize to the in-site page.
 
-Static entries receive the newest indexable concept date as their `lastmod`. The sitemap therefore changes whenever content changes, with no hand-maintained dates. The sitemap cannot list a URL that is not in content or `STATIC_ROUTES`, and a `STATIC_ROUTES` entry is only as good as the person who added it. `scripts/links-audit.ts` does not read `STATIC_ROUTES`; its URL list is hard-coded (see the redirect contract below). `scripts/agent-audit.ts` checks only that the three trust pages appear in the sitemap.
+Static entries receive the newest indexable concept date as their `lastmod`. The sitemap therefore changes whenever content changes, with no hand-maintained dates. Sitemap entries are therefore never hand-added in the route file: the only hand-maintained list is `STATIC_ROUTES`, and a URL the sitemap lists must come from content or from that array. A `STATIC_ROUTES` entry is only as good as the person who added it. `scripts/links-audit.ts` does not read `STATIC_ROUTES`; its URL list is hard-coded (see the redirect contract below). `scripts/agent-audit.ts` checks only that the three trust pages appear in the sitemap.
+
+## Rewrite table: derived from CONCEPT_DIRS
+
+All `.md` and negotiation rules live in `rewrites()` in `next.config.js`. The concept rules are generated from one string, `CONCEPT_DIRS = 'writing|software|guidance|presentations|open-adaptive-district|tools|articles'`, which is interpolated into each `/:dir(...)` pattern. Adding or removing a directory there changes all four concept rules at once. `use-cases` is not in `CONCEPT_DIRS`: its URLs carry an extra category segment, so it has literal rules of its own. The `robots.txt` and fallback rules are not derived from that list.
+
+| Phase | Source | Condition | Destination |
+| --- | --- | --- | --- |
+| `beforeFiles` | `/use-cases/:category/:slug.md` | none | `/okf/use-cases/:slug.md` |
+| `beforeFiles` | `/:dir(CONCEPT_DIRS)/:slug.md` | none | `/okf/:dir/:slug.md` |
+| `beforeFiles` | `/` | `WANTS_MARKDOWN` | `/markdown/home` |
+| `beforeFiles` | `/:page(about, contact or privacy)` | `WANTS_MARKDOWN` | `/markdown/:page` |
+| `beforeFiles` | `/use-cases/:category/:slug` | `WANTS_MARKDOWN` | `/okf/use-cases/:slug.md` |
+| `beforeFiles` | `/:dir(CONCEPT_DIRS)/:slug` | `WANTS_MARKDOWN` | `/okf/:dir/:slug.md` |
+| `afterFiles` | `/robots.txt` | none | `/api/robots` |
+| `fallback` | `/:path*` | `WANTS_MARKDOWN` | `/markdown/not-found` |
+
+The `.md` rules apply to every request regardless of `Accept`. The `.md` rules come first so that `my-post.md` is never read as a slug by the negotiation rules.
 
 ## Content negotiation flow
 
@@ -119,7 +135,7 @@ sequenceDiagram
 
 The negotiation rule is `WANTS_MARKDOWN` in `next.config.js`: a header rule on `accept` with the value `(?!.*text/html).*text/markdown.*`. A request matches only if its `Accept` mentions `text/markdown` and does not mention `text/html`. A browser always lists `text/html`, so it never matches, and the same URL keeps serving HTML.
 
-`markdownResponse` (in `src/lib/agent-markdown.ts`) sets `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: s-maxage=3600, stale-while-revalidate=86400` and `Access-Control-Allow-Origin: *`. Rewrites that read `.md` slugs must precede the negotiation rules, or `my-post.md` would be read as a slug. Both `.md` rules sit at the top of `beforeFiles`, and the negotiation rules follow them.
+`llms.txt` and `llms-full.txt` also answer with `text/markdown`, but they are fixed URLs rather than negotiated responses, and their route handlers set `Cache-Control` without `Vary`. Only responses built by `markdownResponse` (in `src/lib/agent-markdown.ts`) set it. That helper sets `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `Cache-Control: s-maxage=3600, stale-while-revalidate=86400` and `Access-Control-Allow-Origin: *`. Rewrites that read `.md` slugs must precede the negotiation rules, or `my-post.md` would be read as a slug. Both `.md` rules sit at the top of `beforeFiles`, and the negotiation rules follow them.
 
 ### Markdown routes and 404s
 
@@ -155,5 +171,4 @@ The `fallback` rewrite runs only when no page, file or dynamic route matched, so
 - **Adding a concept directory**: add it to `CONCEPT_DIRS` in `next.config.js`, or `.md` and negotiation silently stop working for it ([recipe](content-bundle.md#change-recipes)). Also add it to `ORDER` in `src/app/llms.txt/route.ts` and to the `DIRS` lists described in the content bundle.
 - **Renaming or moving a public URL**: add a redirect in `redirects`, then run `links:audit` against a running build. The audit's URL list is hard-coded, so a new redirect is only covered if it is also added to that list.
 - **Draft content**: drafts are excluded from the sitemap, llms.txt, llms-full.txt and feed. `/api/content.json` still lists them, and only the draft software product pages set `robots: noindex`. Treat a draft as a placeholder when you read it.
-<!-- openwiki: broken internal link [../testing/validation-and-audits.md] file "../testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - Validation: `bun run type-check` for edits. Routes, rewrites and redirects changes also need `bun run build && bun run start`, then `bun run links:audit` and `bun run agent:audit` (see [CI and deploy](../operations/ci-and-deploy.md) and [validation and audits](../testing/validation-and-audits.md)).

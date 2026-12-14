@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ecafa4800d6666b259c0b0b1aee809b2e7fe9b820044579721067e137a3cb810",
+  "claims": [
+    {
+      "id": "claim_ca4f8c42c39448c2a4842d72d3b4ebdc",
+      "statement": "Exactly eight modules in the site source declare 'use client': the root Providers wrapper, the Masthead and ThemeToggle and forms modules in src/components/ds, and the ContentIndex, MarkdownContent, FieldNotesAction and OadCopyButtons components; all other components, including the ds core, content and navigation modules, are server components by default.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/providers.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZmY2FlMDIwMjFhMDBmYWMwZGI0ZTUzZjJmMjNiMTMzOWUzODhjMjY1ZDIxZDg4NDFlYjEzYTdiMDhjODg1ZCJ9"
+        },
+        {
+          "resource": "repo://src/components/ContentIndex.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE2OTU0NjkyYTMwOWZmNGE5MWNlOGIwMTc3ZTg4NjZlZTFiOTBjZGVmNjBiZTNmZDMwMmU0YWJkY2ZkMzY3YiJ9"
+        },
+        {
+          "resource": "repo://src/components/FieldNotesAction.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTdlY2EwODJjZGU1OTAzZjczNWM3MDlkZDIzNDVjMTZkMmE3YzI5NGVkMWQ5ZDU5MjgzNWE1Y2MyOWU4ZDBmNyJ9"
+        },
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhiNTFlOTZjOGVhY2E1M2U4ZGVkMGJkYTVmMDU3ZGU1ZTg4NjFiNjU1ZDgxMDZjOTJjOTliMWYwNzMxNmY3OSJ9"
+        },
+        {
+          "resource": "repo://src/components/OadCopyButtons.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVmZGViNmNkYjU1NmRmMTJjODViYWZmY2MzNDcwZDczZjhhZWE0NDRmZDM5ZmRhNjJiOTJlZmZiNmJjNmQ2NiJ9"
+        },
+        {
+          "resource": "repo://src/components/ds/Masthead.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhkMzJhNzgyMDE4M2M5ODk3YjBjYjc4NmNlMGFjOGNhMDVhNzY0N2IwZTBiZjM1OGMzZWEzYzQxNmU1MmUxZSJ9"
+        },
+        {
+          "resource": "repo://src/components/ds/ThemeToggle.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGUyMzM4ZTllYzNmYjdiNDQzMWNlOTM0OWQ0OGVjZGNmZjI1NmQ1Yzk2MjkwYTgzMTBiMjM2ZTI2YTVhODFjMCJ9"
+        },
+        {
+          "resource": "repo://src/components/ds/core.tsx#L1-L14",
+          "version": "repo-lines-v1:sha256:d2c4fa3845f9fee316a6670c6f571176f96c08260f168a168cc05f4f325065e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MzNjMjFjZjBiNzk5OTY2N2FkYmI3ZGY5OGZhNjAzNWE4OGJmMWI1ZDJjZGY3NTIwYzgxN2Y4OWQwMDQyYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmN2RkMTdkZDk5ZGMzZDk0M2JmYTk1YzE5N2EyNzNkYjRhNzM3YjM4ZDBiMjg3ZjNjNzNjM2I0OWFjZGMxOTQifQ"
+        },
+        {
+          "resource": "repo://src/components/ds/forms.tsx#L1-L1",
+          "version": "repo-lines-v1:sha256:3f37db1b8db3fbea36a5d2a6ffd5f3393a53ef05047e0b5e6e14a434e406fdfc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YzN2RiMWI4ZGIzZmJlYTM2YTVkMmE2ZmZkNWYzMzkzYTUzZWYwNTA0N2UwYjVlNmUxNGE0MzRlNDA2ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M3MjVjYjE0NzU3N2M5MjFiZjQ3ZjAxOTZiZDkwYjYwODJlM2RkZDMwODZjNzA3MWQ5YjkwNzMwMDUwZmQwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab76d1efc0b94e0ab79047f8a2c0df10",
+      "statement": "The design-system core primitives (core.tsx) are server components that hold no state, and the design system is split into core, navigation, content and forms modules re-exported through the ds/index.ts barrel that consumers import from @/components/ds.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ds/core.tsx#L1-L14",
+          "version": "repo-lines-v1:sha256:d2c4fa3845f9fee316a6670c6f571176f96c08260f168a168cc05f4f325065e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MzNjMjFjZjBiNzk5OTY2N2FkYmI3ZGY5OGZhNjAzNWE4OGJmMWI1ZDJjZGY3NTIwYzgxN2Y4OWQwMDQyYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmN2RkMTdkZDk5ZGMzZDk0M2JmYTk1YzE5N2EyNzNkYjRhNzM3YjM4ZDBiMjg3ZjNjNzNjM2I0OWFjZGMxOTQifQ"
+        },
+        {
+          "resource": "repo://src/components/ds/index.ts#L1-L49",
+          "version": "repo-lines-v1:sha256:b2382a5274fae32f7858022b2bbd88e9000844fffac9039031e81a73c6095b99:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjFmYjA0MDcxZjg2NTBiMzM2ZjY1MTJjMGQ2YjExNGJiYzU1NzY2ZjUzOTBkM2ZhMzM4MmFkMGVhY2RiZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1db1fffb2474f8ea8d7754d51493889",
+      "statement": "The root layout loads the four self-hosted font families through next/font, sets the site metadata including canonical and RSS/llms alternates, and emits the Organization and WebSite JSON-LD schemas into the document head for every page.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx#L1-L125",
+          "version": "repo-lines-v1:sha256:da1022fffe20ed8026c33fd6bf277cb197927350c9cc004b7c711e66796eba30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3OGNhYzkzNTYwMGM4MDNjNThjZDliYmM2ZjAyNmU5Y2IxYmZlYzRkNzRmZWYyZGZmZDU0NzcwYjY0NmVkZGY5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e7fd7ada4b1426e98b761877b8db4b9",
+      "statement": "Border radius is zero across the design system except for the three browser-chrome dots (.ds-browser__dot), which are the only rounded shapes.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ds/core.tsx#L313-L320",
+          "version": "repo-lines-v1:sha256:ffb258571468b3152c0364ce7acdb2e264d0b02afede6c428e9ba3705c8a3427:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFiZWM4NDI3YTM1MzBkMzVjMzFkZGYwYTI3ZGM4NDNiYzdiNzFkY2M1ZmYzMDA3Y2FmYjcxNDlkNGE4MzVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJhZTY4MzRkZjQ5NDA2ZGNlZTI3YzMxZjZjOWRiMDliOWY4ZThmODAxOTQxYTUwNzFmYjNiZmM1MTNlMjgwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU3YjBjMmIxNGZhOGE0MzJiMDIyZDk1ZmYzNjFiMTZkMzg5NGRhZDBmYTQ0ZmFjZTBlYTExNDFkODg2ZTExMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjcyMDc3Mzg2N2RlNmY0MDYyNDI3ZGM0NDRmZTBhOGNiYjc4ZThiNWEyZDQ1OGE0NzJlYTFhNjhjY2E4Y2Y5YyJ9"
+        },
+        {
+          "resource": "repo://src/styles/ds.css#L1-L15",
+          "version": "repo-lines-v1:sha256:be174474b92b5ce82143dbb944b6ae222e7dc373b3f7304cf9a2d1f2a16c7a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjU2MjRlZjg0ZTNiMzkzNjY2YjBkM2M5NTE5N2QyZTk3YzEyODRlN2JjODc5MGE5MTM0NjEyZWVmYmI1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZjk4ZjRkZmEyNjcxNzJmYjcwMGUwYzdlM2IwYmM1MGQyNjU3NDQ5NDNjNTBmN2E4MTQ4ZTA3ZDRkMjZjNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NWE4M2FhYmZhNGY1M2JmMGE5N2UxMWFjZmJjYmQ0MzQ3ZmE0OTI1MWNmNDJjMDE4NzEyZTQ3Nzc1Yzg1MTAifQ"
+        },
+        {
+          "resource": "repo://src/styles/ds.css#L386-L391",
+          "version": "repo-lines-v1:sha256:fa602afaf939f3be372ba7fbc3fbb5870a90aee51bb06ad433c2cf29dd4df80e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxOGUyN2NkYzY5MTgyYjdmNzI4MjI0ODYxNjBiMTljMGE0YzBlZTk4NTcwOGI5OTAzNDllOWRjMzhiNDc1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc4M2MwNjk4MzMzYTQxMjc1ZjczY2IwYmY2Mzc5NWZhYWY4Zjg3NDU5MTRhODg5NDM3OGY3MmIwNWIwMTk4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVmYzExMjMyNTNlNWI3YWJiMGMwMDA5YjFjZGQxNjg5OTY2ZWE5YjM4YzM3MGZhNmVlYjI2NGI1MGZjNzUwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_80ab1efb94154d90af69ab35680dd510",
+      "statement": "Motion is restricted to fades and tints: hover uses a section-tint ground fill, a fade to opacity 0.82, or the section colour, with 120ms and 180ms durations, and prefers-reduced-motion reduces durations to effectively zero and removes animation iteration.",
+      "evidence": [
+        {
+          "resource": "repo://src/styles/tokens/motion.css#L1-L29",
+          "version": "repo-lines-v1:sha256:4b92c54739efbd06a5184abf2930e79b4b2c9a11769d309c840d2ab5ec259a2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ZWQ1NmEzMWRiOTUzYTkyMzM5YTMzM2E0NGVlZmUxNWEyYTZjNWZkOTRjNDNmZjQ4ZjFjNzc1N2IzNDllN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e7bcbd7faa04948ad9ad4e6bbad3b6a",
+      "statement": "Section colour is applied by setting data-section on a page wrapper: the attribute selectors in colors.css set --sec to one of five section colours, and data-section='practice' maps --sec to --ink so the reference library is not a sixth colour.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx#L60-L70",
+          "version": "repo-lines-v1:sha256:1617e49680be1aaeaeda260ca865573bfc193e7fc978de27d58637fc389af5c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MjE2ZThlOWMwYTFhNjhkMDZjMmZiYWE1ZmQyMTM5NDgyYjhlZmQwYTE5MzE1YjkxNWU2Y2NlODQ5ZDg5ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmZGViNDUwOWQzNWNjM2I3MjY2YWM4MTgyODVjYzFjY2IxOWMwYjNjOGUyYzVjODgxOWY3ODA4Y2ViMGQ0MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MWU0ZThlOGMzMTVjZWY0MmZlNmVkZDFjMDZiNzViYzQ0YWVlNGQ3YThlNGNjOWQ4MGUwYmZhNmRlYzEwNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NWUwZTQ4MzBkMWEzMmI3ZjRkNGE1YzFlOGJjYWUzMmY3ODU4Mjk2MzE1YjNiM2RkNTViMmIyMTE5Y2E0YWEifQ"
+        },
+        {
+          "resource": "repo://src/styles/tokens/colors.css#L56-L84",
+          "version": "repo-lines-v1:sha256:6b71b3d53937de397c1a22f3e5b6ddfd4adc8d88a6dc5fa96f3bb066bf5da350:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTY3ZDg2ZTVlNjkwMzE5YzdmOGRkODYxMzAyYjUzMDI3ZDFjOTZhNzM1ZjAxN2IwMzYyZDdmNGE4ZjM5MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDgwMDk2Y2IzMjM1MmU4ODY1M2IyOWRlNTIxOTI4MTMzZTgyYmE3Yzg1YWNkMDE5Y2I4M2Y5ZDhhZTFiMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlZjNmZmJmMTNjMzRjOGMzY2FkOWJhMWY1NGNiNjY1NDI2MmIxZDVhMGU0ZTFkODU5Y2JiZTAxYTRiOTQ5ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZDY0NjMwMDZmMzUxODEzNWE2NWU2NGNjZDcwMzJjNmU3NmY4ZWI3MjY4ODI2OTA5MzdjY2U5YzVkZjY0NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f073a93495741e8925587c416e8b01e",
+      "statement": "Derived tint grounds (--sec-ground and --sec-ground-strong) are re-declared under [data-section] rather than only on :root, because a custom property's var() resolves on the element that declares it, so each section's tints follow that element's own --sec.",
+      "evidence": [
+        {
+          "resource": "repo://src/styles/tokens/colors.css#L80-L87",
+          "version": "repo-lines-v1:sha256:b49631b939286d005eaaae76cc116bb8fb1f7a08dc0a2b2bdbb30d61a056dbcf:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTcxZWFhMWEzODdmNzcwOTBjYmMzZGQxMTk1MjNjMDdkM2VmZWQ2YWU3NWVhYzEzOWI5MDMyN2Y0ZTU0NmQ0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ2ZmQ0ZmVhZWY0NzA3MjU1MTkwOGM5N2U2MTM1MDU3MGE4MDFmYWUyMGI5ZTRjOWRjMjkyZWJmZGVmYTgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b7777517a084d01a28098cd359b7afa",
+      "statement": "Components read var(--sec) for section colour, for example the signature .ds-rule band uses a border in var(--sec), and the design rules forbid hard-coded section colours.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L40-L50",
+          "version": "repo-lines-v1:sha256:61fa7ab4d004eefd96ad63bb71e8089e98af5f1a1993b5cec013787bf97e173a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5YTU0M2NlMmRmNWExYjA4N2QwMzE0ZjMxNTZjYjI4MWNlMTk1NGYxZmFiZWE5YTQ1ZjQ4MzI4ZTEyYjY0MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZmVlYmY4ZDVkZDY1NGJkYTgzMDdkNDA0Mjc3YjY3NjljMzAwOTQyOGE4ZDM4NTA1ZWNiNDYzOGE1YTM2ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZmU0YmVlMzcxZjI4ZjFlMjFjZjgyMzI4Nzk4MDI2YmM5NzA0YjI0OWNjMzg0MWFlN2ViZTUwYmU2MDk2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMjEwNjdhOWE0NTgxOWI3YzI1YjE2MWM3YWU1M2I1YzMxNTIwNTNiMGUzZTY3YzQwNTdjYjcxMmE2YmJhZmIifQ"
+        },
+        {
+          "resource": "repo://src/styles/ds.css#L17-L27",
+          "version": "repo-lines-v1:sha256:b877a99b699ca901638d6252851eb42d40c6dab85a20fcd72e8547ca7e9ed559:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDA3YzE1NjA1NTJhMzBiYzdlNzEzMzdmMDYyMDU2YmU2ZmViOGNlOGY0NWQ1ZTA1MWJlZjk2OTJmNDkzM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ODE2NGU2ODAwNWUwNDk2OTYxODljNmRmZTc0MDYyMDcwZDQ0YzJlZmNkNTIzNDlhY2UyMzZiOGNhYjAwYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ZWU5OGQxNGVkNDk4MjI5NzIwN2Y0N2VlNjRiZTM0OWU4MjNlYTQ0OGIzNGUwZjVjNGM2MGMxOGEzNWEyZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMmZhYWE1ODE4ZWNhMTg0NWQ2M2JjZWU3OTRlYjQ1ZTFlMDk3ZTRlYTVmMDBkNmRkMTdlZDExNWFiYTIwNzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc93268902e642c7b7613845939d9eae",
+      "statement": "Dark mode is a separate palette: next-themes writes the data-theme attribute on the html element (the attribute name is the single switch), and colors.css redefines ink, surfaces and section colours under [data-theme='dark'].",
+      "evidence": [
+        {
+          "resource": "repo://src/app/providers.tsx#L1-L29",
+          "version": "repo-lines-v1:sha256:663d663723074f792f0c3861012a30e772c2d60705aae26f48ba5d0248c27e34:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/styles/tokens/colors.css#L36-L50",
+          "version": "repo-lines-v1:sha256:83f03bc04194a0c755cb989850b007141ee660d89fecf8a8ee6267fb2e3f9aae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOWMxNTRjZWI2ODVhNmRkNTU5ZTk0MTM1ODhmZTA3NjU0MTk0NWI4ZDMzYzMwMjM0M2JhODcxNjdiNDc5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZDg5MWI4YTgzNTJiNTE4MmQwMmNjOGQ4OThmY2Y4Njk0NjNhNGJkOGIyOWY5YTI5NDk4MGVlMWE1YjZhMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZWQwYTQ5ZDhlYzZlZDMyZTdmMGQzMWIxN2MwNjZkMzNiMTQ2OGEwNzRkZmE0MjllOGM1Y2M2ODlkYjNlNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYmNhNTZlZWE4YmY1ODM3MTEwMDVjMDAyN2M1MWNjM2VhMWVlY2YzYjM4ZTVkNzFjYzViNjQ1ZThlNGM2ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_201f37e275734ea49f33e790e6cbe5d4",
+      "statement": "ThemeToggle derives its mounted flag with React.useSyncExternalStore (server snapshot false, client snapshot true) so the server-rendered placeholder matches the first client render and the toolbar does not reflow.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ds/ThemeToggle.tsx#L12-L36",
+          "version": "repo-lines-v1:sha256:e84012f379b9a26d4bc412df1722037bc2c6beae84e87c0d6e90fb60eed381cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYzFkNDRhNTU1NWI1ZDMyOTljMGU2ZjU4OGExNjE3N2M4Yzc0MDIwZWI3NGQxMDI1N2NkNzJhNWQyZjIzZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzcwMGQ0MmRlYmFjMGM3MDRiYTJlZjg0OTBmNTYwOTI0MDE2MWFkZTIwNjAyNGFmODFkNzFkMWNkNDRhZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0OGY4YmViYWZkMWI5OTJkMTMwYWFiMmZmZTUxZmEyNzgxNDk5OTlkN2FlMjdkZjgyODA1NzNiNDdiMTdkODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95c3fc6b2eee40c3a658b61035176ede",
+      "statement": "Masthead closes its mobile disclosure during render when the pathname changes, rather than in an effect, and closes it on Escape; the disclosure exposes aria-expanded and aria-controls.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ds/Masthead.tsx#L34-L70",
+          "version": "repo-lines-v1:sha256:208ad9e7fa178b0f98e705a4d44bfb256179936294a743227aab0e2b5471bafc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODUwOWM2Mzg5MzBkZDRjM2FjYjZkYTljZmM0YWZhYTVmOTc0MTRiOWUwMTg4MTYxYTE2Mzc5YWI3ZTcwYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNmMzYmE5YzlhNmUxOTNkN2Q0NzY5OTAzYzQ5MjFjYTJiOTgxMTBmYjZlNjBmMTUyMTA5ZTk4ZWY3MzY3YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNmIzMjQzNGI1YzVkMWM5MjlmNjlkMzlhNmM3ZmQ1M2E2YjgzNDJmZGUwOGI1ODMxZDU5OTZjMjZlMjUzZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2OWFhZjFlZGNhMjY0YzQ3Nzk0OTc4Yzk4NzgxNjg1ZDM4YjNmZmNmYTkxMmNlNGM1ZjY2MjhiNTkxZmQxZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd697fc9bb954cc6a12e0ce1838cf0d6",
+      "statement": "The react-hooks/set-state-in-effect lint rule is suppressed in exactly two places, FieldNotesAction and OadCopyButtons, each because the state depends on the DOM after mount (reading the URL fragment and finding server-rendered placeholders).",
+      "evidence": [
+        {
+          "resource": "repo://src/components/FieldNotesAction.tsx#L44-L52",
+          "version": "repo-lines-v1:sha256:8d44ed1bc487770a3517e17feb5637db4199685c165f289302696c635d4eec19:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUxZTZlZWExYjIzNzljZDVkNDhiYjE2ODNlMjE2MDVmMjU3ZjRhYmY3ZjViZDU4YTVjNDllN2M2Y2Q2NDU2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI3OWQxMGFjZjRmNTYzMTc1NTM0NDZlNDUwNDIxZjI5ZDg5MWU2ODBkMDFiYmU1Yzk3MGYyMzkyNzk1MjIzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzFmNDU4ZmI5MjJiYWZmYmVhMzRkMGExOThiNmI3ODk1MzM1ZTQ0ZmQ1ZTlhMTYzMjU4MzNkYmI5MjZmNmU1MiJ9"
+        },
+        {
+          "resource": "repo://src/components/OadCopyButtons.tsx#L22-L30",
+          "version": "repo-lines-v1:sha256:5d6f4c79df177126103b9b1bb6d2fd2c7218b0117b4f4c43328cbc933b02b6c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWViOWMyZDJlMjMxZTVmMmE5ODgxNjIxMzRiN2Y4MjYwMzBlNTVlZGYzMDZiYjk4MGE4ZDk3YTU1ZjFlZmViNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYyMjBkMWM5ODI2YWJhM2JjNzYxNGM5ZDgwMzJkNjcwNTUzZmFmYjVmYTllZDJmZTQzNmEwZGVkNDdiODNiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ4MzllMzkxNWZkMzhmNDU5NGFhZWVmOWU2NmUzMzdiMDZhY2Y4MTBiMWY2YmI4ZDc4NDFiZmY3ZjE5OTFhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmVlNWYyNjIyMTFiMDIzNzQ2OTI0NzhkNjljYTMyMjViOGFkOGQzNmI3NGJiYmM1YzZjMzM1MzQ0NjM4ZTUwNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_75b643b5b6d94d4e8c267ff074af6789",
+      "statement": "formatDate and formatMonthYear parse content dates as UTC by appending T00:00:00Z and formatting with timeZone 'UTC', so calendar dates do not shift a day for servers or visitors west of UTC.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/format.ts#L1-L32",
+          "version": "repo-lines-v1:sha256:0a3509bec326d920c3eb24817ba5de45b4ceb37a2aac6c7bafdaad6785581beb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61043710c7884219b0a3767800e2e228",
+      "statement": "The JsonLd component wraps multiple schemas in @graph, serialises with JSON.stringify and replaces '<' with \\u003c so a literal closing script tag in a value cannot end the script element early.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/JsonLd.tsx#L24-L52",
+          "version": "repo-lines-v1:sha256:7e210c42f64b3ca0c082be61f584a7be786fe01dec3f5a07eac52c97f078b245:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYmNhNzUwMDI5MTJiYjM3Y2FkMzc3MzdkMDk3OWIyMzkzOWQ5MmJiNDgwZTgzMWE0ZGU0MGFlYTdiNjEwYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzODE3NDk5MGY0MWQ3YzczNGMwNDhiYjk0MjZhM2FiOTA4N2MwODMzMDk0NmY0NTQ0OTg1ZGJhZWM3MmUyYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZTllMWQyYTMxYjZjOTA4NDQyYTJkN2ZiNTY1ZWU0MGZiNjZkZTE0MDZmNGVmNzI0ZDY1Njk2MWQ5Y2JhOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczYTE3ZjQ3YzM3OGQ5NWIwYzgxZTdlYThjOWI3OWIwN2I1Yzg2OGE5Nzc1NzQ1ZTJmZjBhODcyMzI0NzM5ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4674df2689a4472809ea8a754dce6c1",
+      "statement": "Each content type maps to a schema.org type through create*Schema factories (BlogPosting, Article, SoftwareApplication, WebPage with about SoftwareApplication for tools, HowTo, ScholarlyArticle-style Research, Presentation, Collection, Breadcrumb, FAQ), so pages do not all claim to be blog posts.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/JsonLd.tsx#L1-L23",
+          "version": "repo-lines-v1:sha256:8dfbb5632fec88897f70c0de606ed74f406f86587151b4a96b19acbf8397a8f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNjQ3NzllMWJmNDBmNThiMjM0OWJmZjk0ZDdiMzFkZDNiYTMyNTVmMjdjNTFmNTVkMTQ4YWIxYWY1Y2ViMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOGNiMjY3YTA0MmI4YTA1MmM4OTVjNWViNjk1NTFkZTNmYzEwY2FiZGRkNGZjMDMxNTg4MTVhZTgzMzJjYWUifQ"
+        },
+        {
+          "resource": "repo://src/components/JsonLd.tsx#L144-L200",
+          "version": "repo-lines-v1:sha256:7b385647d84bd49cc5dbf62e8aa95f0d329622266a4c11233824aa422123fc97:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OTBkZTNmNjdjMTYwMzBmNjcwNGZlNDliODg0NzNmNDRmZTRkODVjMDBiZjExZjYwOTY2NGRiNzRhMjdlM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNDM4Y2Y0YmEzYjQyMzg1OTNiNjBmMDgzYmU0YjQzOTg0YjRmOGIyZGM1ZWU2MzViYTU5NjdiN2YwMzg1MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZTMxNTNiZjNkNmQ5YmQ1NWI5OTdkYTk3OWFjOGU2ZmVmOGE1YzJjNmM3MzU4Y2M2YjU1NDY5MzFlOGQwNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0c1977bd6704f54a20e02b968aac0a1",
+      "statement": "The software schema declares a zero USD offer and only includes a licence when the concept supplies one, while other pages inherit the site CC BY-NC-SA 4.0 licence through the shared common() helper.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/JsonLd.tsx#L153-L182",
+          "version": "repo-lines-v1:sha256:3a8550baec305c9ec98bc3ea185f576226abfb2f026d97086fddd404fa88be17:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMDA2MTUzZDI4Yzg1MmE0OTAzYmI2M2FiZTQyNTA4OWRmMTA5MjRlMWE2MTMxZmEyMmRiM2UyYzVmNjExNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YWU0ZjAyYjQ3MjVlNmU0ZDJlZTljNzJkYWM4M2JjZDQ0NGNkMzc1ZWIwZWFhOTAxNzdhODkwZGQxODNjODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZjYwZDEyN2RmNmIyN2Q1ODg1Yzk4MTFkYjc5YjFkZjEzM2YwYTBmN2NiMTIwZmNjNjJhZmEzMTk5NzdiYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzOGQxOTUyZjlkZjY1OGYyM2M3MTgyYjQzZWZkMTQyYTM4NDg5MDJhMWE2ZTZmMDFmYTViZTIxNDdmOTJiMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3422efdf740c4e29aa9c2e279855f399",
+      "statement": "The agent audit script asserts that the Organization JSON-LD includes a contactPoint of type ContactPoint and an address, so this structured-data contract is checked by a script.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts#L180-L190",
+          "version": "repo-lines-v1:sha256:4e3a5e6b5f2ac18d1faf9d3d820d515164ab8a93332997e0a7f6a922ae192972:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YmE2MDI4MmJmOTVjYjRhOTExYWFlZDBhZDFkNjhiMGFmZGQ5Mzg0Njg1NDc3ZGE5YzU1ZmE4ZjQ0YWQzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NjkxMWM0OTkxYjY2NTNhMDc0OGU5MTFlYzc2ODA5YWM0NjY3YjFiMDQyMzE4ODY4YjQ5NmYwNGE1MWMxMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NTZjYWU5MDdiMGU0ZDE3ZmRmYThhOTM4NWNhNjE2MDQ1YjJhNWViMGI1YzhmY2Y3OGI4ZGUxMDhlZjA4NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhMGQ5YTVmNWUzMTkzNGVlYTcxMDFkNTcyYWZlZDFmYTZlNDM4Mzk2NTA4YTkxNjEwNmMwOGU4ZWEyZDZmNzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d31d40225b04fbdb9a6a996c8ec3945",
+      "statement": "getSearchIndex is built once per request via React cache, combining title, description, tags and body of every concept from the eight content directories into lowercase haystacks, and searchContent ranks each match by first hit in title, description, tag, then body, sorting newest first within each rank.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/search.ts#L36-L80",
+          "version": "repo-lines-v1:sha256:1ed480396bd8faabf89e544d6f27174c1d64e3038ae842a9902e869f13ce2458:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMDlkMzQ5YTgwY2Y3YzliNTc0YzRmN2JkMGNkMGU2ZmZlOTE5NDE3NWE3M2E3OTBlZWIxODg2ZTA3YmNmMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNmQ2ZmU5OTgwZWVhZTUxNTU3ZWE3MzcyYTYyYzBiMzljZmE0ZDFkODVlMGNkZTEzNGZhYTE2OGQxOTI5MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYjc5MjY1NjMyMjRlMGE4ZGM4ZWUzYjhmOTdlYjEwYjFmZDAyZmQxNzdhMDA5OWJmZDA4ZDAyY2U3NjY0YjcifQ"
+        },
+        {
+          "resource": "repo://src/lib/search.ts#L82-L127",
+          "version": "repo-lines-v1:sha256:4be8081dd65d8380a40cc8712189e696298b5e1a9100ce267a34b84dbce923e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MmI2ODIzZWRkNTEyYzEyNjU0OTY5MWExNDEwNjM1ZmYyNzQ1NDZjNTcwNzRlMWIyNzA3ZTQ1Mzk4NDI1NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ded1a35d43a4fe88473012d07f4cf28",
+      "statement": "Search and related results take their URL from each concept's resource field, the same value the sitemap and JSON-LD use, replacing an earlier hand-built use-case URL scheme that 404ed all 50 use-case results.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/related.ts#L94-L99",
+          "version": "repo-lines-v1:sha256:65651ecd98f8b313746ef50707b88feea8f0b2a3090c75cd493e319bea01c429:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNiNDZiYzdmYmZiZjI1MGU1ZjMzZjJmZDliMzhjNjkxMjFlODQ4NWZmNmNmODAxNzQwNTdhY2M4NGIwNmZmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3YWYxMTAxYzk3YjdjMmY1MjU0MDc4MmU2MzRjYzQ0NDBmMGU5NzAzNDFlNTJmOTc1MjMxMWQ3OGI3ZDdkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYzODNhNTRmNDQ1Yzg3MmY1YThjMzlhNzU0MDdhNmZkMWIwMDAyNWQ1MzExM2ExYmRiOTBiNjQ0OTUzYWQ0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjgyODA3OWM5YjM4ZjI3YzlmYjVlMjljNzJiMzgxYTcyM2Q2MmQ1NjI5ZTY3Zjk5MmIwMGUwNGUwYTU4MDRiNyJ9"
+        },
+        {
+          "resource": "repo://src/lib/search.ts#L1-L14",
+          "version": "repo-lines-v1:sha256:c137e2705f1bb99e55f20e574eba456b9c6d7879b4d7d3d44adb0cbebb143e42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDY1ZGE1OTQ1NjY0ODBhOTIzYmVjOWE3NDU1MjY1ZWNhMWM1MTc3MTg1MGYzMGQ0NmQxMzA0N2U3M2QyOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYWM5ZTE5ZDVkMTQ3NmRiZDQzZTYwNGJlZDJiNzA0MzhiYTM0ZTE4MGJkYmVkZDM2M2M1NmJhNzQxYWZmZTYifQ"
+        },
+        {
+          "resource": "repo://src/lib/search.ts#L61-L66",
+          "version": "repo-lines-v1:sha256:79af00794c61f5992190ef6033bde84f51eeb7056e5ae3c3d43539a9dec7a963:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwZmY1ODU1OTc5OTYyYzc3M2YyNmViNWExMzZlNjNkZjQ0ZTQ4YjA4ZDUzNzY2YWQ4ODBhMWMwZGRkYjQ5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIzYmU2YmVhODRhZDQ3M2QxZWU4ZWI5NGY0ZjU2ODIzM2E2YTY1ZDU3MzgyZGExZThkZjczN2IwZWRhZGM5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNkMDBmMzRhMTZmYTIwZjE3YWEyYmI0OGExZWJkZTVmYTdjYTgxOGJiZWM0ZmE4NzNiMThiZjM0YmU0MjI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDViYWMxZWU2NWYzNzQ4NTdmMzQwZDI3ZmJhM2VkNTc4N2M4OWIxNmM1YTJjMzNlMmM1NGMyMmY4MmY3NDdmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95cdf8b9a3904880abc44446db3dd054",
+      "statement": "The search results page is marked noindex with robots index false and follow true because query-string result pages would create thin duplicates, and the robots route disallows /search for the wildcard and each named AI crawler group.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/robots/route.ts#L36-L46",
+          "version": "repo-lines-v1:sha256:0fe2945c50a36e55f7909984fd960621494592f1cb87520ca5e40c465f69ae6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MzU3MzkzYzUxZGRlZjU2NjNiMDZjZjA4MGI0ZDk0MzlkNjkyMmQ3ZWFmZjlkYWQ4YzIwODUyMzc2ODhlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2YTQxYWVlYTQyYzliN2QyOGU4YWZkOTM4ZTkwN2Y4NWQ3NmMxMDE5ZjYwZDZlZTFjYjllMmRjODBiYzUxNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczY2JkYmRlNWM2M2VkOTEzZTBkY2NkYTIyMjhlMDczYzdhNDI3NDM2MTMzYzNjNGE4NzZhYmNiZjQxNzE0ZDcifQ"
+        },
+        {
+          "resource": "repo://src/app/search/page.tsx#L1-L16",
+          "version": "repo-lines-v1:sha256:ab4e6a17fc037b7544d64890005e022c996507d291006309fd171fa66faf974c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FjOTM1NjAwYzgwM2M1OGNkOWJiYzZmMDI2ZTljYjFiZmVjNGQ3NGZlZjJkZmZkNTQ3NzBiNjQ2ZWRkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3MjFjODBkNTVlMjFkZjA5MTM4MjcwYzJjMmVhMTZjYzA2YmQ5OTg4ZTRjZDc0OTNjNDE1ZWUxMDMwNjIxMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a75298d97f3f43e48322bb08d2555a88",
+      "statement": "getRelated scores other concepts by shared tags (+3), mutual title mention in bodies (+4 when the title exceeds 8 characters), crossing a type boundary (+2 only if already scoring), and shared distinctive title words (+1 to +2), keeps only scores of at least 3, sorts by score then title, and limits results to at most two per type.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/related.ts#L101-L164",
+          "version": "repo-lines-v1:sha256:c1ba82034ef4fa924ff4a89f53af82fc1f237a6d5d7acc6d1303f4b56352c849:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YjgyMDhiN2U2Mjc0YzZmOWQyNGRmMTlmMTI2Mzc3ZDcyOWFlMjQ0MzNhNjJlNWYyZGMyM2NjZjE4YzRjYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2698aa578b1f4bd49e146f0ac3f66313",
+      "statement": "The Related component is an async server component that renders nothing when getRelated returns no items, so detail pages never show padded or unrelated filler.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/Related.tsx#L1-L24",
+          "version": "repo-lines-v1:sha256:1b733e8052c856011c6df70f00e803e3fb519dc3d06943224bd4264b5c69d53c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FjOTM1NjAwYzgwM2M1OGNkOWJiYzZmMDI2ZTljYjFiZmVjNGQ3NGZlZjJkZmZkNTQ3NzBiNjQ2ZWRkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NzIyOWNjOTExZjkzMDc3YWMyZTU1Y2Y1YTM1NGZlOGEzOThhMDk2ZmMyZDc5YzcxY2Y4ZTJjN2JmZjk5NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMzkwN2IwMjZmYzMwNjM4OTc1ZDA1NDg1NzkxZjdkMmZjNjlmNjk2OWQ2ZjRlYzliZjMxZjJiYWEwYWIzYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7eec698b3d424a629342d966276a05ba",
+      "statement": "The search, related and all-content libraries each keep their own copy of the same eight-entry DIRS content directory list, so adding a content directory requires updating all three.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/all-content.ts#L32-L40",
+          "version": "repo-lines-v1:sha256:96e1c676726c5343e2977873006b9eb7008a551897175495449bd6c2ea2ea6c1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViMzgxY2U5MTg4ZGJjMzQwMTk5ZDk3YWUxYTVhODFlYWRmOWRkZjQ4MDUzMjUzMTA3YWYzMDFkOWZkMmJlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU5MmFkZmY5YzEwYzgzOGJmM2VmMmJlNzkzYmJkZTY2ZTZmYWQ0ZTI0Y2E0ODc3ZWQxMGE1ZmRhMTA4NTQ2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJjM2FhODJiOTRlNzc0MDE2MWM1ZDA0OTEwMzNhOTZiMmFjMzFhNzUzNjBkZWM2ZmUzNGE2ODNjNDRlZmEzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDIzNDc0ZWM3OTZkNjAzNzRjOTY4MDQzY2IyZWJkNzQ0ZDRiMGMzNDgwNzM1MDNiMmQyNWE3N2E1OGJjMmViNiJ9"
+        },
+        {
+          "resource": "repo://src/lib/related.ts#L27-L38",
+          "version": "repo-lines-v1:sha256:a2907efb5f7285857974bcf9a77868383203626ada9a2b645260e834be251d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjM4MWNlOTE4OGRiYzM0MDE5OWQ5N2FlMWE1YTgxZWFkZjlkZGY0ODA1MzI1MzEwN2FmMzAxZDlmZDJiZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZWNiZGUxY2IyMmIxMjgwZDk3Y2YwYzIzZDRlMDc4NmUwMTZmMDAyMDE1NzljZWRjNzZmYTQ5YjBiZDZmNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YWQ4Y2RmYmU0OGZhZmU2OTdmMmNmNjU1ODdmZmI0N2NiNjU3YmYzYjNkNWJhZGRmMmIzOTRhOWJhNTIwMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljZWE3ZThkZWIzMzY5NTFhNDU5YzY3NDcwNGY3N2IyYjNkM2RhMzk2ZDMxMmMwYzRkOWMxMzI5N2E5YWUwOTMifQ"
+        },
+        {
+          "resource": "repo://src/lib/search.ts#L38-L49",
+          "version": "repo-lines-v1:sha256:6381ec07a400de60d9a00cc4424e66a22016068114c48ed36fd59c4f3dd3cea0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjM4MWNlOTE4OGRiYzM0MDE5OWQ5N2FlMWE1YTgxZWFkZjlkZGY0ODA1MzI1MzEwN2FmMzAxZDlmZDJiZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZDVkZWMyYWVjYWYxYjZhNDE4MmQzM2VlZTVkMzE0OWQ2YWQxY2ViYWI1Mjg2OWJkNTFkMWQ2Y2YwYjVjN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMGQ5MTE3YWNmYmRhZjM4ZWU5YmJkMjg4Nzk3NzI4Mzk1MTdiMDZjZTkzOTI0MzRkNGFkZDllNTVlZGU0M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNWRkZWQzODBmZWMyMzY3YWZhMzk0NDE3ZWY5N2MxZDFkMDFhZWM3NDY3ZjEwNTYzMDdiYmE1MDY5YTYwMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_190d77daae1543c88fd47977d61520b7",
+      "statement": "MarkdownContent normalises heading levels so the shallowest heading of a markdown body is shifted to h2, ignoring fenced code and clamping to h2 through h6, so a page keeps one h1 without editing authored documents.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx#L1-L193",
+          "version": "repo-lines-v1:sha256:9cb3ca8a8d8ab46699e8c9bcdddc484187e3f2d0bda5192bdedee8ba47dff218:eyJzZWxlY3RlZExpbmVDb3VudCI6MTkzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjM3ZGIxYjhkYjNmYmVhMzZhNWQyYTZmZmQ1ZjMzOTNhNTNlZjA1MDQ3ZTBiNWU2ZTE0YTQzNGU0MDZmZGZjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8973955f4194776bf651d0738677383",
+      "statement": "MarkdownContent opens only external links in a new tab with noopener noreferrer, so internal links stay in the same tab.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx#L150-L165",
+          "version": "repo-lines-v1:sha256:26cb3900ebdbcefd21270e9437a19dbef71807027465e60c59a2b25675b0d348:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMmE0ZTdkOGJkODgwN2NiMzkxYTFlNjM5MDAxNjY1NzY2MWEyYzI1MDRmNDE4Yzc1ZGYyZjhhNjE5ZjFlMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNDlhNjFiNGM4ZDc4ZTRkMThlMmZjODBmMjE1NWE5NTNiYWY1YWNlY2Y5ZmRiM2QyNDIwNDFkOTM4NmNiYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmZTI0OTkzODViYTBmMmZjOGI0Zjg4MzlmZDM3YWM1NWI5MDg2NTY5YzM3MjBhYjBlMDYwMjcxYTI4MmQ5ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NGExOTgyMzc2YmI5NGFiZTE2ZmU4YWJhYjJkOWMxYjM4YmUyMGZmYmNjNjI4N2I5ODhkZjEwMGJkYTMxN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_550186cb62ff4995af240d50fd6222b1",
+      "statement": "ContentIndex implements tag filtering with real buttons that carry aria-pressed, and announces the shown count and active filter through a visually hidden polite live region.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ContentIndex.tsx#L1-L40",
+          "version": "repo-lines-v1:sha256:92ab4131595a41e04ed748179c03843fe77149df959c96345e5529920105d120:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMThjOWQ1MDQ4MDI2N2U5NWFmYjU2ODg5ZTU4NDRhMjNmMDFkM2EyM2NhM2Q4NDkzY2NmMTMwOGI1Mjg1ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTdiMzYxODQ4ZDY2NmIyNmNhY2Y4MWUyYjkwYTE5YmUzNDYyMjk4NjE5YjVmY2UyY2FjYzhiMWY4NDViYWMifQ"
+        },
+        {
+          "resource": "repo://src/components/ContentIndex.tsx#L82-L95",
+          "version": "repo-lines-v1:sha256:dae0fae187ed3e78621460e30b0821ba4031685d91d2ec975371c88a118eb7db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZGJmMmRhM2Y2NTcxYTdkOWU0NWNjZTlkMmI3MTExMWViOGQ2MjExYjQ5NTEzZDIyZjQzMzk0NjdhZTBkYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2E3NzUwOWNmNWE0OTU0Y2Q4M2FmNjY0OWNmMmYzMmM4NDkxNWJmNGNkMTAxNDQ4YjU5YjU2NDRlYTlhNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMDY0MGQxM2VmMTJhNmNmNjJiYWQxOTc4NDQ4YmMxZDc3N2I1Y2VhNjM3NDgyNDdjOGU4MjY0YjI1NThhOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2OWU3Mjk4ODM4YWExZTRmNzY0ZDY5ODY3YmQ5ZGJkMTBkYWUwN2M4YzBjODkzZGM3NGE0OWE4MjhhYTM0MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_683ca68d016449d5993d340aa173a35f",
+      "statement": "SubscribeForm's enabled state is decided on the server and passed as a prop so provider credentials never reach the browser; it posts to /api/subscribe, includes an off-screen honeypot field excluded from the tab order, and reports errors with role alert.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/ds/forms.tsx#L20-L147",
+          "version": "repo-lines-v1:sha256:0574f6cf07424b7b58e42f1cfab373c54ac2954c7073cf3cc651b1f55c6a3e73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4OGFjZGI2ZGNmN2IwYjRkYTZkMGVmNDNlYTQ4OTQ3NTAyYThjZDNkNmY0NzU0Y2UwZDdiY2NiYTc2YWY4NGQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3YTVhMGFhMDdiOGUwMTJiMTc0NjY1MGRmNTY2N2FjMDIyMDMwYjE2YWI5NDNhMzNhNmFiYzIzN2FjYTA4YjMyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a672e769dc743b9b7e492ea77b53a36",
+      "statement": "Tailwind v4 is loaded through the @tailwindcss/postcss plugin and the global stylesheet imports tailwindcss, while the component styling itself lives in the .ds-* classes of ds.css.",
+      "evidence": [
+        {
+          "resource": "repo://postcss.config.mjs#L1-L8",
+          "version": "repo-lines-v1:sha256:3aac0d047d7dd505eea362c918e2ddd0436428682c5de5cb18feda70d46aa5cb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZlYjBhYmNiMjcwZmFiYmYyZGQxMDljMTMyODlmZDliNDljYzNjOTJjMzA1OWFmZjU0MjAyZDBhYjA2ZGU2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JmOTNmZmE0ODg2YTk3ZjJmYjUwOTMxOTI0Y2FkNjU1MjZkZGMzYWMwMDg2Yzk4NGQ3YTQxZmQwZTBkMjUzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/app/globals.css#L1-L2",
+          "version": "repo-lines-v1:sha256:093dbacb8fd828f625a36c48a5f98a6e078c114fbeefe5dc8dc40ea1a06e648f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFiOGU2OWU4OWEzMWU4N2UyNWVjNDNjOTJmZmNkZGQwY2I3OTRkYjc1N2Q2MTY3YWUzMWVlMDU4ZjllYTQyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFlN2M4MzkzYThkZmMwMmY1ZDY4NDg1ZTQ3M2YwZWI2N2MxYzZjNjI4OGQwNjFmYzNjMDg5ZjBmOGFlMzYyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_78d048a038b64f889417cdef5c2e2153",
+      "statement": "No UI or component test files exist in the repository, so UI changes are verified by type-check and lint, and a route or metadata change additionally needs a build, as the pre-finish checklist states.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L150-L170",
+          "version": "repo-lines-v1:sha256:9647f80e15504306ed7fe42b1ab3c2cbef4ca92f7c842616e9751e1983ddc0fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTEyY2E4ZDZkY2UxZjNmNDU0YWQ0MWNlZWJhYTI1ZGE5YWVjN2NlNzk5MDczMzZiYWJkNzk1MjQyYWExZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YzU5MmJlMTg2YTllMmM5NjFhOTA0ODQzNDQ1ZWZjNWU2ZjI1NGIwZGM2OWFjZmZiOTE2YmJkMDU4OTQ1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODIxY2UwYjA0NDA2ZjM1Yjg1Yjg2ZDM5MzhkYTExYjQ2ZTI4MmRhMDUyMWNiZTAyNjQ1ODJmNGZlZGZiNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NGJjMGU5MmNlYTVmYjhhMmFlNjQ2ZDA3ZTQzNTA2MWYyMGZkZmNhYzk0NGZjYzk4NmE1NGUxNDc1YmI3ODcifQ"
+        },
+        {
+          "resource": "repo://package.json#L1-L40",
+          "version": "repo-lines-v1:sha256:3b0ea990576602d1ce81984508af94937dd5b68d4c897e6911cc220b774127f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MWY1N2VkZGYwODE2ZGJkZDEzM2M4Y2VhYmU2OTk3M2EzNDQyZjAwOGRiZGFiYTI3YjA1MmU2YTJhZTFmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZmU1NWFmMmE3MTBmYTE3M2IwNDE0MDc2ZDc2ODAzOThhNmRjZWRiMzc3YzQyZjEwMzc5YTRiMDhlNGYwMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a6fcee2f5d049ab94e2c776d9ced1c6",
+      "statement": "src/lib/metadata-utils.ts provides description-truncation helpers, but no import of them exists under src/ at the time of review.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/metadata-utils.ts#L1-L46",
+          "version": "repo-lines-v1:sha256:51f922391b3a5267a8c2c8db32386a0cd600f780f9136e03660fd1d70df4ddc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

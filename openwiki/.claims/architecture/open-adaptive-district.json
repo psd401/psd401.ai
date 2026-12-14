@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d7c3cf14cab77e5139501681d309d9501cfebde14a6e79a887edbb2924ef6061",
+  "claims": [
+    {
+      "id": "claim_9764f4da02af4d5997550ef1717f5768",
+      "statement": "Open Adaptive District documents are OKF concepts of type `protocol` validated by `protocolSchema`, which makes `n` an optional two-digit string, `label` required, `printable` optional and matching `^[\\w-]+\\.html$`, and `layout` either `document` (default) or `plan`.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/schemas.ts#L165-L190",
+          "version": "repo-lines-v1:sha256:e551e8b598611dbe5e00961820687676691ecd9e333576e2f018eb5cccea7d69:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNzVlOWRiYzI3ZTViOGZkM2U3ODk0YmJiYTJiMGYyYzgzZWVhMjZjYmMyNThmZDc4ZjQ5NmNhMjQ0NjYyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZGExOTU5YzU0YWJiOTA5NjE4MDVlOGYxOTQwMzRhNmM2NWFkNDg0NTk0MzkzN2U0ZDM5YjI3MTZhMmU5NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmNjlhYjllNDZlMjVmOWU0ZmY5YTg4NzliNWJmMjdmZDUwNTcxNDU0ZGVhM2I4MmFhMGNjZTc5MmIzZDUxM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MTFkNDgzNWFjNDcyM2Y5ZjhjMjYyMWMyN2VkNTUzNjVhNzg2MWM5MWE2NDU1YjgyNzUwZjdkYjVkNDVjMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54bd06282f4443f38f7fd0c5dfaa15e5",
+      "statement": "The protocol bundle holds six documents: five series documents numbered 01 to 05, each with a printable file name, and the fellowship `action-plan`, which has `layout: plan` and neither `n` nor `printable`, so it exists only as an in-site page.",
+      "evidence": [
+        {
+          "resource": "repo://src/content/open-adaptive-district/action-plan.md#L1-L12",
+          "version": "repo-lines-v1:sha256:f1ec533bdd9e346568907175089df25a8706e95e7cfe02bc87565c9cd363750f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNWY5NzA2NWQyYzhiYzNmMTQ4MmU0OTI2MGEyNjdiZTE1NzMxMzM3Nzg2NGQ5YTZlMTBjYWMzNzBjNDUwMzkifQ"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/deep-dive.md#L1-L10",
+          "version": "repo-lines-v1:sha256:b80540ad89ceeb55da2b1f62f2b7c25fabdc0b2f8c7d9f7a7cec7de814d1c416:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZDQ5NGQ1YzA1NTI3YTQ4Y2VmNTViYTk4OTYyN2RjYmY1MmFkZTg5N2I0MjdjMjdmM2Y1NjQ5ZjdiYTkzZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNjllZTBjMjE0MmQ2ZjFjNTdjMTE3MTU5MjhmOWQyNGVkMDljOWFkMTU2NzYwZjBlMWE1Njk3YjM4ZWQyYzgifQ"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/start-here.md#L1-L12",
+          "version": "repo-lines-v1:sha256:6e26c371a2555db6d4248aa5575fc4d658c121e50f748a6660d100c7f2770f8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZGEwMjQ2NjdmYWU3MjhiMzczMWUzYzRlNjlkNGE5ZTg0YmVhYmE5ZTVmMzRhMzkyMjliMWI0MDA4NjZiMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YjYyNTA2Y2FlOWM5MjU0OGZiNDk4NWMyMDVjZWVhOTUyODk2ZjU1Y2ZiOGYwNGU0Yjc4NzY2NTU1NTllMDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b86435c0a0c4466aac9ab52819408d41",
+      "statement": "`renderBody` renders markdown with remark GFM and `remark-html` with `sanitize: false`, then adds slug `id` attributes only to bare `<h2>`, `<h3>` and `<h4>` tags, so classed headings such as the action plan's `<h3 class=\"plan\">` receive no id.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/oad.ts",
+          "version": "repo-file-v1:sha256:1bf3609f71f2f00324b8f31bf1fbb21508528d9fd190809f6a3cd79cbf32e81b"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd437af4191045b4800e9b7f9e4418d9",
+      "statement": "`renderOadHtml` wraps a `document`-layout body in a `.lede` container with an h1 carrying the document slug as id and the escaped title, and returns a `plan`-layout body unchanged because the plan supplies its own h1.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/oad.ts",
+          "version": "repo-file-v1:sha256:1bf3609f71f2f00324b8f31bf1fbb21508528d9fd190809f6a3cd79cbf32e81b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f77b4cc2f1b94cc49cf7e7fe5388336a",
+      "statement": "`getOadDocs` returns all protocol documents sorted by `n` with the action plan last, and `getOadSeries`, `getOadDoc` and `getOadPrintable` are lookups over that same cached list.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/oad.ts",
+          "version": "repo-file-v1:sha256:1bf3609f71f2f00324b8f31bf1fbb21508528d9fd190809f6a3cd79cbf32e81b"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fa66168cf124e77964d248049c0778f",
+      "statement": "The rendered HTML of each document is produced once and consumed by both the in-site page (`dangerouslySetInnerHTML`) and the printable route (inserted directly into its page), so the two renderings cannot diverge.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/open-adaptive-district/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:1771318a757dac8524dd1704fcf6ed15c88c3aca1893393cf16063adbd3421cd"
+        },
+        {
+          "resource": "repo://src/app/openadaptivedistrict/%5Bfile%5D/route.ts#L40-L61",
+          "version": "repo-lines-v1:sha256:47edcf3f4ba2e272fd5c0b79ca1daf8bd383427df0e3b840f23816931ea84e79:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlN2ZjNDBhYjE2YzJlMmQ4ZTJlN2Y2YzcwY2FlMDNhOTUyMWE3Y2VkMGVlMzNkOTZlNTkzYTQ0OGI4ZmE4MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1MzczNzYxNjFkMzU2YmQ3Mzc0ODYxMjUwMmI3NDBjYmYxODg0OGY3MWM1ZjU1MTRhNjZiYjBlYTBkYzM4MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c18f4dcbea9a4b50b7974dc1941d3744",
+      "statement": "Protocol body HTML is deliberately not sanitised, which is safe only because bodies are committed repository content built at build time and never user input or runtime fetches; the page code documents this trust boundary.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/open-adaptive-district/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:1771318a757dac8524dd1704fcf6ed15c88c3aca1893393cf16063adbd3421cd"
+        },
+        {
+          "resource": "repo://src/lib/oad.ts",
+          "version": "repo-file-v1:sha256:1bf3609f71f2f00324b8f31bf1fbb21508528d9fd190809f6a3cd79cbf32e81b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d08ee02e503244f19a07b3ec05ba9c6a",
+      "statement": "The in-site document route statically generates one page per document, sets canonical metadata to the document's `resource`, shows a link to the printable copy only when `printable` is set, shows the previous/next pager only for series documents, and returns not-found for unknown slugs.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/open-adaptive-district/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:1771318a757dac8524dd1704fcf6ed15c88c3aca1893393cf16063adbd3421cd"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb096b233c034ed6bea990c112ee0df7",
+      "statement": "The printable route is `force-static` with `dynamicParams = false`, generates static params only for documents with a `printable` value, and returns 404 for any other file name.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/openadaptivedistrict/%5Bfile%5D/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:4a1ccace467c2b7a42278a816958b8f5bfbe1bd15d084801c7a1f6c5cca194ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZmQyMTdlNWU5Yjk5MWIzZmM2ZWFiOTI4MTZjNDRkOTA5NzVkODFhYjU3YjRmZTYxYjk5ZmJlMmM2MTgzYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NmNhYjQ2ZTllODRiYjY1OTUxYzZhOGEwY2JiNmRkYjExZDBmMDYwMDAwMDdiZWIyYjY5MGNhMTkzZDQ2YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YzVjNmUxOTczNzEwOGM2Y2JmYzgwNzY5NjkxNTFjYTc2NWU1MGFjYzUzMzAzOGYzMjI5MzMwMGFmN2JiOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e09dc6f91284aa09c361ad24af1bcb1",
+      "statement": "Each printable copy is a self-contained HTML page with its own header and a series nav, links `/openadaptivedistrict/oad.css`, and sets a canonical link to the in-site `resource` so search engines see one copy.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/openadaptivedistrict/%5Bfile%5D/route.ts#L30-L61",
+          "version": "repo-lines-v1:sha256:0a88bd23538e983a93ed2a067af43e835d7953c3c380b321c2843320dbb1587e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NmNhYjQ2ZTllODRiYjY1OTUxYzZhOGEwY2JiNmRkYjExZDBmMDYwMDAwMDdiZWIyYjY5MGNhMTkzZDQ2YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNTkyN2YxNjA4Yjk4NzEzYzA2YmQxYmVkODVjNTg4MmIyYjgzOGFkMTMwMzIxNWU3ZTdlYjZjNTQ5NGRmMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9da7bfedb2634e97b8939303f75decb8",
+      "statement": "Copy buttons are created from an empty `<div class=\"oad-copy\" data-copy-label=...>` placeholder placed directly before a blockquote: a client component, after hydration, portals a button into each placeholder inside `.oad-doc` whose next sibling is a BLOCKQUOTE, and the printable copy carries no script so its placeholders stay empty. The Playbook contains three placeholders.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/OadCopyButtons.tsx",
+          "version": "repo-file-v1:sha256:b99e61d3a02337685e432a13510aadfa728c8dba7d23993ea4153cb1b93348e4"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/playbook.md#L44-L94",
+          "version": "repo-lines-v1:sha256:e676b803af179d7903cce643dc08ffc46a6ab81c1394323e59cf9d84456b4a61:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1MWE0MjgyODc2NWEzMzliNGEwZWFiZWIyODdiMDBmYWY4OTk0NjQwY2M2NzRiYjZhZTU1NjM3ZGFjNDRkNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZGFjMmVmMTY0YzNhM2E4ODVhYTNkZTVlNzc0NGE4YTcxODM3OTBhMjYyMjEwZDI1NGY0M2JiYTUxODQ2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1YzMyYTA3NTllNzQ2ZTc5M2RkNzcyNzAxMzBmNzFiYzUyZmEwNjczYTdlZTgwMDgzZjZiZDkwNDRhNzY3MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViZDRlNjZjZTJjNWFhOWFhNzM3NmY3YWMwNjVkOTE2ZTVlZmI4NWQ1ZTU5YWJjZTE2NWFmZmY2OTAyMWY0YmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_180a43d933e14a25aa1637bd883a17ac",
+      "statement": "The action plan body must be one HTML block with no blank lines from its first `<header` through `</footer>`, because a blank line ends a CommonMark HTML block and would turn the following markup into markdown, with indented lines becoming code blocks; the leading HTML comment is a separate block.",
+      "evidence": [
+        {
+          "resource": "repo://src/content/open-adaptive-district/action-plan.md#L13-L20",
+          "version": "repo-lines-v1:sha256:ec75d14fac4c5737c55e4c3e994f574d72819ebdd6810e21e87a1ee6296b122a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM2OWVlMGMyMTQyZDZmMWM1N2MxMTcxNTkyOGY5ZDI0ZWQwOWM5YWQxNTY3NjBmMGUxYTU2OTdiMzhlZDJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzIxMDFlOTRmMGM2MDU0YzY2YjIzOWUwN2Y4M2JmYjNkZDQ4ZjQ1YjE1YmM0NDA2MWFmMzBkNzEwZDNjN2QzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_26c89c812cd64508a8f4a2236c1145fa",
+      "statement": "In-site styling for documents, plans and copy buttons is in `src/styles/ds.css` under `.oad-doc`, `.oad-plan`, `.oad-copy` and `.oad-cycle`, and its comment says these rules mirror `public/openadaptivedistrict/oad.css` and must be changed together.",
+      "evidence": [
+        {
+          "resource": "repo://src/styles/ds.css#L1241-L1252",
+          "version": "repo-lines-v1:sha256:0d177e621d805a10cb06570fd41cd54e4ba094b9e6ba2876acbebc2239457fd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNDMzNGZmNGNiNmE2NGJmNjUwNjc5ZDY2ZmYxY2I3ZDZkODgyZWMyMDQyYTI5OWQ0YmE0YWI5MGY0NmEyZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDNhOTEwZDgzNjVhOTZiNjZhMjA5ZDRiZjE0OTVjMTk3ZGIzYjE1YmNmOTg0NDEwZjBlMjBjMjA2NDVmM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZDViZTc3ZGYwMWU1ZDcyMThlZDZlYjExNzIzYTU1NDQ1ZWNkNjc0MmU0MzE0YjFlZjFhODA4NmFjNDQ4ZWUifQ"
+        },
+        {
+          "resource": "repo://src/styles/ds.css#L1570-L1580",
+          "version": "repo-lines-v1:sha256:c8e38f8293bef0d00c33726c55d637f4dcae14902f01ea90b9fee0431da7ee28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNTk2OGZlMjI0Y2JjYTUyZWEyODg4ODA3MTJlYWFhYjgxY2Y2YWM1NDA0NWRmNzhmYjQwNTU2ZDFiYWU0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxODMyZmU4ZjVjMzkzOWIyZGU4ODczYzQ1OTc2NmUxM2Q5MDg1ZWFkOWFkMmNiNjMxYzc4YTBiNjVjNGQ0YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMDM2MzJlMzg2MTUyNTgyZWU0Y2Y1MzhhNWI4NWMyNjQzOTFiN2IwMjU0OThiYWRhNmMyNDdjMjhjMjIwMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d93e51cc4a24670b928f3e512780758",
+      "statement": "The printable stylesheet `public/openadaptivedistrict/oad.css` styles the document vocabulary (wrap, header, nav, headings, lede, blockquote, cards, tables, archive) with a print block, but does not define `.oad-plan` or `.oad-copy`, since the action plan has no printable copy.",
+      "evidence": [
+        {
+          "resource": "repo://public/openadaptivedistrict/oad.css#L1-L15",
+          "version": "repo-lines-v1:sha256:6b346810e5da0a58d9d35f5c5a57e920d98c1e86484207bf6f6a58670eece2a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NWIxMmYwOTQzNjZkZjE1ZmZhNWZlOGMwZGJiNTA0ZDVjMDE2ZWZjYjBjMzA3NmEwZmMwMDI4Yzg2MGE4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OTY2NWI0NTgyYzk3NDUzYjllMWQ5NTMxNWQ4NzY5NmJkMmRjOGY0ZTc5OTA4NWE4NTZhNjQwY2MzZThkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmYWI0YjM3NTM5OGQxZTNhMjg1ZTQzOTZhNzQ4NTBhYzljY2RiMWI3ODUzMzkwZTY5ZDFmYWYyM2YwOTU5ZGUifQ"
+        },
+        {
+          "resource": "repo://public/openadaptivedistrict/oad.css#L405-L427",
+          "version": "repo-lines-v1:sha256:9e4f8cfc72c29d565143d16216fb037e734ab59382bdfc31db85d2503f2c296f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTdlNGUxNzY0NjlkZmVmNjI2M2UyOThmNjA0YzhhYWJlNzhmNmEyYTgwNjgxNzg2MzM1MTYyNTU4ODNmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Q0YTBmMTE5NmIzMWU2NzU1MGU0OWY0ZWJkNThkYTRmZTVhNzZhMDIzMWEzZDU4NzYzN2M4Y2YwMWZhNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b075815d62bb4ecb939882dc8635e55a",
+      "statement": "The two stylesheet coupling rule is enforced only by review: neither `scripts/content-validate.ts` nor `scripts/links-audit.ts` compares the in-site and printable CSS.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts#L157-L166",
+          "version": "repo-lines-v1:sha256:d2c3ec01643620cf5c119d2b12584ff7f853811e6d8d5892203ace7b0916c908:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkYmNjMDhkZmVmZmE0ZDc1MGViYjk5NzllZTVlZWU2MTk1M2JiOTdkMjFmMjgyYjU0YzhkMmMyMzA2ZjQ2ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MzM1MDVkMzg3YWZjNDg4OTU4YmNhNGJjNzg1MWIwMTZkMGRjOTJlZjgzNzk1M2UzMGRjZDE2MmM4NWNmMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NWUzOTIzNTc4MjMxYzY2MWMxYmIxNTYyMjQ0ZjFkOWZjZTcyMDkyNWMyYzgwMTMzNzIxYTZjYjI0YWIwNGYifQ"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts#L160-L171",
+          "version": "repo-lines-v1:sha256:40e6f911d529bd1979d2af39983207bea45b3dd45ea37f1123187f168b68d336:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YjY0OTlhMTZhMjI5MGM0ZjQ3Y2M1ZDk3ODQxMWRlZWE3ZDY1ZWE5Y2Y5ZDQ3ZjIwZTk5ZDA0NmExODEyMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMTVhODZkYWYzMGE2NzM4N2FmOGU5YjliNmZhMTBmYTQ0MDcwNzFkNjM2ZDk5N2NjMDY2ZDY1NjMzMDIzNjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e155417812c4ca39cef01d96a089bda",
+      "statement": "The printable value invariant is checked automatically only by `bun run links:audit`, which requests a hard-coded list of five printable URLs (01-Start-Here, 02-The-Playbook, 03-What-Were-Learning, 04-The-Deep-Dive, 05-Get-Started-Flyer) and must receive 200, so a newly added printable value is unchecked until it is added to that list.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts#L160-L171",
+          "version": "repo-lines-v1:sha256:40e6f911d529bd1979d2af39983207bea45b3dd45ea37f1123187f168b68d336:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YjY0OTlhMTZhMjI5MGM0ZjQ3Y2M1ZDk3ODQxMWRlZWE3ZDY1ZWE5Y2Y5ZDQ3ZjIwZTk5ZDA0NmExODEyMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMTVhODZkYWYzMGE2NzM4N2FmOGU5YjliNmZhMTBmYTQ0MDcwNzFkNjM2ZDk5N2NjMDY2ZDY1NjMzMDIzNjYifQ"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/playbook.md#L9-L9",
+          "version": "repo-lines-v1:sha256:b4dc545d233b4013f73907c4d60d7324e9feaa84e798d026b41e93bfe7b0cfe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRkYzU0NWQyMzNiNDAxM2Y3MzkwN2M0ZDYwZDczMjRlOWZlYWE4NGU3OThkMDI2YjQxZTkzYmZlN2IwY2ZlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjRkYzU0NWQyMzNiNDAxM2Y3MzkwN2M0ZDYwZDczMjRlOWZlYWE4NGU3OThkMDI2YjQxZTkzYmZlN2IwY2ZlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ2OGNmZjZlMGU5NDNlYmQ1MWNjYmY5YjRhNzU1ZWM3ZTViOTkzMWQ0MGM2ODI4MmRiYmM0MDcwYzNmNTI3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZlY2M3YzNlYzBmZGJiMDVmZDJiZGE0ZWQwYTM2MGY3NTI0MmE3M2YxYjBiZjQxMDRjYTdmMmZmNTlkOGFiZCJ9"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/start-here.md#L9-L9",
+          "version": "repo-lines-v1:sha256:e70bbf53d4b9ec83b5bdf9d5f14415c1f21858e941c49037aca5afed1b3ebb3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcwYmJmNTNkNGI5ZWM4M2I1YmRmOWQ1ZjE0NDE1YzFmMjE4NThlOTQxYzQ5MDM3YWNhNWFmZWQxYjNlYmIzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcwYmJmNTNkNGI5ZWM4M2I1YmRmOWQ1ZjE0NDE1YzFmMjE4NThlOTQxYzQ5MDM3YWNhNWFmZWQxYjNlYmIzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMxYTQxYTRiMTVmYjliYzQ4MjJkM2EyMzliMDY2N2ZjZjg2ZTZmNTE1NTMyZWQ2MzQzZTI2MjBkMDkxODA1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZlY2M3YzNlYzBmZGJiMDVmZDJiZGE0ZWQwYTM2MGY3NTI0MmE3M2YxYjBiZjQxMDRjYTdmMmZmNTlkOGFiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_04626393736745eda21db3d461914ef6",
+      "statement": "`next.config.js` redirects the bare `/openadaptivedistrict` path and its `index.html` to `/open-adaptive-district`, redirects the archived action-plan URL to `/open-adaptive-district/action-plan`, and deliberately has no `:path*` wildcard under `/openadaptivedistrict` so the printable pages and first-draft archive keep resolving.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js#L33-L52",
+          "version": "repo-lines-v1:sha256:41fb6b0d6601cf18f9119f441a00c4fa6ee575f5ee9afd7b0ed95206ad772900:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMmVlMmFhZjY5ZjE3ODhmZjE5OGQ4YTE4YTU4MjNmNzQ4MThiNGFjZmRkYmZiYTVkNDNjMDExOWI4MjJjZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMmQyYzBkNmRjNWU3NGQ5MmZhMTRiOTFkYmVhMjY0MDkwYmViMzVmZGI5MTg4ZDliMzQxMTgxZGNlOWY0Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjODU2NTY5ODBhMDU1ODNjMzFjNTk1MjMyMTA3ZDYwNDg5Yjg4YTU0M2ZhMGI0MjRiNDczMTY2NDFjNDcxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMmZiMDZiNDYxM2Y1ODdjODM3M2Q3ZWY2MGVmODIwNDNlNzAzNjY4NTFiYzk3MWE1MTEzY2I4MGEwYzM5MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1f545b43a794e2a8f8ff7912e412f4b",
+      "statement": "`public/openadaptivedistrict/first-draft/` is an archive of 18 superseded files that keeps its own visual style and must not be restyled; `.prettierignore` excludes `public/openadaptivedistrict/`, and the action plan body links to several archive files.",
+      "evidence": [
+        {
+          "resource": "repo://.prettierignore#L15-L18",
+          "version": "repo-lines-v1:sha256:a7e0edb82673878e3801f1fbf7159847e9651d58df4c9dcab6179c0298c2733a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyYjA0ZmJjMDAxYWQ2NGJmM2U1MGI5MjFlNTgzNjEyZTYxYzllZmIzMGEyYTllYjYwZDIxMDJlZDc3MmRkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGE4NjY0ZTY4ZWI3OGQ0MjNhY2E4YmNlMWJiOWJkNTFmYmRhZTc3N2I1ZmI4NmMxYjZhNzYxZWM0ODIyZjIyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNiMWY5OTcxMThlMTM3NDE1MjMxZTRiNTMyMDY1YmUzOTk2MmQ0NGFiMTRhYzQxZWQwNTkwMDg4N2YzYmI0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjI0M2Q2ZWJlYTY2ZGE4NTRkNGY2N2FkZTZlNTJkNTdmYWVlOWRkNzFjZTNkZTI3ZTA3YzMxMmRlODFjZjEwMSJ9"
+        },
+        {
+          "resource": "repo://public/openadaptivedistrict/first-draft/index.html",
+          "version": "repo-file-v1:sha256:5972e61513878a25f23d4ea3c87ffa4530f2da10e6983d26acd7f9b7ff9e60ca"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/action-plan.md#L62-L62",
+          "version": "repo-lines-v1:sha256:acb299a2fffa37cc1df0aa22e5b6fec53cb53a416036f67c46d057f3f0537b30:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNiMjk5YTJmZmZhMzdjYzFkZjBhYTIyZTViNmZlYzUzY2I1M2E0MTYwMzZmNjdjNDZkMDU3ZjNmMDUzN2IzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNiMjk5YTJmZmZhMzdjYzFkZjBhYTIyZTViNmZlYzUzY2I1M2E0MTYwMzZmNjdjNDZkMDU3ZjNmMDUzN2IzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRmZWZmY2Q1Y2Q4YWFlMmU2YTQzNDYyN2IxMTRiY2M2YTMzYjk2Y2JjOWY2YzFhNjQ4ZTlhODVmNDQzNjI3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YxY2I3MTQ3OGRjMWY5ZmZmYWZhZWJiMTgzYzdkNjk3ZGE2NDdjMzJmYzM5NTIxZmMyMGNjMzk1N2FhMDRiYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a33bfe267acb458ebdcdaaf2757b5726",
+      "statement": "`scripts/content-new.ts` has no `protocol` case, so scaffolding a protocol document with `content:new --type protocol` omits the required `label`; new documents are created by copying an existing file.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        }
+      ]
+    },
+    {
+      "id": "claim_517f1bc7a644414f83a2c4b27f51f110",
+      "statement": "The in-site section index lists the series documents with the OadCycle component and links to the district's contact Google Form (`OAD_CONTACT_FORM`) in place of a published email address.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/open-adaptive-district/page.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:226144fe815b0b0a3b73b62ac4f7146e1d116a2f5f93c145f6f32b69c7674167:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FjOTM1NjAwYzgwM2M1OGNkOWJiYzZmMDI2ZTljYjFiZmVjNGQ3NGZlZjJkZmZkNTQ3NzBiNjQ2ZWRkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTVlYzhmYzQ1OWE0ZmM5ZWI3MDZkNzBkZThiZTQ5MDMyNjM4MGExZjQ1OTVkYWJjN2MxMjVhMjQyNmY3YTEifQ"
+        },
+        {
+          "resource": "repo://src/lib/oad.ts#L19-L30",
+          "version": "repo-lines-v1:sha256:1a2b1f056d1139dbac9fbe89ed2b6548b9c75fc6211494f2f17da4db36923d36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzdmMDA1ZTQ0ZWI5NjcxODhlMDM5YjdhYWFkYjVhZDRiMDQ0YjkyZWE4OTUwNjNhZGUwMzA5NjE4NTgzNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhN2NhMTNjMDJhMGIwZDFjNTEyMjMyNGY3ZTcxNzg4NWE2ZjFkZDE1ZWJkOGM4MGZiN2FlN2QyNWE0NDg1ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjYWJiOTU2N2Y2NTBlZTkyMzViZjgxODJiNDg4MDg1Y2NjN2Y2YjY0NjBlMDI1ZTBhMWY1NzlhZmM3Njc4MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4M2I2NDE2YjQxN2U1NGIzNzliYjQ4YzZjOTRjMmJlMzE0ZDdjNWEwNmFlYTI0YjY3NDk4ODVlMmRjN2UwZDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

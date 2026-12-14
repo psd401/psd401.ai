@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8c99ebb7883721e73b808da769bf0d0e34293c3a681fac334c2f4bf992a341a2",
+  "claims": [
+    {
+      "id": "claim_f1c56824657a43d3ae6c2c0e772b04b5",
+      "statement": "Every redirect in next.config.js uses permanent: true, which emits a 308, and the redirect targets preserve slugs (for example /blog/:slug to /writing/:slug), so a slug must not change for these mappings to hold.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_55923e19cbef4ce9a6c32bcf784fc4ca",
+      "statement": "/tools, /articles and /use-cases are deliberately not redirected: they hold 92 of roughly 200 pages, and moving them would put the largest content set behind a redirect hop for no gain, so their URLs must stay where they are.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/lib/site.ts",
+          "version": "repo-file-v1:sha256:142f16b030efa634ba028f0e65fe89790c7c55bcffc4d7e1213ebfa51c6454a1"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9b76b07884d46ab8c490547d14ff8f3",
+      "statement": "The redirects contain no :path* wildcard under /openadaptivedistrict, because the five printable pages and the first-draft archive must keep resolving; the one removed archived action-plan page has an explicit redirect to /open-adaptive-district/action-plan.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://public/openadaptivedistrict/first-draft/index.html",
+          "version": "repo-file-v1:sha256:5972e61513878a25f23d4ea3c87ffa4530f2da10e6983d26acd7f9b7ff9e60ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_8427a39407e044f98e98abf942af684c",
+      "statement": "Concept pages are served from the file-based route segments and their generateStaticParams come from the content files, while the page canonical, JSON-LD, sitemap and API URLs use the concept's resource frontmatter field; the schema only requires resource to start with '/', and content validation accepts either resource or DIR_TO_URL/slug as a known link target, so a resource that disagrees with the file location is not rejected.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://src/app/software/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:15f8dcd66247189eba687cf47ec7c52668274dd7552b867b84d6994bb6cf7b0d"
+        },
+        {
+          "resource": "repo://src/app/writing/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:6c8651a6d705fea5fc22e9f3b3a3b8edddd39d34ceb63064acca0220d25d5341"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_17457040cf5745c59f5d5831b356b4e2",
+      "statement": "Use-case URLs embed the URL-encoded category: resource is /use-cases/<encodeURIComponent(category)>/<slug>, while the lookup getUseCaseBySlug ignores the category and resolves by slug, and the page canonicalizes to the concept's resource, so stale-category links resolve and consolidate onto the current URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/use-cases/%5Bcategory%5D/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:3b6c3f5702a5d413bf4208f6e2dd34af3fa1399bb8805d3a7b1daf6ffa132c00"
+        },
+        {
+          "resource": "repo://src/lib/use-cases.ts",
+          "version": "repo-file-v1:sha256:e2637f2a7629c5d0c0ecdf482f5385d928a2ae88dc9734fd3acd1b3a87634f40"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8847bd026ae416eb6380533a9b13d50",
+      "statement": "Open Adaptive District printable values are validated as ^[\\w-]+\\.html$ and the printable route is statically generated from them with dynamicParams disabled, so a changed printable value stops matching and its old /openadaptivedistrict/<file> URL returns 404; the printable page canonicalizes to doc.resource.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/openadaptivedistrict/%5Bfile%5D/route.ts",
+          "version": "repo-file-v1:sha256:2f87c484ee45aad8f9debaa2cb85d047632677efc076c2b2836c8dad7ef860dd"
+        },
+        {
+          "resource": "repo://src/content/open-adaptive-district/start-here.md",
+          "version": "repo-file-v1:sha256:8f1adc9bbfd51541cd5f83116c6c38fc8b6d3424082c12e33bf30c8fcb2e5896"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_513f3621a7e2499099eece54ecc566f7",
+      "statement": "Section URLs are defined in several places that must change together: section href values in src/lib/site.ts, DIR_TO_URL in src/lib/schemas.ts, CONCEPT_DIRS in next.config.js, the hard-coded landing-page list in scripts/content-validate.ts, and STATIC_ROUTES in src/lib/all-content.ts.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        },
+        {
+          "resource": "repo://src/lib/site.ts",
+          "version": "repo-file-v1:sha256:142f16b030efa634ba028f0e65fe89790c7c55bcffc4d7e1213ebfa51c6454a1"
+        }
+      ]
+    },
+    {
+      "id": "claim_28ebbe3cc56247dd95590ce907ee55e7",
+      "statement": "STATIC_ROUTES is a literal array feeding the sitemap whose entries are not verified at build time; neither scripts/links-audit.ts nor scripts/agent-audit.ts reads it, so a wrong static entry would not be caught by the audits.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_55275e6036c34f7a9d27592302f40c44",
+      "statement": "The sitemap is built from STATIC_ROUTES, use-case category pages and the non-draft concepts' resource URLs, and excludes draft concepts and the printable /openadaptivedistrict/*.html copies, which canonicalize to the in-site Open Adaptive District pages.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/sitemap.xml/route.ts",
+          "version": "repo-file-v1:sha256:27006e337b244a72bcb90218c2629c09edfb415f04c96cb67c45953072cfa653"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_343c2fbc8ec1466e9dd82742c05fafd5",
+      "statement": "scripts/links-audit.ts checks pre-redesign URLs rebuilt from the git baseline commit e776864 and refuses to run if the baseline is missing required content directories; it treats a 200 as passing and a 3xx as passing only when it resolves to a 200, and it defaults to http://localhost:3000 with a --base override.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    },
+    {
+      "id": "claim_afc3e88a5813400284a098778d685002",
+      "statement": "links-audit's URL list is hard-coded (baseline routes, machine surfaces, the five printable OAD URLs and new surfaces) and does not read next.config.js, so a newly added redirect is covered only if its source URL is added to that list; the comment in next.config.js claiming automatic coverage is inaccurate.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d9d9b17ca3347f9a2e133f6f2df7435",
+      "statement": "scripts/agent-audit.ts exercises the public site over HTTP, checking markdown content negotiation with Vary: Accept, body parity with the .md source, HTML for browser Accept headers, markdown 404s, trust pages in the sitemap and /okf/index.md, and it defaults to http://localhost:3000 with a --base override for production checks.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        }
+      ]
+    },
+    {
+      "id": "claim_2572ce2eec894666a2448b0203a6432c",
+      "statement": "Content validation checks that site-relative page links in concept bodies resolve against known concept paths and section landing pages, so renaming a slug or changing a section path makes body links that still use the old path fail the content gate.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb8931fede23420a8b02e0f750e6ff0e",
+      "statement": "In CI, content:validate and the build run before the audits; the audits run against a server started in the background after build, and the checkout uses fetch-depth 0 because links:audit needs the pinned baseline commit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        }
+      ]
+    },
+    {
+      "id": "claim_de8845590a1b488a878006d151ea34c1",
+      "statement": "The rewrites that serve .md files and negotiated Accept: text/markdown responses target /okf/... paths, but in the checked-out source src/app/okf contains only page.tsx and no catch-all [...path] route, so raw markdown responses and agent-audit's /okf/index.md check depend on a route not present in this checkout.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_def982859684474b90dae3ae4d31d14a",
+      "statement": "AGENTS.md is the contract for public URLs: every URL that existed before the 2026 redesign must still resolve, file names are permanent public URLs, use-case category URLs must not be tidied, STATIC_ROUTES entries must be real pages, and printable values must not change.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

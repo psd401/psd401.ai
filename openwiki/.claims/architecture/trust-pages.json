@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f674005852da65ab07a19ef2e19fd584fac3f65e74eaa2cbef01c61793a4b3cf",
+  "claims": [
+    {
+      "id": "claim_0d5ed7cae59f41b08fa0710b518c93eb",
+      "statement": "The three trust pages (/about, /contact, /privacy) are defined in src/lib/trust-pages.ts as TrustPage records, each with a key, path, title, description and a single markdown body string.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/trust-pages.ts#L1-L150",
+          "version": "repo-lines-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_935a6542cee84da487d45e929d23f5e9",
+      "statement": "The same markdown body string serves both shapes of each trust page: the HTML route renders it through MarkdownContent, and a request with Accept: text/markdown receives it verbatim, prefixed by a level-one title, from the markdown route.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/components/TrustPage.tsx#L1-L61",
+          "version": "repo-lines-v1:sha256:82b464cdea159673674f874793c44b1c592023f4f2a611d4c81dd0c482add077:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FjOTM1NjAwYzgwM2M1OGNkOWJiYzZmMDI2ZTljYjFiZmVjNGQ3NGZlZjJkZmZkNTQ3NzBiNjQ2ZWRkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/lib/agent-markdown.ts#L55-L58",
+          "version": "repo-lines-v1:sha256:581ffeda35140c2a5fc259a74828039e57ea838331c15217039b8f2bdd9db5eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlhYTM3MmY3Y2Q3MzBmOGUyZmRmODRmMWJmMTYxNDExNjA4ZDBkYzY5ZTcwNzZlZmI1YjA4MzNhNWNjMWE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg3NGExYTczMjUxOTJlYjVlYWZhNmViNTk5NTBmNjgwZWM3N2QxYzA2ODljZGI0MDQ1Njc5Mzk3OGEwNmRkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRlN2VlYWIwOTc1OTE2MGZjNmIyNjgxYWExNGFjNmU5NjAyZjUxNGQ4M2ViZTdlZGUwNTcwM2EwNTE1YjgyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb3e33e26c9c4af595be3e83d585d930",
+      "statement": "Browser requests for trust pages are never rewritten to the markdown route, because the negotiation rule matches only when Accept mentions text/markdown and does not mention text/html.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js#L60-L70",
+          "version": "repo-lines-v1:sha256:afe645a3991b181c9f3e982fa30ec717adfe7d9c13ba84884e4859f3c668e844:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MTMzZDlmOTM2MDkzYTllY2EyNDg1MmI5NTM3OTQxMjE2YzkyMjQ2Nzk3ODJjZjdkZDI5YWNlZjM3OTZlODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxY2RkMjE5YmVjNmYwZjNmZjQ3ZDlhMmRkZWJhZDZkOTE2NjZjNTEyMDQ0YWE1Yjc4ODYwNTNmNDQzNzk3NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmYjBlYWZkNDRlYTAzOWM4MWEzYjg0MGMxNzdmYWQ1NTY4MzI0YmI1MDY5OWIyOTlkY2VhYThhYzI1ZDRjYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZDY1ZDEzNzQ5MmRmOWNkNzJjNWVjNmUzYTVmZDIwNTQyZmZmOGIzNjNkZTk3ODBjODIxNzhkMzIzMjc4NTEifQ"
+        },
+        {
+          "resource": "repo://src/lib/agent-markdown.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:1995596fb607fa8ac8d785096d2ee11de2f8d097e24462dd19817ca200602b07:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NjViNTQzZjkxNzc3Njg1OTBlZTJlNTkwNjBjNThlZDlhMjQ4ODNiZmVhOTQxOWQzNzAyNTFmYmJlNjc3ZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c2eddfd7f3441d7bfbfa57fb79477f7",
+      "statement": "Markdown responses for trust pages are built by markdownResponse with Content-Type text/markdown, Vary: Accept, a shared-cache max-age and CORS allow-origin.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/agent-markdown.ts#L17-L27",
+          "version": "repo-lines-v1:sha256:3521f497c3876371a8fe7812b5049d7f710e5e71aa4984d45d0156553d32e1ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNGVhMGQyNDY3ZTdjYTQ3NzgzNzdlMDVkMjRjZDZkNmM5MjQ0ZGQxNjEwMmJiNDczZTk0NTI2MzQzM2IwYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNjY5OGMzNzY5YzMyY2JkYzYxNzg5MzZlNDc3YzQ2Yjc5OTdlNzRiNWQ3ZjUwZTdlZGVjMWY5ZTgyOGU2OGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fca4eeeb74a4f34a26986faf1649ded",
+      "statement": "The contact address is defined once as CONTACT_EMAIL in src/lib/site.ts and interpolated into the about, contact and privacy bodies, so the address is not hard-coded in trust-page prose.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/site.ts#L35-L37",
+          "version": "repo-lines-v1:sha256:0f3a1c88acd4680aebb04570f12e6b79abd4ba61bccbfb3e2be757a93635ecd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWM1MzcxNmZiMmRiMTFlOTE4NDAyNzI0OTM5ZWRlMmQxM2MwOWVkMmYxYTZhODExN2ExNzUwODNhNGM4MGRiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODYwY2VmMTg2NDkwOTdhNjg5ODg3YTk5OWI1YTEzOTVhZDUzZTJiYzFlMjJjMzYzNTQ3NzhlNTU1YjE2OTNiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGYzNTM2MjRiNGNhYjZjOGZlZGE5OTFkMzg5MDIwZTM0NjEwMzMyMzg1OThkNTg3ODI1NmMyOGZjOWViN2M3OSJ9"
+        },
+        {
+          "resource": "repo://src/lib/trust-pages.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:598a609864f3960e57690f552c78260870bda2b40113a536b819d698f16971cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjMxYzE2ZjNkY2FhNDJkYThiY2VmZDNhODg1NzNjYjQ0ZTY0ZTEzMTk4YmVlN2NiOWMzMGQ1ZTc1NzE2ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1M2FkZGY3ZTljMTQ2ZjE1MmVmMTBkMjM5NTVhZGExOGE1YjcwNjQ0N2QzNzliOWQ1NTlkNmZhNjY4NDk0NjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_987a4bda2d894270a067373f9f0bfaa5",
+      "statement": "The trust-page header comment states the privacy invariant: the privacy page describes what the code does, so any change to data collection (Google Analytics in the root layout or the Field Notes driver) must change the privacy text in the same change.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/trust-pages.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:ab3e43d4c866771f401fe150948aaa13e3688a8280153b8dab0c0dd47178322c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MjcyMzliNDYwMjEwOTUzNzE3N2IyMmJiMDdmNDk5ZDY0OGZjZmFhNDBmNjhkYWUxNjdkNTk2ZmIxMzhmYTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e291190f091049c49f6c9c40f813b412",
+      "statement": "Google Analytics is loaded in the root layout through two next/script tags with strategy lazyOnload, so the analytics code is a data-collection point that the privacy body must describe.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx#L84-L108",
+          "version": "repo-lines-v1:sha256:5f92e609a7841092826e3bc9fb2d3d6e084fd2840778eef3fc4fad0f0318ef1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYjM2OGViNWExZWIxZmU0MmFlOTQ2MGVkZTZlYmE1NjYwZGJhMWE3NmZkMWJiNzJkMDliZjAzMTIyMDQyOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTU5M2ViODNjNzlmZTljNmQyNjhkMWMxYjg3ODdhMDkyODEwODYyYjIxZmU4YTFkMTYyZjRmMWQxZjMxMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxOTI1ZmE2OTU0MTY3OTgwMDlmNTFjMmJjN2NjYWIzOTEzMjJlOTk0ZjYxZDZmMjdiNjUwOTAzNzUzMjAzMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkODBhOGVhNTdiZWYyMGM2NDEzMzBiNjM3ODg0NGFiMmM4ZmZiOTQ5ZTc5YjJmYzM1MGNjMWM2Y2E2NjA5ZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b0aad1c2f384529ad1de2b13c2fcb48",
+      "statement": "The Field Notes production driver stores subscribers in DynamoDB (DynamoStore) and sends confirmation and issue email through SES (SesMailer), with the driver chosen in src/lib/subscribe.ts, so the subscriber data described on the privacy page originates there.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:78366005fc9e8b8572f2eb8ac05c301a7d3990a6e6f65b58ecf56bcfa8834dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZjE5YTRjMjIyMDQ4M2MzNDFkZDBiOTEzZDA5YjM4ZDZjZDg1YTc4ZDE0NDRiMzc0ZDNhMzdhM2ZkZTg4OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZDc5MGM4N2Y0YWNmYzE1YmI4ZDk1ZTI2ZTJkM2YyNTU4MGNmNmZjMzAxZWNjOWI4YWE4OTM4MzRjMjMwYWMifQ"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:97232ed9877550fce349e26b8318883dd927fb85ad0e205687012de15761cbad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYzdlMzk4NjRiOTljYjE5ZWUxYmJmMjI3OTg3MTFjMGQ0OGU1NTQ2NjQ1Y2U5MzVjODEzOTkzYTQwNTdkNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_138abacaad42469589011783013fcffc",
+      "statement": "A Field Notes subscriber record holds the email address, a random sid, status, a SHA-256 confirmation hash that is removed on confirmation, an unsubscribe key, timestamps and an expiresAt TTL that is present only while pending.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts#L95-L115",
+          "version": "repo-lines-v1:sha256:d0f3522929c5f0a8036e025932e5fb5c06f8a1c17ce5f2ac1bd2ea52caa78682:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMWJkYjI1Zjk3MjVmM2E4MTMyOGVjZDNjNTVlYmE5Y2YxMDM5ZTRlNjc5YjYzNTZiZjdiYjEwNDRlNmUyMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MDJmNTJlN2RmOTQzZDQ5NGM2M2Y5ZmVmMjE0NDU1MTAzM2VkMGI1NjdjNWNmMjY4ZTA3MDI3Nzc3NTdlNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZWMwNGEyMGRlNDExY2RjOGRiOTBkZjBhYTY1NTk5NzliMzMwMzA5Nzg3MTQ2NjE3NjdhYTY4MjQ0NTg4YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4OWRlM2Y0MTdiMDkzYjBkZmI2OTdjMjllOWZhMzNlMjBhN2I2NjA2NjA0MmQxNDY5YzQ3OTA4NTliM2UyMjIifQ"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts#L30-L50",
+          "version": "repo-lines-v1:sha256:0860e228a80da3fd53dd3ac65f6bbb0eca3aa0aa664d99898f2e0c28da0970d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOTY1ZDQ1NTFkMDZmMjk4OGMzMjM2NjhiNTU3OTEyYjY5Y2Y0Yzg2NzcwMWZhMjFjNjhiMzlmN2MwMjI0MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OThlNDg3ZmMxM2NjYzM1MGQ5ZmFmMjdkM2JmOWJjZDY3ZWJhZWYyY2Q3NDhhMzFlMGI0MDNmYjI0MjQ5NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyY2RmNzFiY2MyMTFlMjkzY2Y1Zjk5OTE3MDkyNzllMjA3M2M4NmYxMWM4NjYzNjkxNDA0ODczNGJlYWJhNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2OWViNzg1MjBhODJmZDNmYWE0ZjU0MTJkZTUyNTdlOTQ3YjkzNDU0YmNlYmQ2MTAzN2ZjMDA2MGQyYWViZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01204ccdaca34380aaaf0843ee008748",
+      "statement": "Field Notes confirmation and unsubscribe links identify the subscriber by a random sid and carry tokens in the URL fragment, so the email address never appears in a link, server log, referrer or analytics.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts#L1-L25",
+          "version": "repo-lines-v1:sha256:b973162124f56e13b761d4fc8167e05c61dc1cf2a3a00a2c529c77a6d3e0cd7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkYTNmYWFjZDlkNjA5YzUyNWRiOGQyODk1YjA4OTQzNzdiNDljMjNkNGI0MTA2YTc4MTM0MDIwNDllMWU0NmYifQ"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts#L70-L80",
+          "version": "repo-lines-v1:sha256:32538d806333882a4e37d78177fcccf423030df0b5479dd2e8ef12eb48a85bdd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWQxYTYzMzkwMjI5Yzc5ODM0N2U4M2EwNDA1NDQxYzk0MDAwMzUyODRhZDE2OGMxYmY2Y2RmMWQ3MGEzNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYTY2ODE0MjcxNzdiYjIzNzQ3NTVhMGY1ZmMxNGJlYTQ5Mjg3NzhmNzA1NDgxZDY2YmNlMGQzZDVlODVmNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZWI0MjI4YjY2NTI0OGMyNGExYzYyY2RjMThmYzgwYmVkMWIxZDhjOTNkNzQxMGYwNjYxOWI2OTYzYzYxYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YTAxNzY4OGE0NWM2NTk2MjFiMmQ5MDE0MTg5MjdjMzZhODdmODNjYmZjNTNlYzZiZTdjZDFkMGYzNWVlNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_789a2c611b59410890dd78630a68a063",
+      "statement": "Unsubscribing deletes the subscriber record outright and no suppression list of former subscribers is kept; unconfirmed sign-ups expire via DynamoDB TTL after seven days.",
+      "evidence": [
+        {
+          "resource": "repo://infra/field-notes.yaml#L40-L60",
+          "version": "repo-lines-v1:sha256:19887e5d571223739882cee5ee33b2f9a6826449317719c95c8aea4ba524cbef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNmEwN2FlMDJjNWI3ODQ3ZThhOWRhMmQ5Y2RiMDRiYTM5M2YzZDYwYTVkOGY5YzI4OWQwMWRmMzFiNmI0YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzg5MWFkMzk2ZWY3MjBiYjI1OWE5Nzc0NjljODdiMDIwODFjYTRjZjFkNTY1NWE4Zjk5YWE3YWZjNWI4MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhM2IwZGJmYWYxZWUwZDc5Y2RkOTE5NGE3NzgwNDJiZDM5OWViYTIxZTcwNDBkMDMyMDdkNmNlMGNiMTdmZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxOGRlNWQ4NTRiMjkyYzcxZGM4ZjNlYWZjNTVkYzA5MjQ4ZGU4OWFjNTczNzI5ZGQxZTA3NDQ5ZWYzZGQ5ZjYifQ"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts#L150-L165",
+          "version": "repo-lines-v1:sha256:ff9293120d16fea649344766ac59f4ca8790c72d6f89f560a8465de14e031b03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNDk0YzdhNmQxZjMzOGI4MGEzN2QyNDEzZmFjZWYwN2I5YThlYzlkMzRmMjc1ZmY1OTBhOGM3ZGJjZmU4ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZTIxNmQ2MDc5YTM4ZmY5Mzc4ZGM4NmMzYmNiN2ZlMWM0MDk4NDQ2ZmNjYTg2Mzc0YTU2ODRjOGY0ZjEzMDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YTEyMmFlYjFjY2UxYjg5NzFmZTc4ODk4YmNmYjcxZDk3YjJhM2YyZjVmZDM2NDE5OTNhMGNkNDMxOGI2MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_df08d60a5fa84b04b126cab6b083ad17",
+      "statement": "The subscriber table in infra/field-notes.yaml has TTL on expiresAt and point-in-time recovery enabled, which are the infrastructure facts behind the privacy page's retention statements.",
+      "evidence": [
+        {
+          "resource": "repo://infra/field-notes.yaml#L44-L70",
+          "version": "repo-lines-v1:sha256:a71d3d33506d388677f904ab4b522f2d9ecc5c5fb47a161ac9fd47f8fe05f977:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMDYwMDYzYTk5NDg2Y2JiZGI2Y2VkZjNjNThiOTE3NzBjZGQxOWQzZDE2NDQzMjNiMzg5MGFmMGFjZjdkODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNDIyZjVmZDBhZmJmMDAxMTg1NGRjOGUzOGZkYWRjNTIxY2MyNzlhMzc5ZTVmZjEwYjc5ZDlhMTMzMDExNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNTJhN2JjNGIyYzQ4OGNhZDZkMjFlMmIxNWMwMmM3MjViYTVlYjIwM2Q4NmMyOTI4ZjBmZjY5NWNjNzBlMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZjA0NDA2ODZmMzZlOGIyM2JmNzNiYWJjNTU5ODk3OWVjNmQyN2EwYjM1MDkzNGI4M2NkYTQyN2NlMzE1MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce9acf63365149cbb8a5e8f2f31ac534",
+      "statement": "The memory Field Notes driver is for local development only: src/lib/subscribe.ts refuses it in a production build, and it prints confirmation links to the server log instead of emailing them.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/memory.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:eb6cfb013971226ee27c4f0fdba2274e2f53f354d42568167890db96871d662c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2EwOWU4Yzk0Zjg0NTBlNDVkZjY2ZjZkZmJmOTg3MTFhYTlmZmEwMDhkOTA2MThmYTJhY2ZlNGYyYzcyM2YifQ"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts#L1-L25",
+          "version": "repo-lines-v1:sha256:f0a39cb72504c8ee7c323401ebc2a42f7accca1ec727b6d53c08144bfef1af6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMTAyZDY5YWI2NGFlOGZhMTY2ZmQ3MTU4MmVjYjAxZjNlMzIwM2UwOTU2YjM5ZmRlMjZjNjAyZGVkYjQ2OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNmQ5ODUzNDcwMTFiNzg0ZjU4NDE2ZDY2NDVlMGMxNGU2OGIxM2ZlNWE5OWVkMDk2NmYzZTFjMjhlNWJmNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b383f57587b8431fb35c56c03ee644fa",
+      "statement": "The trust pages are included in the sitemap through STATIC_ROUTES, which the sitemap route reads, so the sitemap lists exactly the three paths that exist.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/sitemap.xml/route.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:933204f6106df79b0acd3e0df3bd867a9886eafdf674b17f15af38b63e340649:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YzcyNTU2MWZkMzYzY2RhYTk3MzEzMDM0MGY1ZWJiZjhiOTFiNTcwNTY4MjcxNDQwZjRlMmIwNWYwZTBiMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMGU5N2JlMTMxZDE0MWY2ZDk3ZjE4MGI2ODRlOTU5YmM4MmU4ZjZkMzk0OGMxYWFkZTkyMTg5YmQ1Yjc5N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NTliMGIyNjIzMWNmYjBhNTFlODE3Y2YyMmFmMjg0YjA1MTFjM2UzZWYyZTUwMzIxZmVlMDQzZDg0ZjZiMDUifQ"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts#L76-L88",
+          "version": "repo-lines-v1:sha256:dd02cae06d677a14651f29bf49eb6feffa27cc7b26f77e5bcaf911b538508e27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkODcyY2ExYTc2OTVhNzU1YzA2MTk2N2Q2ZjVhOTM5NjBkZWNkZjlhZDU0YmIxNTJhN2ViNDBhYWEwOGM0ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNDNiNDZlZjQ0NWY2ZGEzOGZjOTc3NWUxNGM5ZWUyYjc3ZGRjMmY0NzFmZmRkMmM0MDJkMGU3MGVlZGRiOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlZmUyNDkzYjk5NTljNDBhZDkwZTEyNTg0NGViOTZhMGEyMmRmM2Q1NzU1MTM2MWViNjBhYWM4ODU0MzVkZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNDNkNzdlNzdiNWExNTU5ODM4ZGM3OTRlNmQ4MmI0ZTY2ZmUzYmZkY2E1YzdjMDg2YTBlZmJmM2Y0ZGEwZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0faa4810c261497ca83e06b09e2ee25b",
+      "statement": "scripts/agent-audit.ts checks each trust page over HTTP in both HTML and markdown shapes, requiring at least 500 characters of text in each and presence in sitemap.xml, but it does not verify the privacy text against the data-collection code.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts#L1-L25",
+          "version": "repo-lines-v1:sha256:f088ff2d57ac3de178127dd3a5a3a377c00b802f4f0826ae4700fc516acf7929:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYWMxOWQzOTEzZTNkZTVjN2E0ZTdmYjhmOGY3OGM1NDM3MjgyMmJlMmNiY2M0NWM5ZWIzY2Y1ZDIwZGQ5NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYjkyNjQwNDg2MzZhN2Q2MWRiYjYwNDdlNmNmYzAxMTk5YWQ5OTRhOTdiNDQxNDk3MzBhMTg2YjdmYzY3NjkifQ"
+        },
+        {
+          "resource": "repo://scripts/agent-audit.ts#L180-L200",
+          "version": "repo-lines-v1:sha256:2bd4120f427abf3c621c4cf2d87b5819681b830970a80df14b435511d022346e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YmE2MDI4MmJmOTVjYjRhOTExYWFlZDBhZDFkNjhiMGFmZGQ5Mzg0Njg1NDc3ZGE5YzU1ZmE4ZjQ0YWQzZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMjM2MzIzYTNlZGFjYjhjYjAyZGFmZjJiZWEzNTcyMzQ1ZDQ4Mzc5NWNhZDc2ZThhN2NmZmNjMzE4YjQ2MTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4NTZjYWU5MDdiMGU0ZDE3ZmRmYThhOTM4NWNhNjE2MDQ1YjJhNWViMGI1YzhmY2Y3OGI4ZGUxMDhlZjA4NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNGJlOGU0NmExNGM4ZmY2OTMzNDFlNmE5NTdjYjc5ZjI3ZWFhN2Q3MDMzMGMxMzBjMjE3ZjZmYTIzZDNiNDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

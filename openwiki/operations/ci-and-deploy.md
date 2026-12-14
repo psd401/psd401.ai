@@ -1,32 +1,70 @@
 ---
 type: Operations
 title: CI, validation scripts, deploy and repo automation
-description: How psd401.ai is validated, built and deployed (GitHub Actions CI, org reusable workflows, Amplify bun build spec, husky hooks, Dependabot, OpenWiki workflow) and which audit scripts act as the repository's tests.
+description: How psd401.ai is validated, built and deployed (GitHub Actions workflows, PSD401/.github reusable pins, Amplify bun build spec, husky pre-commit hook, Dependabot) and which audit scripts act as the repository's tests.
 tags: [ci, github-actions, amplify, bun, audits, dependabot]
 openwiki:
   roles: [operations, delivery, testing]
   change_kinds: [ci, deploy, tooling, node-runtime]
-  source_paths: [.github/workflows/ci.yml, .github/workflows/psd-ci.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/workflows/claude.yml, .github/dependabot.yml, amplify.yml, package.json, .husky/pre-commit, scripts/links-audit.ts, scripts/agent-audit.ts]
+  source_paths: [.github/workflows/ci.yml, .github/workflows/psd-ci.yml, .github/workflows/openwiki-update.yml, .github/workflows/security-scan.yml, .github/workflows/claude-review.yml, .github/workflows/claude.yml, .github/workflows/dependabot-auto-merge.yml, .github/dependabot.yml, amplify.yml, next.config.js, package.json, .husky/pre-commit, .prettierignore, scripts/links-audit.ts, scripts/agent-audit.ts]
   test_paths: [scripts/content-validate.ts, scripts/field-notes-selftest.ts, scripts/links-audit.ts, scripts/agent-audit.ts]
   invariants:
     - There is no unit-test runner; the content validator and the Field Notes self-test are the tests.
     - links:audit needs full git history because it reads a pinned pre-redesign baseline commit.
     - Workflow uses refs are pinned to commit SHAs and kept current by Dependabot.
-    - All five org reusable callers (psd-ci, openwiki-update, claude-review and its skip variant, security-scan) share one `PSD401/.github` v1.1.0 SHA pin.
+    - The org reusable callers use two PSD401/.github SHA pins, v1.22.4 (bf041d7) for psd-ci and the Claude review skip job, and v1.24.0 (35a8234) for openwiki-update, security-scan, claude-review and dependabot-auto-merge.
     - bun installs and runs scripts; Node 24 runs next build and tsx.
     - "Node 24 is the runtime everywhere: ci.yml, psd-ci.yml, amplify.yml (nvm install 24) and the engines floor >=24 in package.json. @types/node tracks it and Dependabot ignores its semver-major bumps."
+    - Every workflow sets a read-only default token except openwiki-update, which grants contents write and pull-requests write at job level.
   validation_commands: ['bun run content:validate', 'bun run field-notes:selftest', 'bun run type-check', 'bun run lint']
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-14T08:20:01.091Z
+sources:
+  - id: openwiki-source-79b37831c9c81206da1d88ec
+    resource: repo://.github/dependabot.yml
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-a2f4abc06f837a45024baadd
+    resource: repo://.github/workflows/claude-review.yml
+  - id: openwiki-source-13781be5db8178fdbc9f2f9b
+    resource: repo://.github/workflows/claude.yml
+  - id: openwiki-source-0767dcdcf3570ba72e794f9b
+    resource: repo://.github/workflows/dependabot-auto-merge.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-2ec11422580d5c42b11b6396
+    resource: repo://.github/workflows/security-scan.yml
+  - id: openwiki-source-43c41f18d49c25a86be5e9ae
+    resource: repo://.husky/pre-commit
+  - id: openwiki-source-f235d856bed1fd44853c5195
+    resource: repo://.prettierignore
+  - id: openwiki-source-7eb3baf3e9deaac32df9d548
+    resource: repo://amplify.yml
+  - id: openwiki-source-366c232eea347a5e87be9160
+    resource: repo://docs/field-notes.md
+  - id: openwiki-source-4bc425e7f1981c364cf98e11
+    resource: repo://next.config.js
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-3afed8861dcfde25369bd3e5
+    resource: repo://scripts/links-audit.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
 ---
 
 # CI, validation and deploy
 
 ## Runtime and tooling
 
-The repo standardised on **bun** (lockfile `bun.lock`, no `package-lock.json`; Bun pinned to `1.2.23` in both `ci.yml` and `amplify.yml`). Node 24 runs Next.js and the `tsx` scripts; the floor is set by the `engines` field in `package.json` (`>=24`). Package scripts live in `package.json`; `bun run validate` chains lint, `format:check` and `content:validate`. The pre-commit hook (`.husky/pre-commit`) runs `lint-staged` (Prettier on js/ts/json/md); `.prettierignore` excludes `src/content/` (authored text, see [publishing](../workflows/publishing-content.md)), `public/openadaptivedistrict/` and `openwiki/`.
+The repo standardised on **bun** (lockfile `bun.lock`, no `package-lock.json`; Bun pinned to `1.2.23` in both `ci.yml` and `amplify.yml`). Node 24 runs Next.js and the `tsx` scripts; the floor is set by the `engines` field in `package.json` (`>=24`). Package scripts live in `package.json`; `bun run validate` chains lint, `format:check` and `content:validate`. The `prepare` script runs `husky`, so installing dependencies installs the git hooks.
+
+The pre-commit hook (`.husky/pre-commit`) is a single line, `bun run lint-staged`. The `lint-staged` config in `package.json` runs `prettier --write` on js, jsx, ts and tsx files and on json and md files. `.prettierignore` excludes `src/content/` (authored text, see [publishing](../workflows/publishing-content.md)), `.next/`, `node_modules/`, `public/openadaptivedistrict/`, `openwiki/` (regenerated by the OpenWiki workflow on every push to `main`) and `package-lock.json`.
 
 ## What counts as a test
 
-There is no test framework. The checks are:
+There is no test framework and no `test` script in `package.json`. The checks are:
 
 | Check | Command | Covers | Cost |
 | --- | --- | --- | --- |
@@ -37,25 +75,112 @@ There is no test framework. The checks are:
 | Redirect audit | `bun run links:audit` | Every pre-redesign URL (from baseline commit `e776864`) plus every `STATIC_ROUTES` entry resolves | Conditional: needs `build` + `start`; run when routes, redirects or slugs change |
 | Agent audit | `bun run agent:audit` | Markdown negotiation, `Vary`, markdown 404, homepage metadata, JSON-LD, trust pages | Conditional: same trigger as above ([surfaces](../architecture/machine-readable-surfaces.md)) |
 
-## GitHub Actions
+`links:audit` refuses to run against a ref that lacks the pre-redesign content directories, so a shallow clone fails loudly rather than checking less than it claims. The default `actions/checkout` depth of 1 is therefore not enough for CI; `ci.yml` sets `fetch-depth: 0`.
 
-- `ci.yml` (push/PR to `main`, read-only token, `fetch-depth: 0`, `setup-node` 24, Bun 1.2.23): install with `--frozen-lockfile` → `content:validate` → `field-notes:selftest` → `type-check` → `lint` → `build` → start server and run `links:audit && agent:audit`.
-- `psd-ci.yml`: calls the org reusable `PSD401/.github` PSD CI with `node-version: '24'`; `typecheck-command` is `bun run type-check` (the script is named `type-check`, not `typecheck`) and `test-command` is `bun run content:validate && bun run field-notes:selftest`.
-- `security-scan.yml`: org reusable security scan (`PSD401/.github` `reusable-security-scan.yml`, pinned to the v1.1.0 commit SHA) on PR, push and weekly cron. Bumping the pin is a Dependabot-driven change, not a repo code change.
-- `claude-review.yml` / `claude.yml`: org reusable Claude review on PRs (skipped for Dependabot with a no-op job that still reports the required `claude-review` check) and an `@claude` mention bot.
-- `openwiki-update.yml`: calls the org reusable OpenWiki workflow on push to `main`, weekly, or manually (concurrency group cancels superseded runs). It regenerates `openwiki/`; hand edits to generated pages are discouraged by the block in [AGENTS.md](../../AGENTS.md).
-- All `uses:` refs are SHA-pinned; `.github/dependabot.yml` updates `github-actions` and `bun` weekly with a 7-day cooldown, grouping minor and patch bumps. It ignores semver-major bumps of `@types/node` so the typings move with the Node runtime, not ahead of it.
+## Workflow inventory
+
+All workflows live in `.github/workflows/`. Triggers and permissions below are taken from each file.
+
+| File | Triggers | Token permissions | What it runs |
+| --- | --- | --- | --- |
+| `ci.yml` | `pull_request` to `main` | `contents: read` | Install, content validation, Field Notes self-test, type-check, lint, build, then start the server and run both audits |
+| `psd-ci.yml` | `pull_request` (any branch) | `contents: read` | Org reusable PSD CI with `type-check` and the content plus Field Notes tests |
+| `security-scan.yml` | `pull_request`, `push` to `main`, weekly cron (Monday 09:00 UTC), `workflow_dispatch` | `contents: read` | Org reusable security scan |
+| `claude-review.yml` | `pull_request` (opened, synchronize, ready_for_review, reopened) | Job grants `contents`, `pull-requests` and `issues` read plus `id-token: write` | Org reusable Claude review; a skip job reports the same check name for Dependabot PRs |
+| `claude.yml` | `issue_comment`, `pull_request_review_comment` and `issues` (opened, assigned) created or submitted events | Job grants `contents`, `pull-requests`, `issues` read, `id-token: write` and `actions: read` | `anthropics/claude-code-action` when an `@claude` mention appears |
+| `dependabot-auto-merge.yml` | `pull_request` | Top level `{}`; job grants `contents: write` and `pull-requests: write` | Org reusable auto-merge for Dependabot PRs, squash merge |
+| `openwiki-update.yml` | `workflow_dispatch`, `push` to `main`, weekly cron (Monday 08:00 UTC) | Job grants `contents: write` and `pull-requests: write` | Org reusable OpenWiki regeneration |
+
+Every `uses:` reference is pinned to a full commit SHA with a version comment. The SHA is what runs; the comment is for humans.
+
+### CI pipeline (`ci.yml`)
+
+```mermaid
+flowchart TD
+  A["pull_request to main"] --> B["checkout with fetch-depth 0"]
+  B --> C["setup-node 24 and setup-bun 1.2.23"]
+  C --> D["bun install --frozen-lockfile"]
+  D --> E["content:validate"]
+  E --> F["field-notes:selftest"]
+  F --> G["type-check"]
+  G --> H["lint"]
+  H --> I["build"]
+  I --> J["start server in background and wait for port 3000"]
+  J --> K["links:audit and agent:audit"]
+  K --> L["kill server and exit with audit status"]
+```
+
+Order matters. Content validation runs first because a malformed markdown file is the most likely breakage and the cheapest to catch. The audits run last because they need a built, running server. The server is killed in every case, and the step exits with the audits' status.
+
+## Permission model
+
+Every workflow sets a top-level or job-level `permissions` block. The org default token is read-only, and the reusable workflows cannot elevate it, so each caller must grant what it needs. The consequences:
+
+- **Read-only.** `ci.yml`, `psd-ci.yml`, `security-scan.yml` and `claude.yml` only read repository contents and metadata. `ci.yml` also sets `persist-credentials: false` on checkout. `claude.yml` adds `actions: read` so Claude can read CI results.
+- **Writes.** Only two jobs write. `openwiki-update.yml` needs `contents: write` to commit regenerated `openwiki/` pages and `pull-requests: write` to open them. `dependabot-auto-merge.yml` needs `contents: write` and `pull-requests: write` to enable squash auto-merge.
+- **OIDC.** `id-token: write` appears only in the Claude workflows, where the reusable and action authenticate.
+- **Dependabot callers.** Dependabot-triggered runs cannot grant `id-token: write` to a reusable, so `claude-review.yml` skips the real review for `dependabot[bot]` and runs a no-op job named `claude-review` instead. That job keeps the required status check green. The reusable also self-guards.
+
+## Reusable workflow pins
+
+The org reusable workflows come from `PSD401/.github`. Two commit SHAs are in use:
+
+| Caller | Reusable | Pin |
+| --- | --- | --- |
+| `psd-ci.yml` | `reusable-psd-ci.yml` | v1.22.4 (`bf041d7`) |
+| `claude-review.yml`, skip job | `reusable-claude-review-skip.yml` | v1.22.4 (`bf041d7`) |
+| `claude-review.yml`, review job | `reusable-claude-review.yml` | v1.24.0 (`35a8234`) |
+| `openwiki-update.yml` | `reusable-openwiki.yml` | v1.24.0 (`35a8234`) |
+| `security-scan.yml` | `reusable-security-scan.yml` | v1.24.0 (`35a8234`) |
+| `dependabot-auto-merge.yml` | `reusable-dependabot-auto-merge.yml` | v1.24.0 (`35a8234`) |
+
+The two pins are not one shared version. Moving a pin is a Dependabot change in the caller file, not a code change in this repo. The `psd-ci.yml` comments also record that `typecheck-command` must be `bun run type-check`, because the script is named `type-check`, not `typecheck`.
+
+### Per-workflow notes
+
+- **`ci.yml`** is the gate. It uses Node 24 via `setup-node`, Bun 1.2.23 via `setup-bun`, and `bun install --frozen-lockfile`, so a lockfile drift fails the build.
+- **`psd-ci.yml`** passes `node-version: '24'`, the type-check command, and a `test-command` of `bun run content:validate && bun run field-notes:selftest`. The repo has no `test` script, so the reusable is given these two commands as its tests.
+- **`security-scan.yml`** runs on PRs, on pushes to `main`, weekly and on demand.
+- **`claude-review.yml`** runs the review on PR open, synchronize, ready-for-review and reopen events.
+- **`claude.yml`** is a mention bot, not an org reusable. It calls `anthropics/claude-code-action` directly, and only when the comment, review, or issue text contains `@claude`. The action's OAuth token is read from a repository secret the file names.
+- **`openwiki-update.yml`** has a concurrency group `openwiki` with `cancel-in-progress: true`. Several merges in a row therefore queue one regeneration. The reusable receives `base_branch: main` and two secrets that the file names. Generated pages in `openwiki/` should not be hand-edited, since the next run overwrites them.
+- **`dependabot-auto-merge.yml`** applies to Dependabot PRs only. Per the file's header comment, it auto-merges PRs whose updates are patch bumps to development dependencies, or patch or minor bumps of the shared PSD401 workflows. Other Dependabot PRs wait for a person. The file sets `merge_method: squash` and `psd_reusable_pins: true`; GitHub merges once required checks pass.
+
+## Dependabot
+
+`.github/dependabot.yml` has two ecosystems, both on a weekly schedule with a 7-day cooldown:
+
+- `github-actions` keeps the SHA-pinned `uses:` refs current.
+- `bun`, read from `bun.lock`, groups minor and patch updates into one PR. Major updates arrive alone.
+
+The `bun` ecosystem ignores three things:
+
+- **`@types/node` semver-major bumps.** Typings follow the Node runtime (24 in `ci.yml`, `psd-ci.yml`, `amplify.yml` and the `engines` floor), so they are raised with the runtime, not ahead of it.
+- **`eslint` 10 and later.** The file's comment says `eslint-plugin-react` 7.37.5 crashes on ESLint 10.
+- **`typescript` 7 and later.** The file's comment says `typescript-eslint` 8.72.1 refuses TypeScript 7.
+
+Each upstream block is marked to be removed once its blocker ships.
 
 ## Deploy
 
-The site is an AWS Amplify Next.js SSR app (the app id is noted in `amplify.yml`). The checked-in `amplify.yml` overrides the console build settings: `nvm install 24` (the build image has Node 22 and 24, and Amplify sets the SSR compute runtime from the build's Node version), `npm install -g bun@1.2.23`, `bun install --frozen-lockfile`, `bun run build`, artifacts from `.next`, cache `.next/cache`. Server-side configuration for Field Notes (`FIELD_NOTES_*` variables, compute-role IAM policy) is documented in [docs/field-notes.md](../../docs/field-notes.md); Amplify console variables are not visible to server code at runtime unless written into `.env.production` during the build. The current `amplify.yml` has no such step, so it is a documented requirement that is not in the file, worth verifying before relying on the production sign-up routes.
+The site is an AWS Amplify Next.js SSR app (app id `d1w7tkzdqq9izp`, noted in `amplify.yml`). The checked-in `amplify.yml` takes precedence over the console's build settings. It replaces the console's npm steps:
 
-`next.config.js` pins `turbopack.root` to the repo directory and allows remote images only from `picsum.photos`, `fastly.picsum.photos` and `mirrors.creativecommons.org`; images are served as AVIF then WebP.
+- `preBuild`: `nvm install 24`, `node --version`, `npm install -g bun@1.2.23`, `bun install --frozen-lockfile`.
+- `build`: `bun run build`.
+- Artifacts come from `.next` (`**/*`); the cache is `.next/cache/**/*`.
+
+Node 24 is set in the build because Amplify sets the SSR compute runtime from the build's Node version. Node 20 is noted in the file as end of life on Amplify compute.
+
+Server-side configuration for Field Notes (`FIELD_NOTES_*` variables, compute-role IAM policy) is documented in [docs/field-notes.md](../../docs/field-notes.md). That document says Amplify console variables reach the build but not server code at runtime, and it asks for a `- env | grep -e '^FIELD_NOTES_' >> .env.production` line in `build.commands` before `bun run build`. The checked-in `amplify.yml` has no such line, so the production sign-up routes depend on a step the repo does not carry. Verify this in the Amplify console before relying on those routes.
+
+`next.config.js` pins `turbopack.root` to the repo directory, so a git worktree nested under another lockfile does not make Turbopack pick the parent. It allows remote images only from `picsum.photos`, `fastly.picsum.photos` and `mirrors.creativecommons.org`, and serves images as AVIF then WebP. Its `redirects()` entries use `permanent: true`, which emits 308 responses; `links:audit` asserts that each entry resolves. Its `rewrites()` handle markdown negotiation and `.md` siblings for content pages.
 
 ## Change navigation
 
-- Changing the install tool or Bun version: update `ci.yml`, `amplify.yml`, and docs together (the Bun conversion touched workflows, skills, scripts' usage text, README and AGENTS).
+- Changing the install tool or Bun version: update `ci.yml` (`bun-version`), `amplify.yml` (`npm install -g bun@...`), and the docs together. The Bun conversion touched workflows, skills, scripts' usage text, README and AGENTS.
 - Adding a script that should gate merges: add it to `ci.yml` and, if it is cheap and offline, to the `test-command` in `psd-ci.yml`.
-- Raising the Node runtime (Node 20 to 24 was one change, commit `baae835`): update `node-version` in `ci.yml` and `psd-ci.yml`, the `nvm install` line in `amplify.yml`, the `engines` floor in `package.json`, and the `@types/node` major ignore in `.github/dependabot.yml` together. Dev tools that need a newer Node (for example a future `@types/node` major) wait for this change. Dependabot majors arrive as separate PRs for this reason; grouped minor and patch bumps do not need this check.
+- Raising the Node runtime (Node 20 to 24 was one change, commit `baae835`): update `node-version` in `ci.yml` and `psd-ci.yml`, the `nvm install` line in `amplify.yml`, the `engines` floor in `package.json`, and the `@types/node` major ignore in `.github/dependabot.yml` together. Dependabot majors of dev tools that need a newer Node arrive as separate PRs for this reason; grouped minor and patch bumps do not need this check.
 - Validating a dev-tool bump: `bun run lint` and `bun run format:check` cover the ESLint and Prettier changes; a pre-commit run confirms the hook still starts on the local Node version.
 - Do not run the audits by default; only when routing, redirects, rewrites or machine-readable surfaces changed. They fail with a clear message if the baseline commit is missing (shallow clone).
+- Changing a reusable pin: edit the `uses:` line in the caller file together with its version comment. Do not mix pins within one reusable unless the reusable's behaviour is confirmed for both versions.
+- Changing the `openwiki-update` permissions: it is the only workflow that may write. Keep write grants at job level and do not widen the top-level `permissions` of the read-only workflows.

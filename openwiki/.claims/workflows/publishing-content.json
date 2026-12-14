@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0ead02e1716212c42b1ef406b5667ad67bdba699550cc84991d0d4e54f076ef4",
+  "claims": [
+    {
+      "id": "claim_f3cfb26e0eec401983cc7550a97dddf2",
+      "statement": "content:new scaffolds a new concept file under src/content/<dir>/ with status draft, computes resource from DIR_TO_URL (URL-encoding the category for use-case), validates the frontmatter against SCHEMAS[type] before writing, and refuses to overwrite an existing file unless --force is passed.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_79f6a44968864564b4b0ed3a7f8207bb",
+      "statement": "content:new requires --category for use-case and --maturity for software and exits without writing if they are missing, because category forms part of the URL and maturity is a required schema field.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_6336fc2dea4c41cbb18e925bfccdf040",
+      "statement": "content:new has no protocol case, so scaffolded protocol frontmatter lacks the required label field and fails its own schema check; Open Adaptive District documents must be authored by copying an existing file.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbd6cbce825743b5967199a5e2239c71",
+      "statement": "Draft concepts are excluded from the machine-readable surfaces: indexable() drops status draft, and the sitemap, llms.txt, llms-full.txt and feed routes all read concepts through it.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/feed.xml/route.ts",
+          "version": "repo-file-v1:sha256:1929cd37830bbf9155b8207a3b4b6f3520fe3e9d26c9d3029e2338afcdf7817d"
+        },
+        {
+          "resource": "repo://src/app/llms.txt/route.ts",
+          "version": "repo-file-v1:sha256:12917cd2d57aee2b1013cfcdb16b89a05d5deb0365bd3e8bd066809e204699ef"
+        },
+        {
+          "resource": "repo://src/app/sitemap.xml/route.ts",
+          "version": "repo-file-v1:sha256:27006e337b244a72bcb90218c2629c09edfb415f04c96cb67c45953072cfa653"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b973ccb62f6d4e2885018f7255dc9a85",
+      "statement": "The shared content loader does not filter drafts, so draft detail pages remain routable; only the software detail page sets robots noindex for drafts, and writing, guidance and other detail pages do not, so draft status alone does not guarantee noindex across types.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/software/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:15f8dcd66247189eba687cf47ec7c52668274dd7552b867b84d6994bb6cf7b0d"
+        },
+        {
+          "resource": "repo://src/app/writing/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:6c8651a6d705fea5fc22e9f3b3a3b8edddd39d34ceb63064acca0220d25d5341"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdaa787564044a0890d8980a50b83ab3",
+      "statement": "Publishing a concept is a manual edit: deleting the status line (which defaults to stable in the OKF base schema) is the only publish step, and no command changes the status for the author.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae0a35a2e71543e28b4b55af8929bc1c",
+      "statement": "okf:build regenerates the reserved files from concept files: a per-directory index.md for each non-empty directory, the bundle root index.md, and log.md built from git history of src/content; it marks draft entries in directory indexes with (draft).",
+      "evidence": [
+        {
+          "resource": "repo://scripts/okf-build.ts",
+          "version": "repo-file-v1:sha256:3c5eec5a0d5bf0be58980d1cba9baefd2f842e01480eddfc88a65d504fb0513f"
+        }
+      ]
+    },
+    {
+      "id": "claim_14916f5dde3740f6bfb38d07648266e2",
+      "statement": "content:validate fails with a stale-index error when a directory index.md is missing or its listed slugs differ from the concept files in that directory; it compares slugs only, so changes to titles, descriptions or draft status do not fail validation even though they change the generated index text.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://scripts/okf-build.ts",
+          "version": "repo-file-v1:sha256:3c5eec5a0d5bf0be58980d1cba9baefd2f842e01480eddfc88a65d504fb0513f"
+        }
+      ]
+    },
+    {
+      "id": "claim_b182409bf4fc4fe48ebf3e8e786ea13a",
+      "statement": "content:validate exits non-zero for OKF conformance failures (missing or unparseable frontmatter, missing or unknown type, type not matching directory), schema violations, duplicate slugs, unresolved bundle or site links, missing frontmatter or body images under public/, stale indexes, and non-reserved markdown at the bundle root; draft status, past stale_after dates and overlong descriptions are warnings that do not fail the run.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc69fb358b3f485dbfc8088bf0780457",
+      "statement": "CI runs bun run content:validate on pushes and pull requests, so content validation failures break the CI build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee88019b49bb4e109139892fcca3e843",
+      "statement": "content:validate does not reject scaffold placeholders: the default TODO description and TODO body pass the schema, so leftover TODOs are only caught by the manual pre-PR grep for TODO and status: draft.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_639ac184ad92468db7593d1e24cef0d6",
+      "statement": "Prettier and the pre-commit lint-staged hook never reformat authored content, because .prettierignore excludes src/content/ while documentation under docs/ is still formatted.",
+      "evidence": [
+        {
+          "resource": "repo://.prettierignore",
+          "version": "repo-file-v1:sha256:6dd12c72ec397273dfcf1d9f678ee0fcb2337d6a1cfefffe6323bbdf192c48e1"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7bf73f303dc46d192ecab8c2ca68bab",
+      "statement": "Provenance is authored by hand: agent-drafted concepts carry generated with an actor such as producer/version, and only a reviewed concept carries a verified entry with a human: actor; the trust tier is derived by consumers from the human: prefix and is never stored.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/psd401-publish/SKILL.md",
+          "version": "repo-file-v1:sha256:c43bdc630d8ee4b7068277da4f2825a99583107a4559f3a098a4c39f621179e1"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        }
+      ]
+    },
+    {
+      "id": "claim_e7c7c1f5582d4c6598d4f7ad7862a167",
+      "statement": "The house style (first person plural, sentence case, no emoji, avoid-list words, calls to action that name the thing, real numbers or none, published failures) governs new writing and site chrome; it is a review convention and content:validate does not enforce it.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        },
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef0b0437dc047b7b258d6b2983f6518",
+      "statement": "Existing bylined or research-summary bodies in src/content must not be rewritten unless explicitly asked; the house style applies to new writing, so edits to existing concepts should touch only the requested frontmatter or sentence.",
+      "evidence": [
+        {
+          "resource": "repo://.claude/skills/psd401-publish/SKILL.md",
+          "version": "repo-file-v1:sha256:c43bdc630d8ee4b7068277da4f2825a99583107a4559f3a098a4c39f621179e1"
+        },
+        {
+          "resource": "repo://.prettierignore",
+          "version": "repo-file-v1:sha256:6dd12c72ec397273dfcf1d9f678ee0fcb2337d6a1cfefffe6323bbdf192c48e1"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9c8438df10f42cc89a05376403ac053",
+      "statement": "New media and named-person content must follow the shoot-list constraints: all site imagery is generated placeholder work, no generated portrait may be attached to a real named byline, generated classroom scenes are accepted only as placeholders without captioning a named person, real photography of students requires signed releases, and no student may be named in content.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        },
+        {
+          "resource": "repo://docs/image-shoot-list.md",
+          "version": "repo-file-v1:sha256:decf222e0b644ad3c22bb486d574e7ad8c11224811e7eeba373b3b25994390a7"
+        }
+      ]
+    },
+    {
+      "id": "claim_d968d089dca44e598a8aa0d804e1b9e0",
+      "statement": "Slugs and use-case category values are permanent public URL components: a file name is its URL, category is URL-encoded into the path, and resource is the single source of URL truth that the validator does not cross-check against the file name or category.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        },
+        {
+          "resource": "repo://scripts/content-new.ts",
+          "version": "repo-file-v1:sha256:8bb69e452486a64473a6b64d0ab56e9df02da0afe8bc9555901006ee42dfef36"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

@@ -9,7 +9,7 @@ openwiki:
   source_paths: [README.md, AGENTS.md, CLAUDE.md, package.json, docs/ARCHITECTURE.md, openwiki/index.md]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:18:52.442Z
+    at: 2026-12-14T08:20:01.091Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -23,6 +23,8 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-265e89d4576ce88967227792
     resource: repo://scripts/agent-audit.ts
+  - id: openwiki-source-2bfb5420d038980fe162a368
+    resource: repo://scripts/content-new.ts
   - id: openwiki-source-99968ca2db041c219bc34b7d
     resource: repo://scripts/content-validate.ts
   - id: openwiki-source-e2af09e97f4d33122a635149
@@ -33,16 +35,26 @@ sources:
     resource: repo://scripts/links-audit.ts
   - id: openwiki-source-1e5d3eed97a6af672bdaec5b
     resource: repo://scripts/okf-build.ts
+  - id: openwiki-source-fe454b23bd7f2018909ae3cd
+    resource: repo://src/app/feed.xml/route.ts
   - id: openwiki-source-8d46e58add4326fa55236087
     resource: repo://src/app/layout.tsx
+  - id: openwiki-source-b723e5f90c9ba28e47bcd24e
+    resource: repo://src/app/llms.txt/route.ts
   - id: openwiki-source-7e5ed59b199e4f45df56568d
     resource: repo://src/app/markdown/%5Bpage%5D/route.ts
   - id: openwiki-source-d2cbd855c55eb93b5660937f
     resource: repo://src/app/okf/page.tsx
+  - id: openwiki-source-d80d8d03b9143a8012a80fbd
+    resource: repo://src/app/sitemap.xml/route.ts
+  - id: openwiki-source-3a49c79940b701764a16f17a
+    resource: repo://src/app/software/%5Bslug%5D/page.tsx
   - id: openwiki-source-b017d3405ac0463fc79ec577
     resource: repo://src/content/index.md
   - id: openwiki-source-3550d83f65ab2a31db913950
     resource: repo://src/content/log.md
+  - id: openwiki-source-0b899f0e2c33ef00be4aa492
+    resource: repo://src/lib/all-content.ts
   - id: openwiki-source-4c4ce3729a4d0e09e1daef16
     resource: repo://src/lib/content.ts
   - id: openwiki-source-bfd547ed68ec1a9c959f822f
@@ -53,7 +65,7 @@ sources:
     resource: repo://src/lib/subscribe.ts
   - id: openwiki-source-594bbe8266b7b5dc1dacb434
     resource: repo://src/lib/trust-pages.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:18:52.442Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
 ---
 
 # psd401.ai wiki quickstart
@@ -73,11 +85,10 @@ This `openwiki/` folder is generated. Do not hand-edit it: change the source or 
 | Architecture | [Machine-readable surfaces](architecture/machine-readable-surfaces.md) | llms.txt, /okf, markdown negotiation, sitemap, redirects |
 | Architecture | [Open Adaptive District](architecture/open-adaptive-district.md) | Dual rendering of protocol documents, two stylesheets |
 | Architecture | [Site UI](architecture/site-ui.md) | Design system, section colours, JSON-LD, search, related content |
-<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 | Architecture | [Trust pages](architecture/trust-pages.md) | About, contact and privacy from one markdown source; privacy text tied to data collection |
 | Workflow | [Publishing content](workflows/publishing-content.md) | Scaffold, validate, publish, house style |
+| Workflow | [Changing public URLs](workflows/changing-public-urls.md) | Slugs, categories, redirects, rewrites, printable values and the link and agent audits |
 | Integration | [Field Notes newsletter](integrations/field-notes-newsletter.md) | Double opt-in on DynamoDB and SES, issue sending |
-<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 | Testing | [Validation, tests and audits](testing/validation-and-audits.md) | What each check covers and does not cover, and which one to run |
 | Operations | [CI and deploy](operations/ci-and-deploy.md) | GitHub Actions, Amplify, bun, audits, automation |
 
@@ -91,14 +102,12 @@ Run commands from the repo root. Every `bun run` command below is defined in `pa
 | Add a frontmatter field or content type | [Content bundle](architecture/content-bundle.md) | `src/lib/schemas.ts`, `src/lib/okf.ts`, `src/lib/site.ts` | `okfBase`, `OKF_TYPES`, `DIR_TO_TYPE`, `DIR_TO_URL`, `SECTIONS` | `content:validate` | `bun run okf:build && bun run content:validate && bun run type-check` (add `bun run build` if routes were added) |
 | Change how pages read content, counts, search or related links | [Content bundle](architecture/content-bundle.md), [Site UI](architecture/site-ui.md) | `src/lib/content.ts`, `src/lib/search.ts`, `src/lib/related.ts`, `src/lib/all-content.ts` | `getConcepts`, `getCounts`, `searchContent`, `getRelated`, `getAllConcepts` | `content:validate` (no unit tests) | `bun run type-check` |
 | Change llms.txt, sitemap, feed, content.json, `.md` rewrites, Accept negotiation | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js`, `src/lib/agent-markdown.ts`, `src/app/markdown/[page]/route.ts`, `src/app/llms.txt/route.ts`, `src/app/api/content.json/route.ts` | `markdownResponse`, `STATIC_ROUTES`, `indexable` | `scripts/agent-audit.ts` | `bun run type-check`; conditional `bun run build && bun run start`, then `bun run agent:audit` |
-| Add or move a public URL / redirect | [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js` `redirects`, `src/lib/all-content.ts` (`STATIC_ROUTES`) | `STATIC_ROUTES` | `scripts/links-audit.ts` | conditional: `bun run build && bun run start`, then `bun run links:audit` |
-<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
+| Add or move a public URL / redirect | [Changing public URLs](workflows/changing-public-urls.md), [Machine surfaces](architecture/machine-readable-surfaces.md) | `next.config.js` `redirects`, `src/lib/all-content.ts` (`STATIC_ROUTES`) | `STATIC_ROUTES` | `scripts/links-audit.ts` | conditional: `bun run build && bun run start`, then `bun run links:audit` |
 | Change a trust page (`/about`, `/contact`, `/privacy`) or the data it describes | [Trust pages](architecture/trust-pages.md) | `src/lib/trust-pages.ts`, `src/components/TrustPage.tsx`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/privacy/page.tsx` | `TRUST_PAGES`, `isTrustPageKey`, `trustPageMarkdown` | `scripts/agent-audit.ts` (trust pages in both shapes and in the sitemap) | `bun run type-check`; conditional `bun run agent:audit`. If data collection changed, update the privacy text in the same change |
 | Edit an Open Adaptive District document or its rendering | [OAD](architecture/open-adaptive-district.md) | `src/lib/oad.ts`, `src/content/open-adaptive-district/`, `public/openadaptivedistrict/oad.css`, `src/styles/ds.css`, `src/app/openadaptivedistrict/[file]/route.ts` | `getOadDocs`, `getOadPrintable`, `renderOadHtml`, `protocolSchema` | `content:validate`; `links:audit` when `printable` values or the five legacy OAD artefact URLs change | `bun run content:validate` |
 | UI component, styling, section colour, JSON-LD | [Site UI](architecture/site-ui.md) | `src/components/ds/`, `src/styles/ds.css`, `src/styles/tokens/`, `src/components/JsonLd.tsx` | `data-section`, `var(--sec)`, `createBlogPostingSchema` | none dedicated | `bun run type-check && bun run lint` |
 | Newsletter sign-up, confirm, unsubscribe, sending | [Field Notes](integrations/field-notes-newsletter.md) | `src/lib/field-notes/core.ts`, `src/lib/subscribe.ts`, `src/app/api/subscribe/route.ts`, `src/app/api/field-notes/confirm/route.ts`, `src/app/api/field-notes/unsubscribe/route.ts`, `scripts/field-notes-send.ts` | `subscribe`, `confirm`, `unsubscribe`, `sendIssue`, `DynamoStore` | `scripts/field-notes-selftest.ts` | `bun run field-notes:selftest` |
 | AWS table, IAM policies, env vars for Field Notes | [Field Notes](integrations/field-notes-newsletter.md), [CI and deploy](operations/ci-and-deploy.md) | `infra/field-notes.yaml`, `docs/field-notes.md`, `amplify.yml`, `src/lib/field-notes/aws.ts` | `SID_INDEX`, `DynamoStore`, `SesMailer` | the self-test does not cover AWS | manual check in AWS, following `docs/field-notes.md` |
-<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 | Which check proves a change, or what a check misses | [Validation, tests and audits](testing/validation-and-audits.md) | `scripts/content-validate.ts`, `scripts/field-notes-selftest.ts`, `scripts/links-audit.ts`, `scripts/agent-audit.ts` | `assertBaseline`, `BASELINE` | n/a | n/a |
 | CI, Node or Bun version, hooks, Dependabot, deploy | [CI and deploy](operations/ci-and-deploy.md) | `.github/workflows/ci.yml`, `amplify.yml`, `.husky/pre-commit` | n/a | n/a | review the workflow diff; PR CI is the real check |
 
@@ -112,8 +121,7 @@ Run from the repo root:
 bun run content:validate && bun run type-check && bun run lint && bun run build
 ```
 
-<!-- openwiki: broken internal link [testing/validation-and-audits.md] file "testing/validation-and-audits.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-If you touched routes or redirects, also run `bun run start` in one terminal, then `bun run links:audit` (every pre-redesign URL still resolves) and `bun run agent:audit` (markdown negotiation, 404s, metadata, trust pages) in another. CI runs the same gates on every pull request; `bun run agent:audit -- --base https://psd401.ai` checks production. The full list of checks, what each covers and what it leaves out is in [Validation, tests and audits](testing/validation-and-audits.md).
+If you touched routes or redirects, also run `bun run start` in one terminal, then `bun run links:audit` (every pre-redesign URL still resolves) and `bun run agent:audit` (markdown negotiation, 404s, metadata, trust pages) in another. CI runs the same gates on every pull request to `main`; `bun run agent:audit -- --base https://psd401.ai` checks production. The full list of checks, what each covers and what it leaves out is in [Validation, tests and audits](testing/validation-and-audits.md).
 
 Other commands: `bun run dev` (http://localhost:3000), `bun run lint:fix`, `bun run format` / `bun run format:check`, `bun run validate` (lint, format check and content validation together). `bun run field-notes:send -- --issue <file.md> --preview out.html` renders an issue locally. `--dry-run`, `--test <addr>` and a real send need AWS (see [docs/field-notes.md](../docs/field-notes.md)).
 
@@ -124,9 +132,8 @@ Other commands: `bun run dev` (http://localhost:3000), `bun run lint:fix`, `bun 
 - **URLs never change.** Do not rename a slug or tidy use-case category URLs. Every pre-redesign URL still resolves through the redirects in `next.config.js`, which `links:audit` checks. Pages that move need redirects.
 - **Read content only through `src/lib/content.ts`.** It validates against `src/lib/schemas.ts` and excludes the reserved OKF filenames `index.md` and `log.md`, which are generated and are never concepts. Reading `src/content/` with `fs` directly pulls them in as ghost entries.
 - **Do not rewrite bylined bodies.** Existing markdown bodies written by named staff or summarising others' research stay as they are unless asked. House style applies to new writing and to site chrome.
-- **Drafts are not published.** New content starts with `status: draft`, which is excluded from the sitemap, `llms.txt` and the RSS feed and carries `noindex`. Removing `status: draft` is the act of publishing ([Publishing](workflows/publishing-content.md)).
+- **Drafts are not published.** New content starts with `status: draft`, which the sitemap, `llms.txt`, `llms-full.txt` and the RSS feed leave out; draft software pages also carry `noindex`. Removing `status: draft` is the act of publishing ([Publishing](workflows/publishing-content.md)).
 - **Field Notes sends never run unprompted.** Preview, dry-run and test sends are safe to run; a real send to subscribers is run only when a person asks for it, and needs AWS credentials ([Field Notes](integrations/field-notes-newsletter.md)).
-<!-- openwiki: broken internal link [architecture/trust-pages.md] file "architecture/trust-pages.md" does not exist. Fix the href or restore the target, then delete this comment. -->
 - **Privacy text changes with data collection.** If analytics, the Field Notes store or other collection code changes, the privacy page changes in the same change ([Trust pages](architecture/trust-pages.md)).
 - **Keep the OAD pairing intact.** `public/openadaptivedistrict/oad.css` and the `.oad-doc` / `.oad-plan` blocks in `src/styles/ds.css` change together. Never rename an OAD `printable` value, and keep the action plan body as one HTML block with no blank lines ([OAD](architecture/open-adaptive-district.md)).
 - **`openwiki/` is generated.** Fix the source or docs and let the workflow regenerate the wiki; do not hand-edit generated pages or index files.

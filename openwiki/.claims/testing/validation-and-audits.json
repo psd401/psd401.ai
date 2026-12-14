@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8b48113cb969a44f3cc917aeb87ce6ed5635407b48604093197270ce880263a5",
+  "claims": [
+    {
+      "id": "claim_586332c7f45a4421846ad7aed3e594a3",
+      "statement": "The repository has no unit-test runner: package.json defines no test script and no test framework dependency, and no *.test.* or *.spec.* files exist, so verification relies on the content validator, the Field Notes self-test, type-check, lint, build and two HTTP audits.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        }
+      ]
+    },
+    {
+      "id": "claim_92f063a1595b4340b3d11b61834c028a",
+      "statement": "content:validate is the only check that reads every concept in src/content; it fails on unparseable or missing frontmatter, a missing or unknown type, a type that does not match its directory, duplicate slugs, Zod schema violations, unresolvable bundle, site or image links, missing frontmatter image/thumbnail files, stale directory indexes and non-reserved markdown at the bundle root, while draft status, stale_after and long descriptions are only warnings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d16b9d602e84fca8fc402f9a9604d08",
+      "statement": "content:validate does not check external URLs, does not render pages, and validates site-relative body links only by matching them against registered resource and directory-derived paths, so a route that is broken at render time passes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_55597fd8cd7d445a8087badb34e1c438",
+      "statement": "The Field Notes self-test runs three parts that exit non-zero on the first failed assertion: the consent core against an in-memory store with a controllable clock, the real subscribe, confirm and unsubscribe route handlers under FIELD_NOTES_DRIVER=memory, and issue sending with confirmed-only delivery, per-recipient unsubscribe headers, safe re-runs, retries and rate spacing.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffb4ea221e874298b898b06966715b2c",
+      "statement": "The Field Notes self-test does not exercise the AWS path: its driver is in-memory and the DynamoDB store and SES mailer in src/lib/field-notes/aws.ts are not imported or tested, so AWS-backed behaviour must be checked manually.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_f41deb23a8b24dcb9ec8c406b2e09c24",
+      "statement": "The CI workflow runs content:validate, field-notes:selftest, type-check, lint and build on pull requests to main, then starts the built server in the background and runs links:audit and agent:audit against it, with a full-history checkout so the links audit can read its pinned baseline.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1793804ad10496ab3cfeb744952ea2d",
+      "statement": "The external PSD CI workflow reuses the repository's checks: it runs bun run type-check as its typecheck command and bun run content:validate && bun run field-notes:selftest as its test command, so the repository's tests are these two scripts.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+        }
+      ]
+    },
+    {
+      "id": "claim_9044e4e111414604ad45de1d449aab7a",
+      "statement": "links:audit requires a running server at --base (default http://localhost:3000) and checks that each URL from the pre-redesign content tree, reconstructed from the pinned git baseline commit, returns 200 directly or after redirects; it refuses to run if required pre-redesign directories are missing at the ref.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    },
+    {
+      "id": "claim_076df414522b49448bf628077f25290a",
+      "statement": "links:audit covers only a hard-coded list of URLs (pre-redesign static routes, machine surfaces, the five printable Open Adaptive District files and new surfaces such as /okf/index.md) and checks status codes rather than page bodies; it does not read STATIC_ROUTES, so new public routes are unprotected unless added to that list.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dd2c2483e744407bf847065d516167f",
+      "statement": "agent:audit requires a running server and checks over real HTTP the markdown negotiation for /, sampled concepts and redirected URLs, markdown and HTML 404s, homepage canonical and JSON-LD metadata, the trust pages in both shapes and in the sitemap, and the machine surfaces, so next.config.js rewrites and headers are part of what it tests.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        }
+      ]
+    },
+    {
+      "id": "claim_800e7885c0a64b38be7f43fa56c9e47f",
+      "statement": "agent:audit and the markdown rewrites depend on the /okf raw-bundle route: next.config.js rewrites Accept text/markdown and .md requests to /okf/... paths and agent:audit requests /okf/index.md, but in the working tree src/app/okf contains only page.tsx and no src/app/okf/[...path] route exists, so those checks cannot pass until that route is restored.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/agent-audit.ts",
+          "version": "repo-file-v1:sha256:ab1906e8e7ca4e524730fb2b40f1e45e047936abafac48faa9754c9cf7f13aff"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_04a03c5f11ce4eb19448ae061096fe7b",
+      "statement": "type-check runs tsc --noEmit under strict mode across the project's TypeScript files, and lint runs ESLint with React, React Hooks, Next and TypeScript-ESLint recommended rules where any usage is only a warning; neither checks runtime behaviour, accessibility or design rules.",
+      "evidence": [
+        {
+          "resource": "repo://eslint.config.mjs",
+          "version": "repo-file-v1:sha256:8c7cac33284063d1122faac1cce2619a990f5ed7066eb9ef7621a5c80a8cfc93"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        },
+        {
+          "resource": "repo://tsconfig.json",
+          "version": "repo-file-v1:sha256:6afbf461bfa7cc2cd8f894505561821e61d8ae7efb0edc147ed27d3f4ace9224"
+        }
+      ]
+    },
+    {
+      "id": "claim_072c47a2afc34cc79cbbd353517c46b7",
+      "statement": "The validate script runs lint, format:check and content:validate only, omitting type-check and build, while the pre-commit hook runs lint-staged, which applies Prettier to staged files rather than running the checks.",
+      "evidence": [
+        {
+          "resource": "repo://.husky/pre-commit",
+          "version": "repo-file-v1:sha256:fda5fa5d7a6b1744bcb5d15235af119f94abcd3a00d6bce83547b94ffd93eab3"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}
