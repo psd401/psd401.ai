@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cbb1f2b57900d2fddd08045c72ec907375d407a6da5ff45f31c690e43164a154",
+  "pageVersion": "sha256:b4719ccb50a2dcd421bdbc1a08cb6b0669255e5bfa837a8df01ebc309912dab4",
   "claims": [
     {
       "id": "claim_97dd6de0013b4c1fbccd08d90c50c619",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         }
       ]
     },
@@ -62,7 +62,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         },
         {
           "resource": "repo://scripts/field-notes-selftest.ts",
@@ -244,7 +244,7 @@
     },
     {
       "id": "claim_499d73a7dc0f46f6acb2cff463705c5f",
-      "statement": "New content is scaffolded with bun run content:new with status: draft; draft concepts are excluded from the sitemap, llms.txt and RSS feed and carry noindex, and removing status: draft is the act of publishing.",
+      "statement": "New content is scaffolded with bun run content:new, which writes status: draft and tells the author to remove it to publish; draft concepts are excluded from the sitemap, llms.txt, llms-full.txt and the RSS feed via the indexable() filter, and draft software detail pages carry robots noindex.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
@@ -252,7 +252,31 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        },
+        {
+          "resource": "repo://scripts/content-new.ts#L198-L198",
+          "version": "repo-lines-v1:sha256:8a042e553e36b9da04bac00b293bd1ae33713927e75b12604f6d32a78450f32e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEwNDJlNTUzZTM2YjlkYTA0YmFjMDBiMjkzYmQxYWUzMzcxMzkyN2U3NWIxMjYwNGY2ZDMyYTc4NDUwZjMyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEwNDJlNTUzZTM2YjlkYTA0YmFjMDBiMjkzYmQxYWUzMzcxMzkyN2U3NWIxMjYwNGY2ZDMyYTc4NDUwZjMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRjZTk2OGI3MWE4ZTRkMGU0M2VmMTA4NzllODFjZjU0ZGFkN2U0NTI2NjZkYWU4NTNjYjQ0OTEyZDZiNzIxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI4NDdkZGJkOWRhMDMzZDFiOGNmNTdiNzU3ZmZiNWM0ZGQxMzgyYjhhNWE5MzU4YTMwNzFiM2U5MTg5OWE0ZCJ9"
+        },
+        {
+          "resource": "repo://src/app/feed.xml/route.ts#L29-L29",
+          "version": "repo-lines-v1:sha256:2d32b89d824cbc76cf8b6a2c393ee369ec423086ab6ad4fb54d0b0b366dd5c66:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQzMmI4OWQ4MjRjYmM3NmNmOGI2YTJjMzkzZWUzNjllYzQyMzA4NmFiNmFkNGZiNTRkMGIwYjM2NmRkNWM2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQzMmI4OWQ4MjRjYmM3NmNmOGI2YTJjMzkzZWUzNjllYzQyMzA4NmFiNmFkNGZiNTRkMGIwYjM2NmRkNWM2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRlZWVlZDhmNWVmMzRiMTU4NjhhNGE3NThmN2YzNWUxZWE5ODc4NWJmNmI4NDU2N2NkODU0YjE5MmZlNjc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VjNDcxZTVjNjE4Zjg2NGViZDRhM2U2MWFmMTUxM2U5YzhlYjRjZWY4OTEyNTA2ODg2NmEyNjQ5ODMzNTJhZSJ9"
+        },
+        {
+          "resource": "repo://src/app/llms.txt/route.ts#L61-L61",
+          "version": "repo-lines-v1:sha256:c5c0355dcd3edfce0b6b068a58e7cd7739dccf5b14979a30833f9385c620fd1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjMDM1NWRjZDNlZGZjZTBiNmIwNjhhNThlN2NkNzczOWRjY2Y1YjE0OTc5YTMwODMzZjkzODVjNjIwZmQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjMDM1NWRjZDNlZGZjZTBiNmIwNjhhNThlN2NkNzczOWRjY2Y1YjE0OTc5YTMwODMzZjkzODVjNjIwZmQxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRlZTVjYzk5ODk5OTA3YWJlMmVjNTZiZTk0ZjcyMTZiNzU3NzJmYmI0ZGU4MzA2NGIxN2JkYTY5ZGI0ZmY5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjE4MDc1Y2M4OGRlOGU5ZTg3YWVmNDI2ZGE0NGY5ODlhM2E2YjkyYjc3YTViZDU5MDk5YTQ4MmNhMzJiZGFjNiJ9"
+        },
+        {
+          "resource": "repo://src/app/sitemap.xml/route.ts#L51-L51",
+          "version": "repo-lines-v1:sha256:c5c0355dcd3edfce0b6b068a58e7cd7739dccf5b14979a30833f9385c620fd1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjMDM1NWRjZDNlZGZjZTBiNmIwNjhhNThlN2NkNzczOWRjY2Y1YjE0OTc5YTMwODMzZjkzODVjNjIwZmQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVjMDM1NWRjZDNlZGZjZTBiNmIwNjhhNThlN2NkNzczOWRjY2Y1YjE0OTc5YTMwODMzZjkzODVjNjIwZmQxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM5M2NiY2IyNWNkNjk1YTA3OTEzNTc4NDM3Yzc4NDE2ZTU3ZTYwYzZkN2E4Y2UwNmRlYzk1MjRlYmU3ODUzMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWI4YmY4MzkxOWYzODA1ZTcxZDY4ZWEwZGM1YTk0NGQyNzQ2YzRkY2I4NjIwNjVhNmM4MDI0Y2ZjN2ZlNGRmOCJ9"
+        },
+        {
+          "resource": "repo://src/app/software/%5Bslug%5D/page.tsx#L47-L47",
+          "version": "repo-lines-v1:sha256:a70a7efd8335adf364126ef5bfad1edaf35744288aa1442e6e25fadf3ea9c61e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcwYTdlZmQ4MzM1YWRmMzY0MTI2ZWY1YmZhZDFlZGFmMzU3NDQyODhhYTE0NDJlNmUyNWZhZGYzZWE5YzYxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcwYTdlZmQ4MzM1YWRmMzY0MTI2ZWY1YmZhZDFlZGFmMzU3NDQyODhhYTE0NDJlNmUyNWZhZGYzZWE5YzYxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmIzZGExZDUwNTJlYzI5NWRhNjUzYmM0ODUyZGJhMTU0NzBlY2U0MzUwZmE1NzEwNWI3ZGY3ZWVmNWZmOTM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts#L88-L90",
+          "version": "repo-lines-v1:sha256:13de70230eb3725b09b922a4d11787ede147351d5416a330bfa06114e82db136:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI0M2I0NmVmNDQ1ZjZkYTM4ZmM5Nzc1ZTE0YzllZTJiNzdkZGMyZjQ3MWZmZGQyYzQwMmQwZTcwZWVkZGI4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY3N2E1NjdjNDEzMjZmOGI4MDFlMjY5YjRhZWE4MTdkYWZlZmRmOGM0ZGNiODhhNDhmNmVkMzU1ZThiNjk5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdkYzdmMTk1YjBlY2I2YjNkYzc4YmUwODhhOWNlMDMyZWJjM2FmN2EzZDU5YWY2OTYxYTdhOTE3ZTcyYTc0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
         }
       ]
     },
@@ -262,7 +286,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         }
       ]
     },
@@ -279,6 +303,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:18:52.442Z"
+    "at": "2026-12-14T08:20:01.091Z"
   }
 }

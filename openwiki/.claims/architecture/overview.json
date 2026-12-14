@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0def85e26448500ea086135d4eacb17b081bec36478db9bc6fc2350d8d62bb5b",
+  "pageVersion": "sha256:2e7a5ed7aa44325adb061dc56a8e0b52cbf7038f03ebc734522c02b342ccdd19",
   "claims": [
     {
       "id": "claim_e525ed641f6b4f35a8263a891dfa9605",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         },
         {
           "resource": "repo://src/lib/content.ts",
@@ -82,7 +82,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         },
         {
           "resource": "repo://src/lib/content.ts",
@@ -220,7 +220,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:aac622a444be00b5e5e3ec39df52830fc6a015df40c3131c768860d68f4d7fe7"
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         },
         {
           "resource": "repo://scripts/agent-audit.ts",
@@ -231,10 +231,164 @@
           "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
         }
       ]
+    },
+    {
+      "id": "claim_29a93f5d0cf84bf5bc5040f63178cb56",
+      "statement": "The declared stack is Next 16.4.6 (exact pin), React and react-dom ^19.3.1, TypeScript ~6.0.3, Tailwind v4 through @tailwindcss/postcss ^4.3.5, Zod ^4.6.7, and AWS SDK v3 clients (client-dynamodb, lib-dynamodb, client-sesv2) at ^3.1178.0; the package engines field requires Node >=24, and CI and the Amplify build spec both run Node 24 with Bun 1.2.23.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        },
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:18c104bedd83d98af09dd5a8321a8a9c53fdc728466f3e45665cb7fd2051e5d1"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        }
+      ]
+    },
+    {
+      "id": "claim_c58584bdd8f748e88ffdb94378f587cc",
+      "statement": "The App Router has no route groups; each of the five numbered sections (Guidance /guidance, Writing /writing, Presentations /presentations, Software /software, Open Adaptive District /open-adaptive-district) is a plain top-level folder under src/app, and SECTIONS in src/lib/site.ts defines them with permanent numbers and hrefs.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx",
+          "version": "repo-file-v1:sha256:ee5cd40b0a8b9319455a4328ee4c4529a031439aa3af4d7f489023ada28fe3f1"
+        },
+        {
+          "resource": "repo://src/lib/site.ts#L53-L100",
+          "version": "repo-lines-v1:sha256:fb2be0ed1d8d9b775d8f5955eda37eaf4e8cb140cad27918943307c3f9e945e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMDdiMjgzZTMyMTU5ZTgzNmQzYjI3YjVjNDE0NjE2YmExNDQ1OTEwNWUxNTFjZDFkNTMyYTg4MzM5YzMwYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZmNiNzU3YzdjOGI0NWRjYTk2NDg5Yjc0YTllM2Y0NzQ5YzA0MmVhMjNjZWM4NmU3MzI4MDllNTgyYzRkMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmNDE2NWMwZWYzYWUwMjQ1MzVkZDkyMTE0NThhMjg3ODJmMzVmMWY2OWMzMDg4MTljODBmYmIyYWZmYTUyYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec6f80260be0468abb633127afad15c4",
+      "statement": "The reference library (Use cases /use-cases, Tools /tools, Research /articles, hub /practice) is defined as PRACTICE_SECTIONS, unnumbered and kept out of the masthead; it is linked from the footer and its URLs are unchanged from the pre-redesign site.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/SiteChrome.tsx",
+          "version": "repo-file-v1:sha256:e330b0d158020b802d642f988c3bcf105ac1b1df60f2471dfbc50fffc0fa58d9"
+        },
+        {
+          "resource": "repo://src/lib/site.ts#L102-L140",
+          "version": "repo-lines-v1:sha256:90988e5ccb8014bb6000a2425b969586c169ce0f4cb71929e5bf266b52c5eeb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMjI5YzA2MTFjMTFiNmU2MjY2OWY2YWFhMjFhNjU2NTI0NzMzMGViY2ZkNjA0YTQ2ODU3OTQyOTQ1N2E1ZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMmZhMTBmNjYyYTRjYzM5YTQ1Y2RmZWE2ZGQxNjdmMWMzZjZjMzIzYzE4MGVmYmE5YzEwNGQ1Yjc0ZWI0OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bfc1bd902766472ba743488fde39587e",
+      "statement": "Each section key maps to a data-section colour scope that sets the --sec custom property; the practice scope maps to the ink colour rather than a section colour, so the reference library never competes with the five sections.",
+      "evidence": [
+        {
+          "resource": "repo://src/styles/tokens/colors.css#L56-L84",
+          "version": "repo-lines-v1:sha256:6b71b3d53937de397c1a22f3e5b6ddfd4adc8d88a6dc5fa96f3bb066bf5da350:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTY3ZDg2ZTVlNjkwMzE5YzdmOGRkODYxMzAyYjUzMDI3ZDFjOTZhNzM1ZjAxN2IwMzYyZDdmNGE4ZjM5MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDgwMDk2Y2IzMjM1MmU4ODY1M2IyOWRlNTIxOTI4MTMzZTgyYmE3Yzg1YWNkMDE5Y2I4M2Y5ZDhhZTFiMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlZjNmZmJmMTNjMzRjOGMzY2FkOWJhMWY1NGNiNjY1NDI2MmIxZDVhMGU0ZTFkODU5Y2JiZTAxYTRiOTQ5ZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZDY0NjMwMDZmMzUxODEzNWE2NWU2NGNjZDcwMzJjNmU3NmY4ZWI3MjY4ODI2OTA5MzdjY2U5YzVkZjY0NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14a8642a20084c3db53abf5baea51043",
+      "statement": "next.config.js processes a request in a fixed order: permanent 308 redirects for retired URLs run first; beforeFiles rewrites then send .md URLs under concept directories and requests whose Accept header asks for text/markdown without text/html to the markdown surfaces; afterFiles maps /robots.txt to /api/robots; and a fallback rewrites markdown-requesting clients that matched nothing to /markdown/not-found, which answers 404.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d78316d6e77419786b34db1049f061f",
+      "statement": "The content loader in src/lib/content.ts guards and caches reads: getConcept rejects slugs containing a slash, a backslash or two dots and returns null on read failure, and getConcepts and getConcept are wrapped in React cache so one request reads each file at most once.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/content.ts#L95-L140",
+          "version": "repo-lines-v1:sha256:31fe601713491f766a6c15d31cf285a8216873faade0593a2875e730e72a4bc1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZjU1ZTY1NzJjYTlhY2M1YzdiNmEzNDA0NjQ0Y2NmYjBhNTMwM2Q2OWExZWVhMzYyNzFmNmJhMzRkYjA2MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNWZlNGVhOWNmYWQ3OGE2ODVjY2Q2NDdmYWQ5ZTNiMWI1MmE4NDE4MDgwOTM0NmExZGEwYWYxOWE1NmU2NDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9953283b2d514464b87fef048feb362a",
+      "statement": "The markdown rewrites target /okf/<dir>/<slug>.md and /okf/index.md, but the current src/app/okf directory contains only page.tsx and no [...path] route handler, so those bundle paths have no handler in the working tree even though scripts/agent-audit.ts and scripts/links-audit.ts expect /okf/index.md to answer.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://scripts/agent-audit.ts#L215-L225",
+          "version": "repo-lines-v1:sha256:e04c08fed4a4a0261256dcade71c3f056091a00f3014e08f8dba7f4ff1fa2fe5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YjJmMDZiMjVjYWI2MmFiOTE1YjEzNjE1M2U3NWQ0ZjY0MjA5ZTRjZWEyNDJhNGZhZGQ4N2Y4MTY5Njk2ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYTgxNzRkNGMxNWIyOWE3ZTkzNDUwMDY4N2M5ZDBmMDU3MGUzZjBlN2VmY2U2YWQyY2MzMTZlYjc2MjI2YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNmYyMGVmYzY4NmRmMjE0ODhhNTE2N2ZmODVlODcxODJhYTQwYjQ0MGUxZjEzMmY2NWZmZWU5MWNjNmM2Y2EifQ"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d98c1a618cd40b7aa8d3be4d9380863",
+      "statement": "The three trust pages (/about, /contact, /privacy) share one source in src/lib/trust-pages.ts: the HTML routes render their markdown body through the shared TrustPage component, and the markdown route serves the same body verbatim to requests that ask for markdown, so the two representations cannot drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        },
+        {
+          "resource": "repo://src/lib/trust-pages.ts",
+          "version": "repo-file-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c16a04093b744bb18cae1d13b7ab4c24",
+      "statement": "The root layout self-hosts four next/font families (Gabarito, Public Sans, IBM Plex Mono, Newsreader) and loads Google Analytics with the lazyOnload strategy so it does not compete with page content.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/layout.tsx#L1-L60",
+          "version": "repo-lines-v1:sha256:23ea09ba92b4f02da01c9f289dea3780b57512cf7f417d19825312ba58a2d0ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Y2FjOTM1NjAwYzgwM2M1OGNkOWJiYzZmMDI2ZTljYjFiZmVjNGQ3NGZlZjJkZmZkNTQ3NzBiNjQ2ZWRkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkOGIyMTllOGNjOTUwMTE0YzVkZTZkZjRmMTZiZjBkNjA4YWIyYTU1ZDIzMzYzNTI0YmUzZGRiMTJhYTAyOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNzU3MTkxMDcyMjAxNTU2ODQ2ZTlkNjhkZDBlYWIzN2EyZTA2N2JhY2VjMTVkMjlmNGNhZjEyOWFiZjJhMzYifQ"
+        },
+        {
+          "resource": "repo://src/app/layout.tsx#L80-L115",
+          "version": "repo-lines-v1:sha256:a921d9d903d2f31cbf5427d0ce6d73ec36a89ea4eb6e4408154d25b79c636c3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZjEzOGY3Mjc3ZDg1NTI2NTY0OTUwOTNkODAyMmY4NDM4ODY2MTY2NjFkODQxZjgyOTBhNDU1NDBmYzYxYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkM2NkZjQzMmQxZjQ5NTdhZTczNDk2ODRiZmJiMmM0NDZkNmEzNWI2NGEwYmRjMTE2YzRiNmM4NmFiZTkzODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZjZlOGU4YjAzZTBjMmE3ZGIzNTNiMDAxYjk5MGUwNzVlYzNhNmZkNmU0NWYwYjIxMWRkYWNiNWZmN2Q2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4Y2ExOGQwMzRiYjNkOGFjZjAxZGUwYjM4YjE2ZjczN2RiNjg4YjFkNGQ2OGM4Y2MwNDNlNDNlNzE0ZmQ4YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63107708bd2e4fe4a170980b7dfc11fd",
+      "statement": "Site counts are computed from the content bundle by getCounts, which counts each content directory with getConcepts, so no count shown on the site is typed by hand.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/page.tsx",
+          "version": "repo-file-v1:sha256:ee5cd40b0a8b9319455a4328ee4c4529a031439aa3af4d7f489023ada28fe3f1"
+        },
+        {
+          "resource": "repo://src/lib/content.ts#L150-L183",
+          "version": "repo-lines-v1:sha256:bada52bae9540934dab0e79c6cd7015a01587bd0b827ed1172fe53a60c42780e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2YmNmZTI2ZWJhZjU3NWNmYzU5OTRlMzIzYzZmMjM4MDViODU0OGE5ZjYxYWIxNzA0ZmNkMjFjMjRhNTA3MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3NDYwZmQzMDYyNWUyODI5YmY2ZTY4YWZkMzAwNDJkYWZmNzhkNzBjNGMwZTMyOTExYjQ2NjYzYWY1M2I3OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d3a5f20a45444c7b5c4ea7a374f8ea8",
+      "statement": "The Field Notes driver defaults to aws (DynamoDB and SES, region us-west-2 unless overridden) and requires FIELD_NOTES_TABLE and FIELD_NOTES_FROM; the memory driver is refused in production, and when neither driver is configured the subscribe API answers 503 not_configured.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/subscribe/route.ts",
+          "version": "repo-file-v1:sha256:67595a5cf7bc517996b67c9754ee8865548598a5fc28ccfbe26f4c9a81672d1d"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:18:52.442Z"
+    "at": "2026-12-14T08:20:01.091Z"
   }
 }

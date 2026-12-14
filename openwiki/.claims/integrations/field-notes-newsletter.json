@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e0c1bef85fc78990ece736f775b0edfa4deaba15c7675822b8b94277c47eb3ef",
+  "claims": [
+    {
+      "id": "claim_f3547f910ce7468c9a8728d9c0ad793b",
+      "statement": "Field Notes keeps subscribers in DynamoDB and sends mail through SES in the district's own AWS account; no mailing-list vendor is used.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L1-L6",
+          "version": "repo-lines-v1:sha256:892c85ad92a036e57f68858f411d77df6033d0035457944e687adb673c528d1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ4NWNmNzQ4ZTM3NWRmMGMxNzdkYjA5MDNhNDgzMGVlMjE5OTcxN2MzYWVmNTA2MTRjOTRlNzQ1YmYxZjZiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwMWQ3NTM5OTdkOTQyZWI0NGEyMjcxZjgyZmE4ODNlYjVkNzY5NDRhNjI3M2QwZTVmN2UxODZmMmYyNWE3YiJ9"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_e418f5e2a73444ffabb20265f627dbec",
+      "statement": "The consent flow in src/lib/field-notes/core.ts has no AWS or Next.js imports; storage and email are injected through the SubscriberStore and ConfirmationMailer interfaces, which lets the self-test and local development run on an in-memory driver.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec55d6777cc54919a21394223184d189",
+      "statement": "The driver is chosen in src/lib/subscribe.ts: aws is the default and requires FIELD_NOTES_TABLE and FIELD_NOTES_FROM; memory is accepted only outside production; unknown driver names are refused. When no driver is available, isSubscribeConfigured returns false and the sign-up, confirm and unsubscribe routes answer 503.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/field-notes/confirm/route.ts",
+          "version": "repo-file-v1:sha256:62c197814ed4cd8e25201e30f4703512e1efadbd1292075d12dafc9013062c4c"
+        },
+        {
+          "resource": "repo://src/app/api/field-notes/unsubscribe/route.ts",
+          "version": "repo-file-v1:sha256:b15dc0d152cb4f376c0577b64a89714f34aaf227f2b224891166460f5a6c2bad"
+        },
+        {
+          "resource": "repo://src/app/api/subscribe/route.ts",
+          "version": "repo-file-v1:sha256:67595a5cf7bc517996b67c9754ee8865548598a5fc28ccfbe26f4c9a81672d1d"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d3fbc7882884d99b36fb05f875ef44f",
+      "statement": "The /writing page renders the Field Notes sign-up form only when isSubscribeConfigured() returns true.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/writing/page.tsx",
+          "version": "repo-file-v1:sha256:15de9c690885365d237c9c48c1de80af9ab8d03c25ec4e8ce54574be31e55824"
+        }
+      ]
+    },
+    {
+      "id": "claim_a30e28fdef1f45e6925030a083f09df3",
+      "statement": "The checked-in amplify.yml does not write FIELD_NOTES_* variables into .env.production, while docs/field-notes.md requires that step for the runtime routes; without it the production sign-up routes can answer 503 even when the console variables are set.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:18c104bedd83d98af09dd5a8321a8a9c53fdc728466f3e45665cb7fd2051e5d1"
+        },
+        {
+          "resource": "repo://docs/field-notes.md#L108-L118",
+          "version": "repo-lines-v1:sha256:429e524c494f1fca06d4b7bc857517722cde7a2edaf35b76433b94acf727c290:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODBmZTc5NzU3MTkyMjA2NmI5MzMyY2ViMWRiMTI3NDMzZDc5NTVmODNlODZiM2NkMDYzNjMyOTA3NDkzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZTE2YWZhM2VkZjU1MGY2ZmQ1ODczNzVhMmY2N2U4Mzc0ZmI5NGM5YTFkNWFiN2E4ZWQ0ZWMzMDI3OGYzMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MDU0OTY4ZmZmODA5NzEyODgxYWMxNzhmOWNmMmY0NDEyYjk2NWRhMGU5MzhlM2NkMjRmMjczMGM1MDYxOGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_338631d4e04b487eb0fac64fa6aeb30b",
+      "statement": "A new sign-up stores a pending record containing the SHA-256 hash of a fresh confirmation token, an expiresAt set 7 days ahead, and lastSentAt, and then emails a confirmation link.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3dd106365f149e1bce0b5f61a1e90b8",
+      "statement": "A repeat sign-up for a pending address within 10 minutes of the last confirmation email sends nothing and returns throttled; after that window a resend issues a new token, which invalidates the previous confirmation link while keeping the same sid and unsubKey.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_94b7879a749440e29be8a316e29cc316",
+      "statement": "If the confirmation email fails during subscribe, the previous state is restored: a newly created record is removed, or the earlier record is put back, so the resend throttle cannot lock the address out.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_d81df825f57e4c0a87bf53cc1b291ef9",
+      "statement": "A confirmed address that signs up again returns already_confirmed and sends nothing; the caller returns the same success response as for every other sign-up outcome, so the form does not reveal list membership.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e34abb88c2941d994919617c0e663e7",
+      "statement": "Only a provider failure on the send path changes the sign-up response (502 provider_error); all other outcomes return 200 with ok true.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/subscribe/route.ts",
+          "version": "repo-file-v1:sha256:67595a5cf7bc517996b67c9754ee8865548598a5fc28ccfbe26f4c9a81672d1d"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
+    },
+    {
+      "id": "claim_908a9103ce584a6ab981ac51c5f08916",
+      "statement": "Bot signals on /api/subscribe are a filled company honeypot field or an elapsed value under 1500 ms; either returns 200 ok without storing or sending anything. Non-JSON bodies get 415 and invalid addresses get 400.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/subscribe/route.ts",
+          "version": "repo-file-v1:sha256:67595a5cf7bc517996b67c9754ee8865548598a5fc28ccfbe26f4c9a81672d1d"
+        },
+        {
+          "resource": "repo://src/components/ds/forms.tsx",
+          "version": "repo-file-v1:sha256:af851e5b120c5477bf940261e6047224f768dcb0c1a88703e918d4e5b7d1bcd2"
+        }
+      ]
+    },
+    {
+      "id": "claim_13ffa950e3644ed99a04fd0e9eda9718",
+      "statement": "Email addresses never appear in confirmation or unsubscribe links: the confirmation link is /field-notes/confirm with the sid and token in the URL fragment, and the unsubscribe page link carries the sid and unsubKey in its fragment.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed491ea2d4f74a67a62479bb4aece577",
+      "statement": "The RFC 8058 one-click unsubscribe URL carries the sid and unsubKey in its query string, so the unsubscribe key reaches server logs for that endpoint; the address itself is not in the URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/api/field-notes/unsubscribe/route.ts",
+          "version": "repo-file-v1:sha256:b15dc0d152cb4f376c0577b64a89714f34aaf227f2b224891166460f5a6c2bad"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/send.ts",
+          "version": "repo-file-v1:sha256:77dd961e15f87939dc6453ec31e77a714737d5f2e5f0bc20043aa61a4772a23f"
+        }
+      ]
+    },
+    {
+      "id": "claim_a263f42b75b447d29b6cd03563215566",
+      "statement": "Confirmation tokens are never stored: only their SHA-256 hex digest is kept in confirmHash, and the presented token is compared to it with a constant-time comparison. The unsubscribe key is stored unhashed and checked with a constant-time comparison.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_d477c98150634b10b29dfe2175e6410e",
+      "statement": "The sid and token formats are gated by TOKEN_PATTERN (43 base64url characters) before any store lookup; malformed values return invalid.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e6ab1f47d2e494ca868a7da1168d782",
+      "statement": "The FieldNotesAction component reads the id and token or key from the URL fragment, replaces the URL with the bare path before anything else can read it, and sends nothing until the person presses the button.",
+      "evidence": [
+        {
+          "resource": "repo://src/components/FieldNotesAction.tsx",
+          "version": "repo-file-v1:sha256:20c93a63e25095949fe60e24db0bca99c57d7226c18e1037c4c3c248b1d878b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b535a38317f948149ae0713aa79619ac",
+      "statement": "Confirmation is only a POST from the button: /api/field-notes/confirm accepts POST requests only, so opening the emailed link alone changes no state.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L9-L12",
+          "version": "repo-lines-v1:sha256:b1509dd2ccb233e2f0b95f52b670e13bb9311d8fab1aa312ebd71fb7907c4ba1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ2MGY4MWM5MWZlYTlmZWQ5NzJhNTY5ZmI5MWI2MDdhYTA4OWY2YmZkZjA5Njc0OWM5YmY1Mzg0ZTFhMGE4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQxYjgzNWY4NzFmZjU0M2RlYmM5N2NhM2NlY2M1YjJlOWJhMTZlNzM2Njk5YmU3YmRmNDRkMDAzNzM1OTQ1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI1NDNlMDJhMjhmMzI4YmEwYjgwMzBlYjBmYzEyNjI4MTIyYzVmODM4Njk3NTNiZmE0MzQ4NjM0ZmZkMjJkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE2MTcyY2RkNGIzODk4Yjc4OTRiNGFiMDkwNTA3ODkwMTAxNTUzNGFlODAyMzc1OWUzMTUxNmM5YjlhMTRkOSJ9"
+        },
+        {
+          "resource": "repo://src/app/api/field-notes/confirm/route.ts",
+          "version": "repo-file-v1:sha256:62c197814ed4cd8e25201e30f4703512e1efadbd1292075d12dafc9013062c4c"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee682d8593d74bb7b556de6f13a7ae6f",
+      "statement": "Confirm rejects links whose expiresAt has passed as expired, even before DynamoDB TTL deletes the item; confirmation is idempotent for already-confirmed records and handles a lost conditional-write race by re-reading the record.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c2c633641a6427fae45d2381a39e34d",
+      "statement": "DynamoStore.markConfirmed is conditioned on status = pending and removes confirmHash, expiresAt and lastSentAt, so a confirmed record does not expire; confirmed items have no TTL.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/memory.ts",
+          "version": "repo-file-v1:sha256:674b5e01ef555626db7072fb71a0d464d0f3fba9bc7bfb088150c6c430111748"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ec7269078f74e5c9f68d1f4103ddbce",
+      "statement": "Unsubscribe deletes the subscriber record outright and keeps no former-subscriber or suppression list; an unknown sid reports removed, a wrong key reports invalid, and a repeated unsubscribe is not an error.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L14-L16",
+          "version": "repo-lines-v1:sha256:dc9ed67c8481586a655585948f47deee1ec4a90c781bd89af7cf108e06a295e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE2NmY1ODhlYmZlNmJhNjk4ZTQ0NWJlYmYwNWQ5NzU5ZjNjYTY5NTVmM2YyNjNjYTczZDcxNTRiYTEwYmQ0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhiYTQyNTUzOTcyMjg4ZDc3ZDRmZTZkYzBkODdhYjllMGYyOWQzMDNkMTE1YjRjMmZmMDA0NDdlZjExOGM4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUwOGZmZTM1NTRhMzhhOWU4ZjY3NDdiNzY0YTIwNjA4YTM3ZDRiZmVkY2NlYzUzMGFjODJkODQzMGE4YjQ2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZiNTM1ZDkxNWRhOGZmODQ5OWU0NzVkZWUyNjcxOGI0Mzk0MWZiNDk3Y2IyYTlkYTM3MWFiYjc0YTBmNDc4OSJ9"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/core.ts",
+          "version": "repo-file-v1:sha256:47485da631b722be562a8e906b7c0f1039a48bc598f4927423118b69ca3feb99"
+        }
+      ]
+    },
+    {
+      "id": "claim_33d741a0cb94451bb972d1c43a54dbbd",
+      "statement": "The infra table is defined as SubscribersTable with partition key email, retained on stack deletion and replacement, TTL on expiresAt, point-in-time recovery and SSE enabled, and a bySid global secondary index keyed on sid; the code's SID_INDEX constant must match that index name.",
+      "evidence": [
+        {
+          "resource": "repo://infra/field-notes.yaml",
+          "version": "repo-file-v1:sha256:ffbb6b75edccdb34ea821d4c29b11766c9f6a7d34a5f10914be7a5f93bb52556"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_55dcc35929534827b4784f875ccfdff3",
+      "statement": "The site managed policy grants GetItem, PutItem, UpdateItem, DeleteItem and Query on the table and bySid index plus ses:SendEmail on the sending identity, and does not grant Scan; the sender policy grants Scan and UpdateItem on the table, ses:SendEmail and ses:GetAccount.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L76-L87",
+          "version": "repo-lines-v1:sha256:a043ac7574f6274d19e6f59e14e02b598c6a64296706c484484deee59b1ae6f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZThmOTE2OWM3OTc1NWVjYjE0NTM2MGI5NjlhN2IxZThhYTk4NGE4MjhlZjA4YzczMDE1YTZjYjU3MTcxMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0NmMwZjkwNmFjYjU2MjQxOTA4NDc2NTAzMTBiMjAxMmYyYWU0ZDJjNWNlY2U4MjM1Y2Y0MmZmZmNkZDhlNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3OTBjMmY2NDE0ZWI2NjQzOTg2YjU5N2FjMGFkZjMyOGQ3N2FjN2I1NWJiNDAyNTE3N2Q0NjQ1NWQ2NWMyNmQifQ"
+        },
+        {
+          "resource": "repo://infra/field-notes.yaml",
+          "version": "repo-file-v1:sha256:ffbb6b75edccdb34ea821d4c29b11766c9f6a7d34a5f10914be7a5f93bb52556"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4c0e3f312244a5b9a90dcb5a2201a2f",
+      "statement": "getByEmail is a consistent read, getBySid is an eventually consistent Query on the bySid index, and listConfirmed is a strongly consistent filtered Scan that only the issue sender uses.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5579eede1fa4f6abfeb83694d7029ef",
+      "statement": "markIssueSent is conditioned on attribute_exists(email) AND status = confirmed, so an issue record update cannot recreate a subscriber deleted by a mid-run unsubscribe; the in-memory driver applies the same rule.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/memory.ts",
+          "version": "repo-file-v1:sha256:674b5e01ef555626db7072fb71a0d464d0f3fba9bc7bfb088150c6c430111748"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/send.ts",
+          "version": "repo-file-v1:sha256:77dd961e15f87939dc6453ec31e77a714737d5f2e5f0bc20043aa61a4772a23f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f3fa62d6d4f4e30a3dab46aea5921c9",
+      "statement": "SesMailer retries SES sends up to four times with exponential backoff when SES reports TooManyRequestsException or ThrottlingException, and reads the account send rate from GetAccount to pace issue sends (defaulting to 1 per second when unavailable).",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-send.ts",
+          "version": "repo-file-v1:sha256:ee396c50e1168706e0bd3d0f774d33dc51e53d33c8de733bc352fda428d919f3"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/aws.ts",
+          "version": "repo-file-v1:sha256:1a0dc9121f206e4c5402efafe5acb06fd54d9f24becae7bf031352f8c6fba0fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_8dc3e667a5084ad6b33c310dd45fa08d",
+      "statement": "The in-memory driver keeps its store on globalThis so Next.js dev reloads do not orphan a printed confirmation link, and LogMailer prints confirmation links to the server log instead of sending email.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/memory.ts",
+          "version": "repo-file-v1:sha256:674b5e01ef555626db7072fb71a0d464d0f3fba9bc7bfb088150c6c430111748"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts",
+          "version": "repo-file-v1:sha256:333849f9f4bf3b47270094328969ed86f798f3763644aa6a98ddbef7c6dda778"
+        }
+      ]
+    },
+    {
+      "id": "claim_85c257cd640044eeb695f9d0d229948b",
+      "statement": "sendIssue sends only to records whose status is confirmed (checked again per record), skips subscribers whose issuesSent already contains the issue id, records the id only after a successful send, reports failures without recording them, and in dry-run mode sends and records nothing.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/send.ts",
+          "version": "repo-file-v1:sha256:77dd961e15f87939dc6453ec31e77a714737d5f2e5f0bc20043aa61a4772a23f"
+        }
+      ]
+    },
+    {
+      "id": "claim_07a4d03bbb7544e9b2c8793952470d7b",
+      "statement": "Each issue copy is built per recipient: its body contains that recipient's unsubscribe page link, and it carries List-Unsubscribe (one-click URL) and List-Unsubscribe-Post: List-Unsubscribe=One-Click headers.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/field-notes/issue.ts",
+          "version": "repo-file-v1:sha256:b6e5daf5259cb6f5ef3998d78e7021b640a993bed242055a53d224591ccc774d"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/send.ts",
+          "version": "repo-file-v1:sha256:77dd961e15f87939dc6453ec31e77a714737d5f2e5f0bc20043aa61a4772a23f"
+        }
+      ]
+    },
+    {
+      "id": "claim_125ee5ddf264493a836fbdde09264666",
+      "statement": "loadIssue requires a subject in the frontmatter, takes the issue id from frontmatter or the file name, and requires the id to match ^[a-z0-9][a-z0-9-]{0,63}$; the markdown body is rendered with remark-html using default options.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/field-notes/issue.ts",
+          "version": "repo-file-v1:sha256:b6e5daf5259cb6f5ef3998d78e7021b640a993bed242055a53d224591ccc774d"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ab3af45f26f43868deff5e345e6813e",
+      "statement": "The send CLI offers preview (no AWS, a non-token-shaped sid and key), dry-run, and test modes that record nothing; the test copy has a [TEST] subject prefix and no unsubscribe headers. A full send prints the subject and recipient count and proceeds only when an interactive terminal receives the exact count typed by the operator.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-send.ts",
+          "version": "repo-file-v1:sha256:ee396c50e1168706e0bd3d0f774d33dc51e53d33c8de733bc352fda428d919f3"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb0b0600873c4b3e9db213084ba37f40",
+      "statement": "Real issue sends to subscribers must not be run unprompted: they are performed only when a person asks, and they need AWS credentials for an identity with the sender policy; preview, dry-run and test sends are safe.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L144-L148",
+          "version": "repo-lines-v1:sha256:1a9f1daa6fc1e05a6ba404365684cc9f1c8ad9ae7c77ce0fa7ea9e4a16e6998d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkzOTM0YTVmZTVlYWVmOGNlN2MwOWZlNjMxZmExMThkZTkwODU3OTEzNDA2NzU3NDI1MzhhNWU3MTdhNDczMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVjOGYyNjY4NTJkOTk1MGEzNGRjYzhhMTA0NTBlNTA5Njc2NzcwNjFjMjAxMmI1OGNiNzViYmQ3M2RlYTRlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZkM2M3YWRmMThiNDgyMDg4OTZkNDMxYzk1NTRjMzczMjJiNTgyM2RmZDJiNDYxOTFiNjZmNjllOTMzMmFmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRjMWEwMjM1MTllN2Q1NDRmYTQyNjZlYzc3Y2ZlYzBjZTc1OTllNzdiMzRlMTQzOWQzYTQ3NjNhYmI1N2NjNSJ9"
+        },
+        {
+          "resource": "repo://docs/field-notes.md#L150-L170",
+          "version": "repo-lines-v1:sha256:f342c874411774d17204450323b52307dd6f6e93dce759f6037288c4b9a234a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MmMxMmNmMTIzNzBkMGE1M2NiMzgyNzk0NmRiNmI5ZDMwZTk1NWZjNmFkMGI5ZWQ0NGM5YjAxZjgyZTQ1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YmUzYmVhMzQ5MzY2ZWU4MjNkNGVmYWY2ZjBlODg5OTU3YjI2M2NjNGExZmM2ODNmNjhhMWMyNGNjNzJlNzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26165a6bb4df4724a7c51ad6323a97b5",
+      "statement": "Bounces and complaints are handled by SES account-level suppression rather than by this code; docs/field-notes.md tells the operator to enable BOUNCE and COMPLAINT suppression.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md",
+          "version": "repo-file-v1:sha256:f7965e679ecaf144c12fff02ce147bdc5558ba05c10c4631e327f6107bf06aa7"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf8ed5c8dedf47c48e529f0836aaeadc",
+      "statement": "bun run field-notes:selftest runs without AWS, using the in-memory driver, and is executed by CI in ci.yml and psd-ci.yml; it covers the core flow, route handlers and issue sending.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        },
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce25e6874c88414c9fdbf1f71c00b12a",
+      "statement": "The self-test does not exercise the DynamoDB and SES driver code, the infra policies, or the Amplify environment; those paths need a manual check in a real account, following docs/field-notes.md step 6.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L118-L124",
+          "version": "repo-lines-v1:sha256:478bd8b69bea0aa0a5950dafe668be29bc66ca7d486fbf4cd445719c2b66d340:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQwZmQ3ODA4NWJjM2JmOTYxYzM3ZmZkMTAzN2IxNTJhMmRiZmJlZDc5ZDNlMWQ4MDU3OGE3ODYxY2U0NmY1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjViZmQ3NGMzMDA5OGZjMDQ1YzJhMThlMDkzMGU1N2U5ZDRjYjMzMmE2NGNlZjhmMzVkODczMzk0ZTk5YmZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmEwNWJlNWU2NzY3YWYxNDJkYThjNzI0MTVhYmYyZDI1OWFhYTI0MjQyNjIzNjFlNGJlMjJhMjdlNzkyMDM4YSJ9"
+        },
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fa9eb83a7684cf3b62744063db1819e",
+      "statement": "The public newsletter name and tagline are defined only in src/lib/newsletter.ts and the name is flagged there as unconfirmed; internal identifiers such as FIELD_NOTES_* and the /field-notes/* routes are separate and must not be renamed casually once issues with unsubscribe links are sent.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/newsletter.ts",
+          "version": "repo-file-v1:sha256:dedfae48cdd73a191647ac16c7561ea3a3735ea2d883101d010cff7eb30273e3"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0105373d18348e6b3e94e3df76c761e",
+      "statement": "A change to the flow or the data collected must be reflected in the privacy text in src/lib/trust-pages.ts, since that text describes the Field Notes driver and the stored data.",
+      "evidence": [
+        {
+          "resource": "repo://docs/field-notes.md#L20-L32",
+          "version": "repo-lines-v1:sha256:44d5e0e1372ceb84921e9162402c717512b885d7fd73d2aa543f7dfad955d812:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NjNmZGY3YjA2NzQxYTEzMGZkZjQyMmEzMTc1NzAzZDdiYmFhODk5YWJhYTFmM2FmODBmMThmMDFmOTlmNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZTg4ZTQ2NTViZDcyM2JkNTgwNTcyNzkzM2JiYzNkODA3YjJiZmUzNjAwM2M4MmNlNGZhYTc0YmZhM2RiNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYjUzNWQ5MTVkYThmZjg0OTllNDc1ZGVlMjY3MThiNDM5NDFmYjQ5N2NiMmE5ZGEzNzFhYmI3NGEwZjQ3ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZGNjMmFjMjE4NDQyOWFlNWM4Mzk0ODhhMWJkNTY0NGRlOTBjODUyOTRjY2I5ZDA0MWQ5ZWFlNDM4OTc4MzUifQ"
+        },
+        {
+          "resource": "repo://src/lib/trust-pages.ts",
+          "version": "repo-file-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

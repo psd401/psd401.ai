@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d4c01bd1cf0c0db95d10d8abdee37681774244ab39b348fdf15724aae9318975",
+  "claims": [
+    {
+      "id": "claim_0aeff9aac71c471eb0a6dd639a255fb6",
+      "statement": "src/content/ is both the site's content source and an OKF v0.2 bundle; every non-reserved .md file under it is a concept that must have parseable YAML frontmatter and a non-empty type.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba28cf743f7c48fca60b0052b42b43ea",
+      "statement": "DIR_TO_TYPE maps each content directory to one OKF type and DIR_TO_URL maps each directory to its public URL prefix; the validator rejects a concept whose type does not match its directory.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9bee837615041abb77b54e108859c83",
+      "statement": "OKF_TYPES is a closed vocabulary of eight concept types, and every concept extends okfBase, which requires type, title, a non-empty description, and a resource starting with '/'; status defaults to stable and accepts draft, stable or deprecated.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        },
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f69a27468c449ffae24a0c877ed2a35",
+      "statement": "Presentations, research and tools store their genre in format because OKF reserves type, and tools store Production or Experimentation in maturity because OKF reserves status; software maturity is Production, Pilot, Beta or Retired.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/schemas.ts",
+          "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ba1b7c819014a97a73bbf36fd4e270b",
+      "statement": "A concept's resource field is its canonical site path and is the URL source used by search, related links, the flat concept list and the use-case canonical tag; the validator only registers resource values as link targets and does not check them against the file's directory or slug.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://src/app/use-cases/%5Bcategory%5D/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:3b6c3f5702a5d413bf4208f6e2dd34af3fa1399bb8805d3a7b1daf6ffa132c00"
+        },
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        },
+        {
+          "resource": "repo://src/lib/related.ts",
+          "version": "repo-file-v1:sha256:24007bb5efe400a3ed962b7272cbb8fd812a334779c6016a8408d4751af54154"
+        },
+        {
+          "resource": "repo://src/lib/search.ts",
+          "version": "repo-file-v1:sha256:813c04267bd048ca24c5a4a23acc9bb1973b85a37da0f275d550b8bd6e6ac032"
+        }
+      ]
+    },
+    {
+      "id": "claim_909482f4b89c4dd4bfda7c82e5c3b026",
+      "statement": "Use-case links on listing pages, breadcrumbs and the practice hub are built by getUseCaseUrl from the frontmatter category and slug rather than from resource, so a resource that disagrees with the category or file name produces two URLs for one concept, which content:validate does not detect.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/practice/page.tsx",
+          "version": "repo-file-v1:sha256:473c8ef22297463b30530ce678033bec9d0bb104a754f2748b2b7778857a43e2"
+        },
+        {
+          "resource": "repo://src/app/use-cases/%5Bcategory%5D/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:3b6c3f5702a5d413bf4208f6e2dd34af3fa1399bb8805d3a7b1daf6ffa132c00"
+        },
+        {
+          "resource": "repo://src/lib/use-cases.ts",
+          "version": "repo-file-v1:sha256:e2637f2a7629c5d0c0ecdf482f5385d928a2ae88dc9734fd3acd1b3a87634f40"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed5cccb4b9a747cbb64745980ac2df4e",
+      "statement": "The use-case route is /use-cases/[category]/[slug] with a URL-encoded raw category segment that is part of the public contract; getUseCaseBySlug ignores the category, so a stale category in an old link still resolves to the concept while canonical points at its resource.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/use-cases/%5Bcategory%5D/%5Bslug%5D/page.tsx",
+          "version": "repo-file-v1:sha256:3b6c3f5702a5d413bf4208f6e2dd34af3fa1399bb8805d3a7b1daf6ffa132c00"
+        },
+        {
+          "resource": "repo://src/content/use-cases/event-bingo-card.md",
+          "version": "repo-file-v1:sha256:76b0e10099f66fe02480a091757b690603396188380e69b04a35ff6a196c9903"
+        },
+        {
+          "resource": "repo://src/lib/use-cases.ts",
+          "version": "repo-file-v1:sha256:e2637f2a7629c5d0c0ecdf482f5385d928a2ae88dc9734fd3acd1b3a87634f40"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ccc846daa51438d9292f81ef1e71c6e",
+      "statement": "getConcepts(dir) and getConcept(dir, slug) in src/lib/content.ts are the loader's supported readers, both wrapped in react cache; getConcept rejects slugs containing '/', '\\' or '..'; no other module in src/ reads the content tree with fs.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a7ad747d48c42c0b3665172b489f037",
+      "statement": "The loader drops reserved filenames index.md and log.md, and reading src/content directly with fs would surface them as ghost concepts.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        },
+        {
+          "resource": "repo://src/lib/okf.ts",
+          "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
+        }
+      ]
+    },
+    {
+      "id": "claim_92871c5520a84bf1a3562b99682c69cb",
+      "statement": "Runtime loading is lenient: a file with unparseable frontmatter or a schema failure is logged with its field path and omitted from the result, and an unreadable directory yields an empty list, so a bad file does not throw during a render.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_185253ae26304853bbe87494012dec1d",
+      "statement": "getCounts() in src/lib/content.ts computes every site count from the loader; softwareInProduction counts only maturity Production, and total sums the eight concept families.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/llms.txt/route.ts",
+          "version": "repo-file-v1:sha256:12917cd2d57aee2b1013cfcdb16b89a05d5deb0365bd3e8bd066809e204699ef"
+        },
+        {
+          "resource": "repo://src/lib/content.ts",
+          "version": "repo-file-v1:sha256:38ef9e2727ee8f7c7f288347db497b6b1dc91be51cc7a3b092498df7bc08fa1a"
+        }
+      ]
+    },
+    {
+      "id": "claim_26ee3a0e85c14da8b0601b58ddc8753a",
+      "statement": "The all-content, search and related libraries each keep their own copy of the content-directory list, so adding a content directory requires editing all three in addition to DIR_TO_TYPE.",
+      "evidence": [
+        {
+          "resource": "repo://src/lib/all-content.ts",
+          "version": "repo-file-v1:sha256:f06d381c3fb8e161a18189679612b9c373d0da1027530c1cbb77d31e5d4d624f"
+        },
+        {
+          "resource": "repo://src/lib/related.ts",
+          "version": "repo-file-v1:sha256:24007bb5efe400a3ed962b7272cbb8fd812a334779c6016a8408d4751af54154"
+        },
+        {
+          "resource": "repo://src/lib/search.ts",
+          "version": "repo-file-v1:sha256:813c04267bd048ca24c5a4a23acc9bb1973b85a37da0f275d550b8bd6e6ac032"
+        }
+      ]
+    },
+    {
+      "id": "claim_16a5c8b89ba246d0a84dc959e0c08b22",
+      "statement": "scripts/content-validate.ts runs three passes (parse and conformance, schema/lifecycle/images/links, index freshness), exits non-zero on any error, and is run by CI and used as the PSD reusable CI test command.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        },
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c7ccbe663a54935a3ae190e5115004d",
+      "statement": "content:validate fails when a frontmatter image or thumbnail starting with '/' does not exist under public/, and reports draft status, stale_after dates and long descriptions only as warnings.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_7283e60cbe66404d8e0f090f4e41e5f3",
+      "statement": "content:validate fails on body links to missing bundle .md files, on site-absolute links that match neither a known concept or section path nor a file under public/, and on per-directory index.md files that do not list exactly the current slugs or a root that contains non-reserved .md files.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb45683a2c4f431f8007980d89f25894",
+      "statement": "scripts/okf-build.ts generates the per-directory index.md files, the bundle root index.md carrying okf_version, and log.md from the git history of src/content; the validator's index-freshness check depends on re-running it after adding or removing concepts.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/content-validate.ts",
+          "version": "repo-file-v1:sha256:37dea6a77424a16df6e313ce4bf0db6839450e8d9dda9e259f23bd98b6dde253"
+        },
+        {
+          "resource": "repo://scripts/okf-build.ts",
+          "version": "repo-file-v1:sha256:3c5eec5a0d5bf0be58980d1cba9baefd2f842e01480eddfc88a65d504fb0513f"
+        }
+      ]
+    },
+    {
+      "id": "claim_59897ed7f6e7474ea817883e1a22bf16",
+      "statement": "The catch-all raw-bundle route src/app/okf/[...path]/route.ts is referenced by next.config.js rewrites for /<dir>/<slug>.md and Accept: text/markdown requests but is absent from the working tree, where src/app/okf/ contains only page.tsx.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:20:01.091Z"
+  }
+}

@@ -1,54 +1,213 @@
 ---
-type: Architecture
-title: Site UI, design system, search and related content
-description: The psd401.ai design system rules (square corners, one ink, section colours), component layout, JSON-LD helpers, and the content-discovery libraries for search and cross-type related links.
-tags: [design-system, components, search, related, json-ld, tailwind]
-openwiki:
-  roles: [architecture, domain]
-  change_kinds: [ui, styling, search, seo]
-  source_paths: [src/components/ds, src/styles/ds.css, src/styles/tokens, src/components/JsonLd.tsx, src/components/MarkdownContent.tsx, src/lib/search.ts, src/lib/related.ts, src/components/Related.tsx, src/components/ContentIndex.tsx]
-  symbols: [searchContent, getSearchIndex, getRelated, JsonLd, SectionKey, Masthead, ContentIndex]
-  invariants:
-    - border-radius is 0 everywhere except the three browser-chrome dots.
-    - Section colour is never hard-coded; read var(--sec) resolved by data-section.
-    - No icon library, no emoji; arrows are the literal characters.
-    - Search and related URLs come from each concept's resource field.
-    - Client components do not call setState inside useEffect unless suppressed with a stated DOM reason; mounted flags use useSyncExternalStore.
-  validation_commands: ['bun run type-check', 'bun run lint']
+type: "Reference"
+title: "Site UI, design system, search and related content"
+openwiki_generated: true
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-14T08:20:01.091Z
+sources:
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
+  - id: openwiki-source-05e2b0767246ac84ffc965a9
+    resource: repo://postcss.config.mjs
+  - id: openwiki-source-265e89d4576ce88967227792
+    resource: repo://scripts/agent-audit.ts
+  - id: openwiki-source-ef2edf42a938a9a3e0a228cb
+    resource: repo://src/app/api/robots/route.ts
+  - id: openwiki-source-0bcc48eb44982dd51d08550d
+    resource: repo://src/app/globals.css
+  - id: openwiki-source-8d46e58add4326fa55236087
+    resource: repo://src/app/layout.tsx
+  - id: openwiki-source-01afbbf49552967677fd17eb
+    resource: repo://src/app/page.tsx
+  - id: openwiki-source-8d0f263ceba491caec34db6c
+    resource: repo://src/app/providers.tsx
+  - id: openwiki-source-1639fb2212130a1d7501d0c7
+    resource: repo://src/app/search/page.tsx
+  - id: openwiki-source-5a00fd9a150d2d9f8e0fa1f3
+    resource: repo://src/components/ContentIndex.tsx
+  - id: openwiki-source-b9859b2dcd74a7ff55645916
+    resource: repo://src/components/ds/core.tsx
+  - id: openwiki-source-4dfdd839bcd2009efd377512
+    resource: repo://src/components/ds/forms.tsx
+  - id: openwiki-source-2ae091715777478a297644f3
+    resource: repo://src/components/ds/index.ts
+  - id: openwiki-source-8146ff9716d916c2b44a4ac4
+    resource: repo://src/components/ds/Masthead.tsx
+  - id: openwiki-source-16cdb1533b648d5f43d97122
+    resource: repo://src/components/ds/ThemeToggle.tsx
+  - id: openwiki-source-5d848e05dc8287c5f0fda068
+    resource: repo://src/components/FieldNotesAction.tsx
+  - id: openwiki-source-7d576f3c6018ea261a463791
+    resource: repo://src/components/JsonLd.tsx
+  - id: openwiki-source-a33a8b00ca68bc046ba97233
+    resource: repo://src/components/MarkdownContent.tsx
+  - id: openwiki-source-d5eddaf2e80d9fe940558d21
+    resource: repo://src/components/OadCopyButtons.tsx
+  - id: openwiki-source-66742b67ed459e42659b80cc
+    resource: repo://src/components/Related.tsx
+  - id: openwiki-source-0b899f0e2c33ef00be4aa492
+    resource: repo://src/lib/all-content.ts
+  - id: openwiki-source-4ee7cafd38f7932ab79d996b
+    resource: repo://src/lib/format.ts
+  - id: openwiki-source-5454237bf5fe9532079c0cca
+    resource: repo://src/lib/metadata-utils.ts
+  - id: openwiki-source-7023417ce6b5e9147bcd10e4
+    resource: repo://src/lib/related.ts
+  - id: openwiki-source-296b51ca88459d593ccee0ca
+    resource: repo://src/lib/search.ts
+  - id: openwiki-source-4a166df3dd8897d91e75dd67
+    resource: repo://src/styles/ds.css
+  - id: openwiki-source-a0756c2724284a3163929428
+    resource: repo://src/styles/tokens/colors.css
+  - id: openwiki-source-12dc2f9faf774654663f1874
+    resource: repo://src/styles/tokens/motion.css
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
 ---
+
 
 # Site UI, design system, search and related content
 
-## Design system
+The public site is a Next.js App Router tree. Most of its UI is server-rendered React; a small, explicit set of modules opts into the browser with `'use client'`. Below that, the `src/components/ds/` design system and the `.ds-*` rules in `src/styles/ds.css` carry the visual rules. Search and cross-type related links are pure server-side libraries over the same content reads.
 
-Components in `src/components/ds/` are ported from the Claude Design project; the barrel `ds/index.ts` is the import path (`@/components/ds`). Modules: `core` (Button, Chip, SectionRule, StatCell, ImageFrame, CodeBlock, PullQuote; all server components), `navigation` (UtilityBar, Breadcrumb, SideNav, OnThisPage), `content` (SectionHeader, PostCard, DocCard, SpecTable, StepRow, ProductCard), `forms` (TextInput, SubscribeForm; client), `Masthead` and `ThemeToggle` (client). Styling lives in `src/styles/ds.css` under `.ds-*` classes with tokens in `src/styles/tokens/` (`colors`, `fonts`, `motion`, `responsive`, `spacing`, `typography`). Tailwind v4 is loaded through PostCSS.
+## Server components by default
 
-Rules from [AGENTS.md](../../AGENTS.md) that code review enforces:
+Components are server components unless their file starts with `'use client'`. A grep of `src/` finds eight client modules, and this list is the authoritative one:
 
-- **One section colour per page**: set `data-section` once on the wrapper (`writing`, `software`, `guidance`, `presentations`, `oad`, `practice`; type `SectionKey`). Only the homepage mixes. Never hard-code colours; use `var(--sec)`.
-- `border-radius: 0` everywhere, **one ink** (`--ink`; emphasis is opacity), minimal motion (hover = tint fill, 120–180ms, honouring `prefers-reduced-motion`), no icon library.
-- Server components by default; the client set is listed in the [overview](overview.md#rendering-rules).
-- Client components that need browser-only state avoid `setState` inside `useEffect`, which the `react-hooks/set-state-in-effect` rule from `eslint-config-next` flags. `ThemeToggle` derives its "mounted" flag with `React.useSyncExternalStore` (server snapshot `false`, client `true`) so the placeholder matches the server render. `Masthead` closes the disclosure during render when `pathname` changes. Two sites keep an explicit `eslint-disable-next-line react-hooks/set-state-in-effect` because the state genuinely depends on the DOM after mount: `FieldNotesAction` (reads the URL fragment) and `OadCopyButtons` (finds server-rendered placeholders).
-- Fonts (Gabarito, Public Sans, IBM Plex Mono, Newsreader) are self-hosted via `next/font` in `src/app/layout.tsx`; `fonts.css` maps them to role names. Theme switching uses `next-themes` in `src/app/providers.tsx`.
-- The `peninsula-ai-design` skill in `.claude/skills/` carries the fuller brand spec.
+| Module | Why it is a client component |
+| --- | --- |
+| `src/app/providers.tsx` | Wraps the tree in `next-themes`' `ThemeProvider`; the only client provider. |
+| `src/components/ds/Masthead.tsx` | Holds the mobile disclosure state and closes it on route change. |
+| `src/components/ds/ThemeToggle.tsx` | Reads and writes the resolved theme after mount. |
+| `src/components/ds/forms.tsx` | Exports `TextInput` and `SubscribeForm`; the subscribe form holds input and submit state. |
+| `src/components/ContentIndex.tsx` | Tag filter chips on section index pages. Items are passed in by a server component. |
+| `src/components/MarkdownContent.tsx` | Copy button on code blocks, external-link handling and the YouTube embed. |
+| `src/components/FieldNotesAction.tsx` | Reads the URL fragment after mount (see [Field Notes](../integrations/field-notes-newsletter.md)). |
+| `src/components/OadCopyButtons.tsx` | Replaces server-rendered placeholders with copy buttons (see [OAD](open-adaptive-district.md)). |
 
-Other shared components: `SiteChrome` (utility bar, masthead, footer), `MarkdownContent` (react-markdown + `remark-gfm` + `rehype-raw`, with a copy button), `ContentIndex` (client filter UI for section index pages), `TrustPage`, `OadCycle`, `FieldNotesAction` (see [Field Notes](../integrations/field-notes-newsletter.md)), `OadCopyButtons` (see [OAD](open-adaptive-district.md)).
+`AGENTS.md` names only `Masthead`, `ThemeToggle`, `SubscribeForm`, `ContentIndex` and `MarkdownContent`. It omits the provider, the two feature components and the `TextInput` module, so check the grep rather than that list when deciding what is client-side. The `ds/core.tsx`, `ds/content.tsx` and `ds/navigation.tsx` modules have no `'use client'` and are server components. `ds/core.tsx` says so in its header, and it holds no state.
 
-## Structured data
+The layout is a server component. `src/app/layout.tsx` loads the four fonts, sets the site `metadata`, emits the Organization and WebSite JSON-LD into `<head>`, and wraps the body in `Providers` and `SiteChrome`.
 
-`src/components/JsonLd.tsx` exports `JsonLd` plus `create*Schema` factories (Organization, WebSite, BlogPosting, Article, Software, Tool, Presentation, HowTo, Research, Breadcrumb, Collection, WebPage, FAQ). Detail pages inject the one matching their concept type plus breadcrumbs. `scripts/agent-audit.ts` asserts Organization has a `contactPoint` and `PostalAddress`.
+## Design system (`src/components/ds/`)
+
+The components are ported from the Claude Design project. `ds/index.ts` is the barrel, and consumers import from `@/components/ds`. The modules are:
+
+- `core.tsx`: `Button`, `Chip`, `SectionRule`, `StatCell`, `ImageFrame`, `CodeBlock`, `PullQuote`, `BrowserFrame`, and the `SECTION_KEYS` list.
+- `navigation.tsx`: `UtilityBar`, `Breadcrumb`, `SideNav`, `OnThisPage`. `Masthead.tsx` is the client-side masthead.
+- `content.tsx`: `SectionHeader`, `PostCard`, `DocCard`, `SpecTable`, `StepRow`, `ProductCard`.
+- `forms.tsx`: `TextInput`, `SubscribeForm` (client).
+- `Masthead.tsx` and `ThemeToggle.tsx`: client components listed above.
+
+The components use `.ds-*` class names rather than inline styles. The file header of `src/styles/ds.css` gives the reason: inline styles cannot express `:hover`, `:focus-visible` or media queries. Its class names are flat and greppable on purpose, so every rule for a component can be found with one search. When changing a component, find its `.ds-*` class before adding Tailwind utilities.
+
+When you add a component, put it in the module that matches its role and re-export it from `ds/index.ts`.
+
+### Design rules
+
+These rules come from `AGENTS.md`, the `ds.css` header and the token files. They are stated here because review enforces them, not as a full brand specification; the fuller spec lives in the `peninsula-ai-design` skill under `.claude/skills/`.
+
+- **Square corners.** `border-radius: 0` throughout `ds.css`. The one exception is `.ds-browser__dot`, the three chrome dots on a product screenshot, which uses `border-radius: 99px`.
+- **One ink.** `--ink` (in `tokens/colors.css`) colours all text and rules. Emphasis is opacity (`--text-strong`, `--text-body`, `--text-muted`, `--text-label`), never a second grey.
+- **Minimal motion.** Hover is a ground fill to the section tint, a fade to opacity 0.82, or the section colour. There are no transforms, lifts, scale or shadows. Durations are 120ms and 180ms (`tokens/motion.css`). `prefers-reduced-motion: reduce` sets those durations to 0ms and shortens animations and transitions to 0.01ms.
+- **No icon library and no emoji.** Structure comes from rules, numerals and mono labels. Arrows are literal characters, for example the default subscribe label `Subscribe →` in `SubscribeForm`.
+
+## Tokens and stylesheets
+
+- `src/styles/ds.css` holds the component rules (about 1,800 lines), organised by section comments.
+- `src/styles/tokens/` holds `colors.css`, `fonts.css`, `motion.css`, `responsive.css`, `spacing.css` and `typography.css`. Each file is the source for one token family.
+- `src/app/globals.css` imports Tailwind v4 (`@import 'tailwindcss'`), and `postcss.config.mjs` loads `@tailwindcss/postcss`.
+- Four font families are self-hosted through `next/font/google` in `src/app/layout.tsx`. They are Gabarito (display), Public Sans (text), IBM Plex Mono (labels and code) and Newsreader (italic pull quotes). `tokens/fonts.css` maps their CSS variables onto the role names that components read. Newsreader is not preloaded and only loads on pages that show a pull quote.
+
+## Section colour
+
+Each page shows one section colour. The mechanism is:
+
+1. A page sets `data-section` once on its wrapper (for example `<div data-section="writing">` or `<article data-section="oad">`). The value is a `SectionKey`, and `SECTION_KEYS` in `ds/core.tsx` lists the six values: `writing`, `software`, `guidance`, `presentations`, `oad` and `practice`.
+2. `tokens/colors.css` maps each value to a colour. The five section colours are `--sec-writing`, `--sec-software`, `--sec-guidance`, `--sec-presentations` and `--sec-oad`, and each attribute selector sets `--sec` to one of them.
+3. Components read `var(--sec)` (for example the `.ds-rule` top border) and never a hard-coded colour.
+
+`data-section="practice"` sets `--sec` to `var(--ink)`. The reference library is deliberately not a sixth colour, so it does not compete with the five standing sections. The homepage is the only page that mixes sections, because it is the index of all five.
+
+Tinted grounds are derived in a separate `[data-section]` rule that re-declares `--sec-ground` and `--sec-ground-strong`. A custom property's `var()` is resolved on the element that declares it, so declaring the derived values only on `:root` would leave every tint in the default cobalt.
+
+Dark mode is a real palette, not an inversion. `next-themes` writes the attribute `data-theme` on `<html>` (`attribute="data-theme"` in `src/app/providers.tsx`), and `tokens/colors.css` redefines the ink, surface and section colours under `[data-theme='dark']`. Changing that attribute name would disable dark mode everywhere.
+
+## Accessibility conventions
+
+The target is WCAG 2.2 AA (`AGENTS.md`). The conventions in the code are:
+
+- One `<h1>` per page. `MarkdownContent` shifts the headings of a markdown body so that its shallowest heading becomes `h2`. It ignores headings inside fenced code, clamps the result to `h2` through `h6`, and leaves the relative structure of the body unchanged. Authored documents are not edited to fix their own heading levels.
+- Focus styling is global in `src/app/globals.css` (`:focus-visible`) and uses the active section colour.
+- Filter chips in `ContentIndex` are `<button>` elements with `aria-pressed`. A visually hidden `aria-live="polite"` region announces the count and the active filter.
+- `Masthead` exposes its disclosure through `aria-expanded` and `aria-controls`, and Escape closes it.
+- Decorative images use `alt=""` or `aria-hidden`. Breadcrumbs use `aria-label="Breadcrumb"` and `aria-current="page"` on the last item.
+- `SubscribeForm` reports errors with `role="alert"` and other state messages with `role="status"`. Its honeypot field is off-screen, out of the tab order and hidden from assistive technology.
+
+## Dates
+
+Content dates are calendar dates (`YYYY-MM-DD`). Every date display should go through `formatDate` in `src/lib/format.ts`. It appends `T00:00:00Z` to the date and formats the result with `timeZone: 'UTC'`, so a date does not shift a day for visitors and servers west of UTC. `formatMonthYear` follows the same rule, and `readingTime` estimates reading time at 225 words per minute. Do not parse content dates with a bare `new Date(date)` in local time.
+
+## Structured data (JSON-LD)
+
+`src/components/JsonLd.tsx` exports the `JsonLd` component and a set of `create*Schema` factories. The factories are Organization, WebSite, BlogPosting, Article, Software, Tool, Presentation, HowTo, Research, Breadcrumb, Collection, WebPage and FAQ.
+
+- The root layout emits the Organization and WebSite schemas on every page. The WebSite schema includes a `SearchAction` that points at `/search?q={search_term_string}`.
+- Detail pages emit the schema for their concept type, plus breadcrumbs. Each content type gets the schema.org type that describes it. For example, a policy is an `Article`, a use case is a `HowTo`, and a third-party tool is a `SoftwareApplication` on a `WebPage` that describes it.
+- `JsonLd` wraps multiple schemas in `@graph`. It `JSON.stringify`s the payload and replaces `<` with `\u003c`, so a literal `</script>` inside a value cannot end the tag early. Every value comes from server-side content, so `dangerouslySetInnerHTML` is acceptable only because of that escape.
+- Software schemas state a price of 0 USD and omit `license` unless the concept has one. The shared `common()` helper stamps the site licence (CC BY-NC-SA 4.0) on other pages.
+- `scripts/agent-audit.ts` asserts that the Organization schema has a `contactPoint` and a `PostalAddress`.
+
+`src/app/layout.tsx` and the page `metadata` exports supply the HTML metadata. `src/lib/metadata-utils.ts` has a description truncation helper, but no import of it exists under `src/` at the time of this review.
 
 ## Search
 
-`src/lib/search.ts`: `getSearchIndex` (cached per request) lowercases title, description, tags and body of every concept across all eight directories; `searchContent(query, {types, tag})` does substring matching with first-match ranking title → description → tag → body, then newest first. Result URLs are the concept's `resource` (an earlier version hand-built use-case URLs and 404ed all 50). `/search` is `Disallow`ed in robots.
+Search is server-side and needs no client index. The flow is:
+
+- `getSearchIndex` in `src/lib/search.ts` is wrapped in React's `cache`, so it is built once per request. It reads every concept in the eight content directories through `getConcepts` and lowercases the title, description, tags and body into a haystack for each entry.
+- `searchContent(query, {types, tag})` trims and lowercases the query, returns nothing for an empty query, and filters by type and tag. It then ranks each match by its first hit: title, then description, then tag, then body. Within a rank, results sort newest first by date.
+- Result URLs are each concept's `resource` field, the same value the sitemap and JSON-LD use. An earlier version built use-case URLs itself and sent all 50 to a 404, so do not build URLs in the search code.
+- `src/app/search/page.tsx` calls `searchContent` with a type filter from the query string. Its metadata sets `robots: { index: false, follow: true }`. `/search` is also `Disallow`ed in the robots output, which is described in [machine surfaces](machine-readable-surfaces.md).
 
 ## Related content
 
-`getRelated(url, limit)` in `src/lib/related.ts` scores every other concept: +3 per shared tag, +4 if either body names the other's title (titles longer than 8 chars), +2 for crossing a type boundary (only when already scoring), +1–2 for shared distinctive title words (stop-words removed). Threshold is 3; results sort by score then title, with at most two per type. `Related` renders nothing when nothing qualifies. Both libraries read the same `DIRS` list as `all-content.ts` ([machine surfaces](machine-readable-surfaces.md)); a new content directory must be added to each ([recipe](content-bundle.md#change-recipes)).
+`getRelated(url, limit)` in `src/lib/related.ts` scores every other concept against the one at `url`:
+
+- +3 for each shared tag.
+- +4 when either body names the other concept's title, for titles longer than 8 characters.
+- +2 for crossing a type boundary. This only applies to a concept that already has a score above zero.
+- +1 or +2 for shared title words, after dropping short words and stop-words.
+
+A concept needs a score of at least 3 to qualify. Results sort by score and then title, and at most two results come from any one type. `getRelated` returns at most `limit` items (default 4).
+
+`src/components/Related.tsx` is an async server component. It renders the "Related across the site" block on detail pages and returns `null` when nothing qualifies, because an empty block padded with the newest items would be worse than no block.
+
+The data flow for search, related content and the machine surfaces is:
+
+```mermaid
+flowchart LR
+  files["src/content markdown"] --> getConcepts["getConcepts (lib/content)"]
+  getConcepts --> index["getSearchIndex (cached)"]
+  getConcepts --> cands["buildCandidates (cached)"]
+  index --> searchPage["/search page"]
+  cands --> related["getRelated"]
+  related --> relatedUI["Related block on detail pages"]
+  index -. "resource as URL" .-> urls["concept resource URL"]
+  cands -. "resource as URL" .-> urls
+```
+
+`search.ts` and `related.ts` each keep a `DIRS` list of content directories. Both lists must match `all-content.ts` ([machine surfaces](machine-readable-surfaces.md)). A new content directory must be added to all three, following the [recipe](content-bundle.md#change-recipes).
 
 ## Change navigation
 
-- UI tweak: find the `.ds-*` class in `src/styles/ds.css` before adding Tailwind utilities; check the AGENTS.md rules above.
-- Client state after mount: follow the `ThemeToggle` / `Masthead` pattern above rather than adding a new effect that calls `setState`. Lint is part of the [CI checks](../operations/ci-and-deploy.md#what-counts-as-a-test) (`bun run lint`), so a new suppression needs a comment explaining why the state depends on the DOM.
-- New ds component: add to the right module and re-export in `ds/index.ts` (consumers import from `@/components/ds`).
-- Validate: `bun run type-check && bun run lint`; `bun run build` only for route-level or metadata changes. There are no component unit tests in the repo.
+- **Visual tweak.** Find the `.ds-*` class in `src/styles/ds.css` before adding Tailwind utilities. Check the design rules above, and use `var(--sec)` for any section colour.
+- **Client state after mount.** Follow the `ThemeToggle` and `Masthead` pattern: `useSyncExternalStore` for a mounted flag, and state set during render for a value derived from the route. Do not add a new effect that calls `setState`. The lint rule `react-hooks/set-state-in-effect` from `eslint-config-next` enforces this. Only two sites suppress it, `FieldNotesAction` and `OadCopyButtons`, and each has a comment explaining that the state depends on the DOM after mount. A new suppression needs the same kind of comment.
+- **New `ds` component.** Add it to the right module and re-export it from `ds/index.ts`.
+- **New client module.** Add `'use client'` only for real interaction, as `AGENTS.md` asks. Keep data reads on the server and pass the data in as props, as `ContentIndex` does.
+- **Search or related scoring.** Change the scoring in `search.ts` or `related.ts` and update the matching `DIRS` list if you add a content directory.
+
+## Verification
+
+There are no UI or component tests in the repository. No `*.test.*` or `*.spec.*` files exist under the repository. The verification for UI changes is `bun run type-check` and `bun run lint`. `bun run lint` is part of the [CI checks](../operations/ci-and-deploy.md#what-counts-as-a-test). Run `bun run build` for route-level or metadata changes, since those can break only at build time.

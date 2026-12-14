@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0642b414c984e6f050d4b4dc8e41da336a1993adba820708ae3d1537f2eefb4c",
+  "pageVersion": "sha256:269ce25678ccc9e54caf7392cc2897305877d81e8db1432bd0c33f2b91696f7a",
   "claims": [
     {
       "id": "claim_f75714966d1f4ec9af64faeac8acb266",
@@ -237,10 +237,42 @@
           "version": "repo-file-v1:sha256:4d1d2467e98ca9a34d400ef05af43ef37c1ed6abafdf6c47cbaa50b0f0ea7d09"
         }
       ]
+    },
+    {
+      "id": "claim_b5266c1b21b04cc3be80fd93c24c2cf1",
+      "statement": "The concept rewrite rules in next.config.js are generated from one string, CONCEPT_DIRS (writing, software, guidance, presentations, open-adaptive-district, tools, articles), interpolated into each /:dir(...) pattern for the .md and Accept: text/markdown rules; use-cases is excluded from CONCEPT_DIRS and has its own literal /use-cases/:category rules, so adding a concept directory requires editing CONCEPT_DIRS.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js#L53-L54",
+          "version": "repo-lines-v1:sha256:55f8d3566d4bf963ec865a7a748baec2996fd0d92e7b3b64487d8a513c915b99:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY4NDBlZWI0OGU2MmM2ODBmZjJjMDk3NjJkOGMwMjY1MjU0NjI4Y2YyMjk4NjY4OGU0N2U1MmFiNjIxNWQxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmVlNDQ4M2Y1YzFiNGQzNWZjZjU4YjBlMDExZTJjNjQ4MGFiMjA2NTI4ZDUwZmEyN2QyNTk3M2U1YmU1NjMwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdmNmQxYmYwYWZmZWU5YjcwZDRjMTVmYzI0OTBiYWMyYjJmMTdhY2Y3ZWI3NGY2NjkyMDM3ZTlkMTdiMzg5ZiJ9"
+        },
+        {
+          "resource": "repo://next.config.js#L95-L125",
+          "version": "repo-lines-v1:sha256:6f85148dc2710fc6cb1f05f7274a9006877b969944d4a70560c27fef3ea26d26:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZTcyZDhmY2M1NmVkOGRlZjU3NWJjOTg0NmFiZmI4ZmRlMjRkN2UxMmUyNzM0NmQ4OTUwZGQyZGM2YzBlYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmN2MwZDZjMTY4NmIzN2VjNTBjZDIwM2QxOGVhMTYzNjMwOGUzMzlkNWZlYWRiYzEwOWNmOTNjZjY0OGJiMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ODNkZDM2NTQ5MmVkZDUwMTk4NGNjMjVhOTAxNTk1NTMyNTFkYjY5Zjk2ZjVhODc1MWYxM2E1NDE4OWVlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkNDY0NzEzYWJlNGJlMDFlZjNjODJlZGY3ZjdmNmYyODg2YjhiNzcyNWU5YzZiZTk5ZDIyMGNkMzlhNzZiOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a87a6bd952d24681aa2045f587dac787",
+      "statement": "llms.txt and llms-full.txt return text/markdown responses that set Cache-Control but no Vary header, because they are fixed URLs and not negotiated; only responses built by markdownResponse in agent-markdown.ts set Vary: Accept.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/llms-full.txt/route.ts",
+          "version": "repo-file-v1:sha256:a6ba6c059f6e1faea102d8aa0fce72514c95aec1146eea0a712a4a7c570523f7"
+        },
+        {
+          "resource": "repo://src/app/llms.txt/route.ts",
+          "version": "repo-file-v1:sha256:12917cd2d57aee2b1013cfcdb16b89a05d5deb0365bd3e8bd066809e204699ef"
+        },
+        {
+          "resource": "repo://src/lib/agent-markdown.ts",
+          "version": "repo-file-v1:sha256:f48b7acf2ee5456378495029dcc51c0a903d6c5327aa61713c969eb7fd89841a"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:18:52.442Z"
+    "at": "2026-12-14T08:20:01.091Z"
   }
 }
