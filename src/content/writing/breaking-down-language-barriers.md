@@ -11,7 +11,7 @@ image: /images/blogs/breaking-down-language-barriers.png
 status: stable
 ---
 
-In Karen Kennedy Floyd’s English classroom at Gig Harbor High School (GHHS), technology is overcoming a language barrier and letting all students shine. With over 40 years of teaching experience, Floyd has witnessed the evolution of ed-tech from “no computers” to today’s AI-powered tools. But, it’s her recent experience with a Ukrainian-speaking student that demonstrates how AI can transform classroom inclusion.
+In Karen Kennedy Floyd’s English classroom at Gig Harbor High School (GHHS), technology is overcoming a language barrier and letting all students shine. With over 40 years of teaching experience, Floyd has witnessed the evolution of ed-tech from “no computers” to today’s AI-powered tools. But, it’s her recent experience with a student who does not yet speak English that demonstrates how AI can transform classroom inclusion.
 
 ### Putting Multilingual Students on Center Stage
 
