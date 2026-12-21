@@ -5,7 +5,7 @@ description: What verification psd401.ai actually has. The repository has no uni
 tags: [testing, validation, audits, content-validation, field-notes, links-audit, agent-audit, ci, quickstart]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-21T08:16:45.212Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -35,7 +35,7 @@ sources:
     resource: repo://src/lib/field-notes/aws.ts
   - id: openwiki-source-98d5ddb014a0fd4d678f6f2a
     resource: repo://tsconfig.json
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:45.212Z" }
 ---
 
 # Validation, tests and audits
@@ -58,7 +58,7 @@ This page lists those checks, what each one reads and proves, what it leaves unc
 | `bun run validate` | `lint`, then `format:check`, then `content:validate` | No | No | A local convenience bundle. It does not include type-check or the self-test. |
 | `bun run format:check` | Prettier `--check` | No | No (run by hand or by `validate`) | Formatting. Staged files are rewritten by Prettier at commit time through lint-staged. |
 
-`ci.yml` runs its jobs in this order: `content:validate`, `field-notes:selftest`, `type-check`, `lint`, `build`, and then the audits, which start the built server with `bun run start` in the background and wait for `/` to answer before running `links:audit && agent:audit`. Every step is a required pass on pull requests to `main`. `psd-ci.yml` calls an external reusable workflow pinned to a commit and passes it `bun run type-check` as its typecheck command and `bun run content:validate && bun run field-notes:selftest` as its test command. That means the repository's "tests" are the same two scripts, run a second time.
+`ci.yml` runs its jobs in this order: `content:validate`, `field-notes:selftest`, `type-check`, `lint`, `build`, and then the audits, which start the built server with `bun run start` in the background and wait for `/` to answer before running `links:audit && agent:audit`. Every step is a required pass on pull requests to `main`. `psd-ci.yml` calls the org's reusable PSD CI workflow, pinned to commit `35a8234` (tag `v1.24.0`), and runs on pull requests. It passes `bun run type-check` as its typecheck command and `bun run content:validate && bun run field-notes:selftest` as its test command. Because the repository has no `test` script, its test command reruns the content validator and the Field Notes self-test, the same two scripts that `ci.yml` runs. Its pin and commands are set in the workflow file, so check that file, not this page, for the current values.
 
 ## What each check covers and what it misses
 
