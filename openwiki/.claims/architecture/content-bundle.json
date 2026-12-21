@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d4c01bd1cf0c0db95d10d8abdee37681774244ab39b348fdf15724aae9318975",
+  "pageVersion": "sha256:ccc2aaca8e2bf0633aae8846a2bd1043fac5e595bbc6ea2ff202261d4fe90c59",
   "claims": [
     {
       "id": "claim_0aeff9aac71c471eb0a6dd639a255fb6",
@@ -184,7 +184,7 @@
     },
     {
       "id": "claim_16a5c8b89ba246d0a84dc959e0c08b22",
-      "statement": "scripts/content-validate.ts runs three passes (parse and conformance, schema/lifecycle/images/links, index freshness), exits non-zero on any error, and is run by CI and used as the PSD reusable CI test command.",
+      "statement": "scripts/content-validate.ts runs three passes (parse and conformance, schema/lifecycle/images/links, index freshness) and exits non-zero on any error; ci.yml runs it as the first step on pull requests to main, and psd-ci.yml passes `bun run content:validate && bun run field-notes:selftest` as the test-command of the org reusable PSD CI workflow pinned at commit 35a8234 (v1.24.0), so the validator reruns as a gate there.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
@@ -192,7 +192,7 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
         },
         {
           "resource": "repo://package.json",
@@ -255,6 +255,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-21T08:16:45.212Z"
   }
 }

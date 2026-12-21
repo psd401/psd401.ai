@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e0c1bef85fc78990ece736f775b0edfa4deaba15c7675822b8b94277c47eb3ef",
+  "pageVersion": "sha256:ba2aa7ac9f2b0f83128d8e7939d46d8551f40f5b4da2e1dbfb2be6988c8234a5",
   "claims": [
     {
       "id": "claim_f3547f910ce7468c9a8728d9c0ad793b",
@@ -404,7 +404,7 @@
     },
     {
       "id": "claim_fb0b0600873c4b3e9db213084ba37f40",
-      "statement": "Real issue sends to subscribers must not be run unprompted: they are performed only when a person asks, and they need AWS credentials for an identity with the sender policy; preview, dry-run and test sends are safe.",
+      "statement": "AGENTS.md says 'Never run a real send unprompted' and points to docs/field-notes.md for the AWS setup. docs/field-notes.md says the dry-run, test and real send modes need FIELD_NOTES_TABLE, FIELD_NOTES_FROM and AWS credentials for an identity with the sender policy; only the preview mode runs without AWS.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L144-L148",
@@ -436,7 +436,7 @@
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
         },
         {
           "resource": "repo://package.json",
@@ -485,10 +485,28 @@
           "version": "repo-file-v1:sha256:2d2bc81827d428f62eda3b1254afe47af6dc4914ae61a7a9b563baa6b39e229f"
         }
       ]
+    },
+    {
+      "id": "claim_7fbdeb0a00eb423ab6ec837b502b83b7",
+      "statement": "psd-ci.yml is a separate pull-request workflow that calls the org reusable PSD CI pinned to commit 35a8234 (v1.24.0) with node-version 24, typecheck-command 'bun run type-check', and test-command 'bun run content:validate && bun run field-notes:selftest'; the repository has no test script. ci.yml runs content:validate and then the Field Notes self-test as named steps before type-check, lint and build.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-21T08:16:45.212Z"
   }
 }

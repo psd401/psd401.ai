@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b48113cb969a44f3cc917aeb87ce6ed5635407b48604093197270ce880263a5",
+  "pageVersion": "sha256:9bb957f2e85a973b91752ba7b665f57a03f9d00bfd9d44f83ad0c2c59229797f",
   "claims": [
     {
       "id": "claim_586332c7f45a4421846ad7aed3e594a3",
@@ -68,11 +68,15 @@
     },
     {
       "id": "claim_c1793804ad10496ab3cfeb744952ea2d",
-      "statement": "The external PSD CI workflow reuses the repository's checks: it runs bun run type-check as its typecheck command and bun run content:validate && bun run field-notes:selftest as its test command, so the repository's tests are these two scripts.",
+      "statement": "The external PSD CI workflow (psd-ci.yml) calls the org reusable PSD CI workflow pinned to commit 35a8234 (tag v1.24.0) and passes it bun run type-check as the typecheck command and bun run content:validate && bun run field-notes:selftest as the test command; because the repository has no test script, its tests are these two scripts, the same ones ci.yml runs.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:4d7cbbfdced961c2e1ad8888d6638e81f65e9e903fdab702ad5807af1b5053cf"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
         }
       ]
     },
@@ -163,6 +167,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-21T08:16:45.212Z"
   }
 }

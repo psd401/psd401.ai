@@ -16,7 +16,7 @@ openwiki:
   validation_commands: [bun run content:validate]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-21T08:16:45.212Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -54,7 +54,7 @@ sources:
     resource: repo://src/lib/search.ts
   - id: openwiki-source-0a7f1c57b09c1d0bf13d2505
     resource: repo://src/lib/use-cases.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:45.212Z" }
 ---
 
 # The OKF content bundle
@@ -162,7 +162,7 @@ Every number the site shows about its content is supposed to come from `getCount
 2. **Schema, lifecycle, images and links.** Each concept is checked against its schema. `status: draft`, a date past `stale_after`, and a description over 300 characters are warnings. A frontmatter `image` or `thumbnail` that starts with `/` must exist under `public/`, or the run fails. Body links are checked: a `*.md` bundle link must resolve to a file under `src/content/`, and a site-absolute link must match a known target or a file under `public/`. Section landing pages and standalone routes such as `/search` are also valid targets.
 3. **Index freshness.** Each `<dir>/index.md` must link to exactly the current slugs. A missing index, or an index that is missing or still lists removed slugs, is an error. Any non-reserved `.md` directly under `src/content/` is an error, because the bundle root must contain only reserved files.
 
-CI runs the validator on every push and pull request (`bun run content:validate` in `.github/workflows/ci.yml`), and the PSD reusable CI uses it as its `test-command` (see [CI and deploy](../operations/ci-and-deploy.md)). The repository has no unit-test runner, so this validator is the content test suite. Treat its errors as build breakers and its warnings as review items.
+`.github/workflows/ci.yml` runs the validator on pull requests to `main`, as its first step (`bun run content:validate`), before the Field Notes self-test, type-check, lint, build and redirect audits. The organisation's reusable PSD CI, called from `.github/workflows/psd-ci.yml` on pull requests, is pinned to commit `35a8234` (`v1.24.0`) and receives `bun run content:validate && bun run field-notes:selftest` as its `test-command`, so the validator reruns as a gate there too (see [CI and deploy](../operations/ci-and-deploy.md)). The repository has no unit-test runner, so the content validator and the Field Notes self-test are its test suite. Treat the validator's errors as build breakers and its warnings as review items.
 
 The validator is stricter than OKF requires. OKF says consumers must not reject a bundle for unknown keys or broken cross-links; that rule governs readers of someone else's bundle. This script is the producer's own gate, so a broken link or missing image is a bug in this repository.
 
