@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9bb957f2e85a973b91752ba7b665f57a03f9d00bfd9d44f83ad0c2c59229797f",
+  "pageVersion": "sha256:a8a6f4d54f9eaa0d4cdbc7d0977a5687a1c00b42aded129d4b35299d9cd60e1c",
   "claims": [
     {
       "id": "claim_586332c7f45a4421846ad7aed3e594a3",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -62,21 +62,21 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         }
       ]
     },
     {
       "id": "claim_c1793804ad10496ab3cfeb744952ea2d",
-      "statement": "The external PSD CI workflow (psd-ci.yml) calls the org reusable PSD CI workflow pinned to commit 35a8234 (tag v1.24.0) and passes it bun run type-check as the typecheck command and bun run content:validate && bun run field-notes:selftest as the test command; because the repository has no test script, its tests are these two scripts, the same ones ci.yml runs.",
+      "statement": "The external PSD CI workflow (psd-ci.yml) runs on pull requests and calls the org reusable PSD CI workflow pinned to commit a594985 (tag v1.29.2), passing bun run type-check as the typecheck command and bun run content:validate && bun run field-notes:selftest as the test command; because the repository has no test script, its tests are these two scripts, the same ones ci.yml runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
-          "version": "repo-lines-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -142,7 +142,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://tsconfig.json",
@@ -160,13 +160,37 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_208f5f848e8f40089d3edf06054cf07d",
+      "statement": "In ci.yml the audit step starts the built server in the background and polls it for up to 60 seconds before running links:audit and agent:audit; if the server never answers, the audits still run and fail, so an unreachable server produces a failed check rather than a skipped one.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L56-L72",
+          "version": "repo-lines-v1:sha256:63f25d97ad73f7cf689d3d0d545bd9d8f80a3be8947de61b5f3a7aeac6c2b0fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzU0NmE2N2I1YTVhMTQ2M2UwN2ZhZmEyNjYzMzVlNWE0NzYzMjY5YjM5MmVhNWQxOWY1MjhlMGNjMmUyODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzQzODdmMTE5ZGYzNjhlYWY2ZGE5NTA0NDU0NTcyOWIxZWRiYTkzM2VlZTcyYmZhMTY2NjVjZTg2NmU3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNThjZTU3Y2YzYTRlZjhlY2EyNjY0OWM3ZjI3OTJjZmI5NGE3YmNjZjcyMjM3ZWE4MmYwY2E3MmUyNWNhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_129628791ed940c48a650edde12dc0f5",
+      "statement": "subscribe.ts returns no Field Notes driver when FIELD_NOTES_DRIVER is memory and NODE_ENV is production, logging an error instead, so the in-memory store cannot serve production traffic; the field-notes self-test does not assert this guard.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/field-notes-selftest.ts",
+          "version": "repo-file-v1:sha256:94967b1199fff45871b4895565b36356cad0bca67766f2a201aa8730d08a0e7b"
+        },
+        {
+          "resource": "repo://src/lib/subscribe.ts#L31-L50",
+          "version": "repo-lines-v1:sha256:d2f781cb6d3fb419ad7628df40b7e0061b9af243f7593c0f7fc02cf1f1063628:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiY2NhMDNlYjY0NDcwNWUxNjg5ODczOTY4NGEyOWJjOGNmY2Q2NjI2ZjRiMWVmMDI5NDEyNzNjNjMzYjRhOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZDc1MmRiOWE0YTdlNTk0MWM4NmM2ZDYxMGI1Y2RhOWQ2MWU4NjA2NjJhOGFhNjI4ZTI1YTljNWFlOTIxMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNTViZGIwZjMyMjNiZDU4N2JkMzQxNzFmNTZhMzg4M2JmMzc1MTQ1NzlkYjFjOTZhY2Y0ZDE2Njg2ZjdlNmIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:16:45.212Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

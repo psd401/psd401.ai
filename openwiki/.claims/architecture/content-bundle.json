@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ccc2aaca8e2bf0633aae8846a2bd1043fac5e595bbc6ea2ff202261d4fe90c59",
+  "pageVersion": "sha256:e64b92d865a1c1d469542237cacfced9c826127c6d54fbc4cd7f559d0d6bd1a1",
   "claims": [
     {
       "id": "claim_0aeff9aac71c471eb0a6dd639a255fb6",
@@ -184,19 +184,19 @@
     },
     {
       "id": "claim_16a5c8b89ba246d0a84dc959e0c08b22",
-      "statement": "scripts/content-validate.ts runs three passes (parse and conformance, schema/lifecycle/images/links, index freshness) and exits non-zero on any error; ci.yml runs it as the first step on pull requests to main, and psd-ci.yml passes `bun run content:validate && bun run field-notes:selftest` as the test-command of the org reusable PSD CI workflow pinned at commit 35a8234 (v1.24.0), so the validator reruns as a gate there.",
+      "statement": "scripts/content-validate.ts runs three passes (parse and conformance, schema/lifecycle/images/links, index freshness) and exits non-zero on any error. ci.yml runs it as a named 'Validate content' step on pull requests to main, after checkout, Node and Bun setup and dependency install, and before the Field Notes self-test. psd-ci.yml passes `bun run content:validate && bun run field-notes:selftest` as the test-command of the organisation's reusable PSD CI workflow pinned at commit a594985 (v1.29.2), so the validator reruns inside that combined command there.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
+          "version": "repo-file-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2"
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://scripts/content-validate.ts",
@@ -251,10 +251,24 @@
           "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
         }
       ]
+    },
+    {
+      "id": "claim_03bf7f1ef6ad45e1a92554ba6c356c40",
+      "statement": "The content:new script (`tsx scripts/content-new.ts`) scaffolds a new concept with the required frontmatter for a given type, sets a resource matching its location, and validates the output before writing, so it cannot produce a file that content:validate would reject.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
+        },
+        {
+          "resource": "repo://scripts/content-new.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:31cd7a14840e75cefbaf94ed5d9887168817eb7b0bc0f582dc405dc1a5fd278d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYzM2ZjY0MjQ5ZTk3OGM5MTg1ZDNmYWM2NzJkMzY5NWI5OTg3NDQ2ODhiMzMxNTNmYmI2ZTJlNGVkNWI4NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMWRlOWNiY2Y5NTBhM2MwMTQ2NjBjNWE1NDE5NDQ4NTNhNDU5MWRiNGU3NWZmODk4MDRiMGFlZjhhZmRkMWIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:16:45.212Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2e7a5ed7aa44325adb061dc56a8e0b52cbf7038f03ebc734522c02b342ccdd19",
+  "pageVersion": "sha256:2394873ca7a9a7243c15f3233c1c71ff4d103396033e9ce8cb8ddad4e714c8e6",
   "claims": [
     {
       "id": "claim_e525ed641f6b4f35a8263a891dfa9605",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://src/lib/content.ts",
@@ -82,7 +82,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://src/lib/content.ts",
@@ -216,11 +216,15 @@
     },
     {
       "id": "claim_edb4f156d43f47db98278875a814c936",
-      "statement": "The repository has no unit-test files; route-level verification is performed by scripts, including content validation, links:audit for every static route and redirect, and agent:audit for markdown negotiation, 404s and trust pages.",
+      "statement": "The repository has no unit-test files; route-level verification is performed by scripts: links:audit rebuilds every pre-redesign URL from a pinned baseline commit and checks that each resolves, including the redirects in next.config.js, and agent:audit checks markdown content negotiation, agent-readable 404s and trust pages.",
       "evidence": [
         {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://scripts/agent-audit.ts",
@@ -234,11 +238,15 @@
     },
     {
       "id": "claim_29a93f5d0cf84bf5bc5040f63178cb56",
-      "statement": "The declared stack is Next 16.4.6 (exact pin), React and react-dom ^19.3.1, TypeScript ~6.0.3, Tailwind v4 through @tailwindcss/postcss ^4.3.5, Zod ^4.6.7, and AWS SDK v3 clients (client-dynamodb, lib-dynamodb, client-sesv2) at ^3.1178.0; the package engines field requires Node >=24, and CI and the Amplify build spec both run Node 24 with Bun 1.2.23.",
+      "statement": "The declared stack is Next 16.5.1 (exact pin), React and react-dom ^19.3.1, TypeScript ~6.0.3, Tailwind v4 through @tailwindcss/postcss ^4.3.5, Zod ^4.6.7, and AWS SDK v3 clients (client-dynamodb, lib-dynamodb, client-sesv2) at ^3.1189.0; the package engines field requires Node >=24, and ci.yml, psd-ci.yml and the Amplify build spec all run Node 24 with Bun 1.2.23.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2"
         },
         {
           "resource": "repo://amplify.yml",
@@ -246,7 +254,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -389,6 +397,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

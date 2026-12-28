@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a55cb363e24cf7a9b1887b56eda6210984bd9c34bd75c9de84fed179617102b0",
+  "pageVersion": "sha256:9c102384b1f71e4193eaf8d2c9fc1115bf8c60aa10a833611fc9f32376f56760",
   "claims": [
     {
       "id": "claim_4e2fc5059bf941b781edb7bd9ea28784",
@@ -14,11 +14,11 @@
     },
     {
       "id": "claim_18dbeb2c281740c9b05a148daac235d7",
-      "statement": "ci.yml runs installation with bun install --frozen-lockfile after setting up Node 24 and Bun 1.2.23, then runs content validation, the Field Notes self-test, type-check, lint and build in that order.",
+      "statement": "ci.yml triggers on pull_request to main, checks out with fetch-depth 0, sets up Node 24 and Bun 1.2.23, runs bun install --frozen-lockfile, then runs content validation, the Field Notes self-test, type-check, lint and build in that order, and finally starts the server and runs links:audit and agent:audit.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L19-L52",
-          "version": "repo-lines-v1:sha256:8792cd1f593aa59fff40bc1e88799ce6bd13fd0c1fb9583344a72a58f830833a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOTQ3YWE3MmIxZDgyNTcxMWIxMjJjYjMyNDQ1ZjI2NGU0NDAzYTZjNDNlNzUzNTkwODc3OTFkMjNlOTZlMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZDU5NTE2ZDEzNDFiMTQ2NGFjYjJjMjliNThjMWFkOWYzNmQ1YWI5ZjI3NmZjOTM0NzVkOWQ0N2M0YTc0ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YzEwNjFjODIwNWI3NDYyNGQ5YzdmNDk2YjJmMmQ1ZTZhNDgxNTYxYmFjMzQ5YWE3NmVjYTdkMDRkOGYxYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNThjZTU3Y2YzYTRlZjhlY2EyNjY0OWM3ZjI3OTJjZmI5NGE3YmNjZjcyMjM3ZWE4MmYwY2E3MmUyNWNhYTMifQ"
+          "resource": "repo://.github/workflows/ci.yml#L1-L72",
+          "version": "repo-lines-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzQzODdmMTE5ZGYzNjhlYWY2ZGE5NTA0NDU0NTcyOWIxZWRiYTkzM2VlZTcyYmZhMTY2NjVjZTg2NmU3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -51,32 +51,32 @@
       "statement": "The repository has no test runner: package.json defines no test script, and the repo's tests are the content validator and the Field Notes self-test, which psd-ci.yml passes as its test-command.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L10-L16",
-          "version": "repo-lines-v1:sha256:a46fb4b4013b60f0514dddd7d00d3ab9ae97e3d36b851da8e03e3f1f8385df23:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM5MTJmNmEzN2U3ZTkyNjBlMjljMWIzZjA4OGMxZWM0NjEyNzYxMWYwODAxNjZjZDM1ZGFkOWVhMzM2MWU2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI5M2VkYWE4YmYyYzY1MTcwZWYwYzFlNTRmNjkxMTBiNGE1YTdmN2ZlMDdjOGZiNWU2OWM1ZGRmZWQ3ZDU2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM5ZmFkNDdiNThlNDA3M2MzYzUwNTRhNDFjYWRiZDg0YTA0MDcwNDYwNGJhODAzYzdmN2ZiYzdlODAwYThmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://package.json#L6-L27",
-          "version": "repo-lines-v1:sha256:a64b1403bc98ea4bbead2de7f9a3391a2d33ea27c9d6ae186b131fc74ccdc241:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNTE1MjYwYWFkNzdlMTJiYzFmNDI1MTgxOWYwYzQ2YTgyYTg1N2I4MzExNWFkZmJlOGU4NDJiMGZmMGQwN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNGY2YTQ2MmQxMmUxMTM3NTBiNjU0M2M0M2M0MzA0ODYyMjkxMTViMjVhNWU3YTNhNWMxZDU3MmE1NWY5MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMWFiMmI1MTRjNGM1MWUyOGVmOWUwNTk3ZDYyODM0NDk5M2JhZjdlMTA2MmRiZDgyZjk1YjAxODlhNjZmYzUifQ"
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
     {
       "id": "claim_935d72bead8c4d9681dbdf63b0317083",
-      "statement": "psd-ci.yml is triggered by pull_request, grants contents read only, and calls the PSD401/.github reusable-psd-ci workflow pinned to v1.24.0 (commit 35a8234) with node-version 24, typecheck-command bun run type-check and the content plus Field Notes test-command.",
+      "statement": "psd-ci.yml is triggered by pull_request, grants contents read only, and calls the PSD401/.github reusable-psd-ci workflow pinned to v1.29.2 (commit a594985) with node-version 24, typecheck-command bun run type-check, and a test-command that runs content:validate and field-notes:selftest.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
-          "version": "repo-lines-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_67636033670546e5ad4db324f9ddbbfa",
-      "statement": "openwiki-update.yml is triggered by workflow_dispatch, push to main and a Monday 08:00 UTC cron; its openwiki job grants contents write and pull-requests write, calls the PSD401/.github reusable-openwiki workflow pinned to v1.25.0 (commit 498efc8), and its concurrency group openwiki cancels superseded runs.",
+      "statement": "openwiki-update.yml is triggered by workflow_dispatch, push to main and a Monday 08:00 UTC cron; its openwiki job grants contents write and pull-requests write, calls the PSD401/.github reusable-openwiki workflow pinned to v1.29.2 (commit a594985), and its concurrency group openwiki cancels superseded runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L1-L25",
-          "version": "repo-lines-v1:sha256:a3446843b5bc20a6951bb3452f904f9187de18d1915e7aa50bfcf2971bd888ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:a08b8adb1a9a64173e03871f4a6cf05ce6c4fae82b989de27d0e0767d1c9ccaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -104,37 +104,37 @@
     },
     {
       "id": "claim_2f412a2708514ae3b398f0dc753d3229",
-      "statement": "The org reusable callers pin PSD401/.github at three refs: v1.24.0 (35a8234) for psd-ci, the claude-review review job and dependabot-auto-merge, and v1.25.0 (498efc8) for openwiki-update, security-scan and the claude-review skip job.",
+      "statement": "Org reusable callers pin PSD401/.github at v1.29.2 (commit a594985) in psd-ci, the claude-review review job, openwiki-update, security-scan and dependabot-auto-merge; the one exception is the claude-review skip job, which pins v1.28.4 (commit 599c4f1).",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/claude-review.yml#L14-L24",
-          "version": "repo-lines-v1:sha256:f99533dc2a05fba45241c15c7c204db606b982f4f8831f96b92188979ec7dd97:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MjhhNmNhNTYyNjU3Yzk3ZDVkNzZhMmIzZTRiZDRmOGUwNmYzMDczZTM5NGZlZmIxZThmNmE0NzI2ZDY0MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyOTcyNTczMWJmNDVmMDhlNzk1MTdmOTZmMzg3YzcyOTBlNTBiODJlMjlmYjUwNGYzYmVhZmM3N2QzODAyMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmN2YzODQ1Yjg3OTYxZjU0ZjJhOGFkYTdlYWU5YWI3YWU5MjljNzdjZTI3MDVkM2ViNmI5MGY1YWUxNTg1MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYWYyMDRkYTI5YjYxOTZiZGYyOWViYjRlYWIyOWQ2NDhiZTkwMGUyY2M1ZDc5YzNmNWUxNTNmYzYzM2I5NTcifQ"
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L25",
+          "version": "repo-lines-v1:sha256:01c7c83f781e25438e5f5ad98f0aec64839b26c378b2633faf517d891a68931d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NzA5NWYzYzQ1ZDJiMmI4M2Q4MTQ1OGM1ZDQ5MmE5OTE5MDUyOTMwMGE3MmIzMzNmNTE4ZGE0NjAwMDNhNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L13-L13",
-          "version": "repo-lines-v1:sha256:9d1adef63fa9804d0ab6ce5d1a87c6799e445620c7ecc3af19916c6beafeef52:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxYWRlZjYzZmE5ODA0ZDBhYjZjZTVkMWE4N2M2Nzk5ZTQ0NTYyMGM3ZWNjM2FmMTk5MTZjNmJlYWZlZWY1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTBhMjIyMmMyMWFjYjdkNDhiYTIzYWVjYTAzODVjODRjZDg4MGI1NmI4YTZjY2JjOGM5MWQ4ZmM2MjY3MTJmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ZkY2NkYmY0ZWExYTA1Y2M0YzBiMTY1OWM5ZmFiMjkyMDc2MTQxZGZlMjZhYWM0YTJmOTI4Mzc4YTIwZDdiZCJ9"
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
+          "version": "repo-lines-v1:sha256:06060417be3de5c7e719629e981bdce6a2ba422841b0512cf71fafa23fb06bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L13-L13",
-          "version": "repo-lines-v1:sha256:34a796a01f8458c899d5b22890e5df44803ca4d8017c3878d7f8794449120c8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhNzk2YTAxZjg0NThjODk5ZDViMjI4OTBlNWRmNDQ4MDNjYTRkODAxN2MzODc4ZDdmODc5NDQ0OTEyMGM4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1OGYzMTY5YTY3OWVhMTNiZjcyMjZiODNhNTNjNWY2ZDM5MTJkZmYyZjdiZTM1MTVlZmQzMTVlYzk4MmY2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE4ZTE1NGU0YWJlNzE5ZDFkMWYyMDY5NzEyODlhNTllOWY4OWFmZWQ3M2JkNzIwNWUwMDE1MTVlMjJhMzVmYyJ9"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L25",
+          "version": "repo-lines-v1:sha256:a08b8adb1a9a64173e03871f4a6cf05ce6c4fae82b989de27d0e0767d1c9ccaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/psd-ci.yml#L7-L7",
-          "version": "repo-lines-v1:sha256:d06031ebdf272e3c286d9a2dc09c2187e14ff534aa8e35477ca868f1be27633d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2MDMxZWJkZjI3MmUzYzI4NmQ5YTJkYzA5YzIxODdlMTRmZjUzNGFhOGUzNTQ3N2NhODY4ZjFiZTI3NjMzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2MDMxZWJkZjI3MmUzYzI4NmQ5YTJkYzA5YzIxODdlMTRmZjUzNGFhOGUzNTQ3N2NhODY4ZjFiZTI3NjMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzQ1YTZhNTQwZmQxZDMxNThjYjFkMjI3ODg2ZGQ3MWY3NDEyNGMxYjk3NjgwMWUzMmMxYzdhZWUzYjcyZThkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBjOWVmNjAxM2QwMmUzM2NkZGYzNjNmMGNhZmUyNWNmMTUwOTFlYmNkNDNlYWQ1OGE5Yzc1OTc0ZTE3ZGNiYiJ9"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/security-scan.yml#L14-L14",
-          "version": "repo-lines-v1:sha256:d8e73bd414bf19cb7e293a19389ac6d1a0b130f0268936ace4a6d626513a40a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlNzNiZDQxNGJmMTljYjdlMjkzYTE5Mzg5YWM2ZDFhMGIxMzBmMDI2ODkzNmFjZTRhNmQ2MjY1MTNhNDBhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlNzNiZDQxNGJmMTljYjdlMjkzYTE5Mzg5YWM2ZDFhMGIxMzBmMDI2ODkzNmFjZTRhNmQ2MjY1MTNhNDBhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmNkZGFlNGU3YTYzNmMyMGY1NTBhY2I2YTU0ZjI3MDlhZTJjYjRjZGE0MTVkM2E3ZTUyNDFlMzcxODU2ODkyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjJjMmUwZjQ0YTk1OTA2ZmFlMzMxZmUzMjU0NDY3ZTYxMGI0YzdlZjIxODlkZjljNmQ2OTExYmQwNzljNzZjMCJ9"
+          "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:846b7dd4b775a445fd7430cffe6161b16ef8ea7f75c20eb8af6805e082b4f0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTZiMWJkYzU2Njk3NjdkZDljMWIyNDZlMDFiZjZmNmNkYjc4YjE1Y2I4MDhmYmE0M2ZiNGM1MmVhYjhlZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_f5a5835be7f24ff291eee90802c2deb2",
-      "statement": "claude-review.yml runs on pull_request events (opened, synchronize, ready_for_review, reopened) except those from dependabot[bot]; its review job calls the PSD401/.github reusable-claude-review workflow pinned to v1.24.0 (commit 35a8234). For Dependabot PRs a separate job named claude-review calls reusable-claude-review-skip pinned to v1.25.0 (commit 498efc8), a no-op so the required status check still reports.",
+      "statement": "claude-review.yml runs on pull_request events (opened, synchronize, ready_for_review, reopened). Its review job is skipped for actors dependabot[bot], grants contents read, pull-requests write and issues read (no id-token write), and calls the PSD401/.github reusable-claude-review workflow pinned to v1.29.2 (commit a594985). A separate job named claude-review, with empty permissions, calls reusable-claude-review-skip pinned to v1.28.4 (commit 599c4f1) for Dependabot PRs, so the required status check still reports.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
-          "version": "repo-lines-v1:sha256:827c223fa9967192879fb773af13517c4e37364b30a021bae329736f7488fd6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjI5NGMxYjc1YTZmNDkyZWJkYTJkMzE3NGVjNmQ4YzRiMjllMzc5YjdlMWM5ZWIyMTNkNjJlNzA1MjJhZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L25",
+          "version": "repo-lines-v1:sha256:01c7c83f781e25438e5f5ad98f0aec64839b26c378b2633faf517d891a68931d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NzA5NWYzYzQ1ZDJiMmI4M2Q4MTQ1OGM1ZDQ5MmE5OTE5MDUyOTMwMGE3MmIzMzNmNTE4ZGE0NjAwMDNhNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -144,7 +144,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/claude.yml#L1-L50",
-          "version": "repo-lines-v1:sha256:2383b452db554ee7e14ff01e6d9e85f1769255f965d030c50388826206f765dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NjVmZjgyZmRjM2E4MDY3ODZjMWViYTBkOGFlMmJjNDFhYmViMjBmMTA0OTg2ZjUxMjczMWQ4ZTI2Nzg1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:db9587014e17150fb602861a0f6841226d4b30507913f8df0783a4f6cd910c64:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NjVmZjgyZmRjM2E4MDY3ODZjMWViYTBkOGFlMmJjNDFhYmViMjBmMTA0OTg2ZjUxMjczMWQ4ZTI2Nzg1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -154,17 +154,17 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
-          "version": "repo-lines-v1:sha256:4ca537a69d2161db43164a44e200f4efc7afcb25698b677ceac81637145d08b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:06060417be3de5c7e719629e981bdce6a2ba422841b0512cf71fafa23fb06bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_868e60018d844eee86c11dc304e99b9b",
-      "statement": "security-scan.yml runs on pull_request, push to main, a Monday 09:00 UTC cron, and workflow_dispatch, and delegates to the PSD401/.github reusable-security-scan workflow pinned to v1.25.0 (commit 498efc8).",
+      "statement": "security-scan.yml runs on pull_request, push to main, a Monday 09:00 UTC cron, and workflow_dispatch, and delegates to the PSD401/.github reusable-security-scan workflow pinned to v1.29.2 (commit a594985).",
       "evidence": [
         {
           "resource": "repo://.github/workflows/security-scan.yml#L1-L17",
-          "version": "repo-lines-v1:sha256:3d8f4de7299652a5d2c72df1b1245db2ccb92e152837b7d88f11c5cfedd91014:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZjY1NTliMmE5NmNkYWFhMTlmMWYxODYxNjViNjU2YjMxYjQ3ZWMyMjQzYTVmOGJlZTRlM2Y5OWI5YjE0M2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:846b7dd4b775a445fd7430cffe6161b16ef8ea7f75c20eb8af6805e082b4f0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JlN2NkZGRkZThmYzhiZmJlNzcxY2NlY2I4OGRhNTIwMzBhYTcyY2RhNTZlMDc4MDAyMGJlMDI0ZTE5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTZiMWJkYzU2Njk3NjdkZDljMWIyNDZlMDFiZjZmNmNkYjc4YjE1Y2I4MDhmYmE0M2ZiNGM1MmVhYjhlZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -226,19 +226,15 @@
     },
     {
       "id": "claim_6354c50698be4b1290ab44b0a1558b66",
-      "statement": "The pre-commit hook runs bun run lint-staged, and the lint-staged config in package.json applies prettier --write to js, jsx, ts and tsx files and to json and md files; the prepare script installs husky.",
+      "statement": "The pre-commit hook runs bun run lint-staged, and the lint-staged config in package.json applies prettier --write to js, jsx, ts and tsx files and to json and md files; the prepare script runs husky, which installs the git hooks.",
       "evidence": [
         {
-          "resource": "repo://.husky/pre-commit#L1-L1",
-          "version": "repo-lines-v1:sha256:fda5fa5d7a6b1744bcb5d15235af119f94abcd3a00d6bce83547b94ffd93eab3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRhNWZhNWQ3YTZiMTc0NGJjYjVkMTUyMzVhZjExOWY5NGFiY2QzYTAwZDZiY2U4MzU0N2I5NGZmZDkzZWFiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRhNWZhNWQ3YTZiMTc0NGJjYjVkMTUyMzVhZjExOWY5NGFiY2QzYTAwZDZiY2U4MzU0N2I5NGZmZDkzZWFiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://.husky/pre-commit",
+          "version": "repo-file-v1:sha256:fda5fa5d7a6b1744bcb5d15235af119f94abcd3a00d6bce83547b94ffd93eab3"
         },
         {
-          "resource": "repo://package.json#L58-L61",
-          "version": "repo-lines-v1:sha256:7972f20ede098646df8f50901e8d583e9a012f3c254a528311fb1cc89d90d693:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRhOWUzM2VkNGJjZTk4ZDk3ZDliZDA5ZTM2MzcxZmY4MjFkYzczNGQ0MDZkMzE2NWRmMTY3YzdiMmEyM2I5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ4YWY5YjJiMjQxZTYyNTc3MTVhMDEyNGZkYmM0YTE0MjAxZjVlOGM3NjgxNzEyMzliNzBmYzQwMzFlODgxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q5OWZlZTYxODBhNTBiMTUwNTQ0NDZhMzRjYzQwYTljODQyNThmYzY5NDQzNTIyNzVhODliNDIxOTc5YTg1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFlNDk4MjVmODNlYjAyYTYwYjgxMThiY2U0MWJlZTk3ZjkyNGIzZTkzZjY5NTQ5NDMyOTI1MmI3MjUwNWNkOSJ9"
-        },
-        {
-          "resource": "repo://package.json#L9-L10",
-          "version": "repo-lines-v1:sha256:264deb35a16346ab7ef9c2dac683aae2e4c55ba222ca02448fe5d7b5fdaaeee4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RjNzlhMjI2YmZjNzNjN2IxYjI4OTMyNDE4YmRlMDdkODZlMmIwMTk4Mjc1NGE4NmU2ODg5Y2Q3ZTczODc0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZDMxOTI0NDQzZTc3MmFhNjg0MWM2NjA5NDJkYmI2MjRiMjFmNDU5YTUyYWU5MjIyMmVhZWM5NmViNDY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzViNjZlMDVjZmIyZWUzNmE0Mjc4ODU3YjhjZjc4ZDI3ZThmOTRiYWIzN2M3ODI5NjgzYjAxNjE3NzBhZGI0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMyNzFhMTUyNjQzMzQzYWQ4YzZjM2VkNzBjMjU2Y2MyNjE1MzAxYTdlNDU4MDM3MTI2ODc3NjMxZGEwNjA3YyJ9"
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -268,23 +264,27 @@
     },
     {
       "id": "claim_1b925225ad9e4d498e332232da4103e0",
-      "statement": "Write scopes are granted only at job level in two workflows: openwiki-update.yml (contents and pull-requests write) and dependabot-auto-merge.yml (contents and pull-requests write, with an empty top-level permissions block). ci.yml, psd-ci.yml and security-scan.yml grant contents read only, and the Claude workflows grant id-token write for OIDC.",
+      "statement": "Only openwiki-update.yml and dependabot-auto-merge.yml grant contents write, each at job level (dependabot-auto-merge also has an empty top-level permissions block). id-token write appears only in claude.yml. ci.yml, psd-ci.yml and security-scan.yml grant contents read only, and the claude-review review job grants pull-requests write only to post its review.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/claude-review.yml#L1-L26",
-          "version": "repo-lines-v1:sha256:827c223fa9967192879fb773af13517c4e37364b30a021bae329736f7488fd6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjI5NGMxYjc1YTZmNDkyZWJkYTJkMzE3NGVjNmQ4YzRiMjllMzc5YjdlMWM5ZWIyMTNkNjJlNzA1MjJhZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/ci.yml#L1-L72",
+          "version": "repo-lines-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzQzODdmMTE5ZGYzNjhlYWY2ZGE5NTA0NDU0NTcyOWIxZWRiYTkzM2VlZTcyYmZhMTY2NjVjZTg2NmU3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/claude-review.yml#L1-L25",
+          "version": "repo-lines-v1:sha256:01c7c83f781e25438e5f5ad98f0aec64839b26c378b2633faf517d891a68931d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDU2MGRlZDNiZDY2MWU5YmFkMzkxMmU4ZjU0N2RlOTY5NDM5NzAyNDEzODgzZTg0NTcxZjdlYzg2OGI2MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NzA5NWYzYzQ1ZDJiMmI4M2Q4MTQ1OGM1ZDQ5MmE5OTE5MDUyOTMwMGE3MmIzMzNmNTE4ZGE0NjAwMDNhNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/claude.yml#L1-L50",
-          "version": "repo-lines-v1:sha256:2383b452db554ee7e14ff01e6d9e85f1769255f965d030c50388826206f765dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NjVmZjgyZmRjM2E4MDY3ODZjMWViYTBkOGFlMmJjNDFhYmViMjBmMTA0OTg2ZjUxMjczMWQ4ZTI2Nzg1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:db9587014e17150fb602861a0f6841226d4b30507913f8df0783a4f6cd910c64:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OTI1MzE4MjM3NWZkMzExNmUxOWY1OTY0OTUwZGZlODNiNTgxZDdlYjIzZWNmNDQ1YjFmZWUyNDY4YTRiNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3NjVmZjgyZmRjM2E4MDY3ODZjMWViYTBkOGFlMmJjNDFhYmViMjBmMTA0OTg2ZjUxMjczMWQ4ZTI2Nzg1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/dependabot-auto-merge.yml#L1-L18",
-          "version": "repo-lines-v1:sha256:4ca537a69d2161db43164a44e200f4efc7afcb25698b677ceac81637145d08b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:06060417be3de5c7e719629e981bdce6a2ba422841b0512cf71fafa23fb06bf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMjM0YTIwZjQ3Yjg2NmE1ZmY1MjNhOTQ1NmQxYmE3ZDljMmQzN2Q5OGI0MDZjZGUyNjA1OTIzM2Y5MGE0NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzBhYTFhNTkwZjA3YTU1ZTU1NGY0MmVlYWE4NTVjODczODI3ZGQyZjE0MDQ1OTY1MDM5MmIwNTZmMjY5ZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L1-L25",
-          "version": "repo-lines-v1:sha256:a3446843b5bc20a6951bb3452f904f9187de18d1915e7aa50bfcf2971bd888ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:a08b8adb1a9a64173e03871f4a6cf05ce6c4fae82b989de27d0e0767d1c9ccaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmM2ExYWM3M2M1N2RiYmM5MzAyZGMyOTQxOWQ5MGRmZGQyNWRiYzViYWY3NTQ5NGUzZmI0NjYxNGVmZDlmNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -301,6 +301,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:16:45.212Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

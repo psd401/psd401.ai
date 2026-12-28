@@ -17,7 +17,7 @@ openwiki:
   validation_commands: ['bun run links:audit', 'bun run agent:audit']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-4bc425e7f1981c364cf98e11
     resource: repo://next.config.js

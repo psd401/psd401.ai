@@ -17,18 +17,22 @@ openwiki:
   validation_commands: ['bun run okf:build', 'bun run content:validate']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-9b8c8bfd6aa79e52a2b13bd4
     resource: repo://.claude/skills/psd401-publish/SKILL.md
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-f235d856bed1fd44853c5195
     resource: repo://.prettierignore
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-33b9ed94303cf2cb71a1857b
     resource: repo://docs/image-shoot-list.md
+  - id: openwiki-source-5b54a58d1b51cd490b0e7162
+    resource: repo://package.json
   - id: openwiki-source-2bfb5420d038980fe162a368
     resource: repo://scripts/content-new.ts
   - id: openwiki-source-99968ca2db041c219bc34b7d
@@ -53,7 +57,7 @@ sources:
     resource: repo://src/lib/okf.ts
   - id: openwiki-source-aab4f9e8078b5047428942b8
     resource: repo://src/lib/schemas.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # Publishing content
@@ -141,7 +145,7 @@ Errors fail the run and CI:
 
 Warnings do not fail the run: `status: draft`, a concept past its `stale_after` date, and an overlong description. A clean run with drafts still exits zero, so a green validator is not evidence that a piece is ready to publish.
 
-CI runs `bun run content:validate` on every push and pull request (`.github/workflows/ci.yml`), so a failure here is also a failed build.
+CI runs `bun run content:validate` as the first validation step on pull requests to `main` (`.github/workflows/ci.yml`). It runs after checkout, Node and Bun setup and dependency install, and before the Field Notes self-test, type-check, lint, build and redirect audits, so a validator failure fails the build. The organisation's reusable PSD CI, called from `.github/workflows/psd-ci.yml` on pull requests, reruns the validator inside its `test-command` (`bun run content:validate && bun run field-notes:selftest`).
 
 ## Rules that cause failures
 

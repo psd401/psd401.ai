@@ -1,10 +1,12 @@
 ---
 type: "Reference"
 title: "Site UI, design system, search and related content"
+description: "How the psd401.ai pages are composed: server-component defaults and the eight client modules, the src/components/ds design system and .ds-* rules, tokens, section colour via data-section and var(--sec), dark mode, JSON-LD, search and related-content UI, and the UI verification commands."
+tags: ["site-ui", "design-system", "next-app-router", "server-components", "section-colour", "json-ld", "search", "related-content"]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -64,13 +66,25 @@ sources:
     resource: repo://src/styles/tokens/colors.css
   - id: openwiki-source-12dc2f9faf774654663f1874
     resource: repo://src/styles/tokens/motion.css
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 
 # Site UI, design system, search and related content
 
 The public site is a Next.js App Router tree. Most of its UI is server-rendered React; a small, explicit set of modules opts into the browser with `'use client'`. Below that, the `src/components/ds/` design system and the `.ds-*` rules in `src/styles/ds.css` carry the visual rules. Search and cross-type related links are pure server-side libraries over the same content reads.
+
+## Stack
+
+The UI stack is declared in `package.json`, which is the authority for dependency names:
+
+- `next` provides the App Router. Pages and layouts live under `src/app/`.
+- `react` and `react-dom` render the tree.
+- `next-themes` supplies the theme provider and writes the theme attribute (see [Section colour](#section-colour)).
+- `react-markdown` with `remark-gfm` and `rehype-raw` renders markdown bodies (see [Markdown bodies](#markdown-bodies)).
+- `tailwindcss` v4 runs through `@tailwindcss/postcss`, which `postcss.config.mjs` loads. `src/app/globals.css` imports `tailwindcss`, and the component styling is hand-written in `.ds-*` classes.
+
+`rehype-sanitize` is also declared in `package.json`, but no file under `src/` imports it.
 
 ## Server components by default
 
@@ -101,7 +115,7 @@ The components are ported from the Claude Design project. `ds/index.ts` is the b
 - `forms.tsx`: `TextInput`, `SubscribeForm` (client).
 - `Masthead.tsx` and `ThemeToggle.tsx`: client components listed above.
 
-The components use `.ds-*` class names rather than inline styles. The file header of `src/styles/ds.css` gives the reason: inline styles cannot express `:hover`, `:focus-visible` or media queries. Its class names are flat and greppable on purpose, so every rule for a component can be found with one search. When changing a component, find its `.ds-*` class before adding Tailwind utilities.
+Design-system components express their styling as `.ds-*` class names rather than inline styles. The file header of `src/styles/ds.css` gives the reason: inline styles cannot express `:hover`, `:focus-visible` or media queries. Its class names are flat and greppable on purpose, so every rule for a component can be found with one search. Some page and feature components still set inline `style` objects for layout, for example `ContentIndex`, `Related` and the search form. When changing a look, check for an inline style on the element before adding a rule, and find the `.ds-*` class before adding Tailwind utilities.
 
 When you add a component, put it in the module that matches its role and re-export it from `ds/index.ts`.
 
@@ -134,6 +148,12 @@ Each page shows one section colour. The mechanism is:
 Tinted grounds are derived in a separate `[data-section]` rule that re-declares `--sec-ground` and `--sec-ground-strong`. A custom property's `var()` is resolved on the element that declares it, so declaring the derived values only on `:root` would leave every tint in the default cobalt.
 
 Dark mode is a real palette, not an inversion. `next-themes` writes the attribute `data-theme` on `<html>` (`attribute="data-theme"` in `src/app/providers.tsx`), and `tokens/colors.css` redefines the ink, surface and section colours under `[data-theme='dark']`. Changing that attribute name would disable dark mode everywhere.
+
+## Markdown bodies
+
+`MarkdownContent` renders a markdown body with `react-markdown`, `remark-gfm` and `rehype-raw`. `rehype-raw` passes raw HTML inside a body through to the page. `rehype-sanitize` is declared in `package.json` but is not wired into this component or any other `src/` file, so the safety of a body rests on the content being authored and reviewed in the repository, not on sanitisation at render time.
+
+The component also handles three presentation concerns: a copy button on fenced code, external-link handling (only `http(s)://` and protocol-relative links open in a new tab), and a YouTube embed for iframes whose parsed hostname is YouTube.
 
 ## Accessibility conventions
 
@@ -210,4 +230,4 @@ flowchart LR
 
 ## Verification
 
-There are no UI or component tests in the repository. No `*.test.*` or `*.spec.*` files exist under the repository. The verification for UI changes is `bun run type-check` and `bun run lint`. `bun run lint` is part of the [CI checks](../operations/ci-and-deploy.md#what-counts-as-a-test). Run `bun run build` for route-level or metadata changes, since those can break only at build time.
+There are no UI or component tests in the repository. No `*.test.*` or `*.spec.*` files exist under the repository, and `package.json` defines no test script. The scripts that cover UI changes are `type-check` (`tsc --noEmit`), `lint` (`eslint .`) and `build` (`next build`). The pre-finish checklist in `AGENTS.md` runs `content:validate`, `type-check`, `lint` and `build`. `bun run lint` is part of the [CI checks](../operations/ci-and-deploy.md#what-counts-as-a-test). Run `bun run build` for route-level or metadata changes, since those can break only at build time. Changes that touch routes or redirects also need the running-server audits described in [validation and audits](../testing/validation-and-audits.md).

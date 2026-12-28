@@ -9,10 +9,14 @@ openwiki:
   source_paths: [README.md, AGENTS.md, CLAUDE.md, package.json, docs/ARCHITECTURE.md, openwiki/index.md]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-7eb3baf3e9deaac32df9d548
@@ -65,16 +69,16 @@ sources:
     resource: repo://src/lib/subscribe.ts
   - id: openwiki-source-594bbe8266b7b5dc1dacb434
     resource: repo://src/lib/trust-pages.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # psd401.ai wiki quickstart
 
-psd401.ai is Peninsula School District's public record of its AI work: guidance, writing, presentations, software, the Open Adaptive District protocol, plus a reference library of use cases, reviewed tools and research. It is a **Next.js 16 App Router / React 19 / TypeScript strict / Tailwind v4** site with no component library, deployed on AWS Amplify. Its distinctive design choice is that `src/content/` is simultaneously the site's source and an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf) v0.2 bundle, so human pages and machine surfaces (`llms.txt`, `/okf`, `Accept: text/markdown`, `/api/content.json`) come from the same files. Content is licensed CC BY-NC-SA 4.0.
+psd401.ai is Peninsula School District's public record of its AI work: guidance, writing, presentations, software, the Open Adaptive District protocol, plus a reference library of use cases, reviewed tools and research. It is a **Next.js 16 App Router / React 19 / TypeScript strict / Tailwind v4** site with no component library, running on Node 24 (`engines` in `package.json`) and deployed on AWS Amplify. Its distinctive design choice is that `src/content/` is simultaneously the site's source and an [Open Knowledge Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/tree/main/okf) v0.2 bundle, so human pages and machine surfaces (`llms.txt`, `/okf`, `Accept: text/markdown`, `/api/content.json`) come from the same files. Content is licensed CC BY-NC-SA 4.0.
 
 The repository has no unit-test runner. Its verification surface is the content gate (`bun run content:validate`), the Field Notes consent-flow self-test (`bun run field-notes:selftest`), type-check, lint and build, plus two HTTP audits against a running server (`bun run links:audit` and `bun run agent:audit`). The working contract for agents is [AGENTS.md](../AGENTS.md); `CLAUDE.md` adds the command list and architecture notes.
 
-This `openwiki/` folder is generated. Do not hand-edit it: change the source or docs and let the OpenWiki update workflow regenerate the pages. Each folder's `index.md` (starting with [index.md](index.md) at the top) is generated too, and provides the folder navigation.
+This `openwiki/` folder is generated. Do not hand-edit it: change the source or docs and let the OpenWiki update workflow regenerate the pages. That workflow (`.github/workflows/openwiki-update.yml`) runs on pushes to `main`, on a weekly schedule and on manual dispatch, by calling a reusable workflow from the PSD401 organisation's `.github` repository. The folder index files are generated navigation, not content pages, and this quickstart is the only page that routes readers through the hierarchy.
 
 ## Pages
 
@@ -109,9 +113,9 @@ Run commands from the repo root. Every `bun run` command below is defined in `pa
 | Newsletter sign-up, confirm, unsubscribe, sending | [Field Notes](integrations/field-notes-newsletter.md) | `src/lib/field-notes/core.ts`, `src/lib/subscribe.ts`, `src/app/api/subscribe/route.ts`, `src/app/api/field-notes/confirm/route.ts`, `src/app/api/field-notes/unsubscribe/route.ts`, `scripts/field-notes-send.ts` | `subscribe`, `confirm`, `unsubscribe`, `sendIssue`, `DynamoStore` | `scripts/field-notes-selftest.ts` | `bun run field-notes:selftest` |
 | AWS table, IAM policies, env vars for Field Notes | [Field Notes](integrations/field-notes-newsletter.md), [CI and deploy](operations/ci-and-deploy.md) | `infra/field-notes.yaml`, `docs/field-notes.md`, `amplify.yml`, `src/lib/field-notes/aws.ts` | `SID_INDEX`, `DynamoStore`, `SesMailer` | the self-test does not cover AWS | manual check in AWS, following `docs/field-notes.md` |
 | Which check proves a change, or what a check misses | [Validation, tests and audits](testing/validation-and-audits.md) | `scripts/content-validate.ts`, `scripts/field-notes-selftest.ts`, `scripts/links-audit.ts`, `scripts/agent-audit.ts` | `assertBaseline`, `BASELINE` | n/a | n/a |
-| CI, Node or Bun version, hooks, Dependabot, deploy | [CI and deploy](operations/ci-and-deploy.md) | `.github/workflows/ci.yml`, `amplify.yml`, `.husky/pre-commit` | n/a | n/a | review the workflow diff; PR CI is the real check |
+| CI, Node or Bun version, hooks, Dependabot, deploy | [CI and deploy](operations/ci-and-deploy.md) | `.github/workflows/ci.yml`, `.github/workflows/psd-ci.yml`, `.github/workflows/dependabot-auto-merge.yml`, `amplify.yml`, `.husky/pre-commit` | n/a | n/a | review the workflow diff; PR CI is the real check |
 
-Some machine routes depend on a catch-all raw-bundle route, `src/app/okf/[...path]/route.ts`. It is referenced by the `next.config.js` rewrites that send `/<section>/<slug>.md` and `Accept: text/markdown` requests to `/okf/...`, and by `agent:audit`, but it is not present in the working tree this page was checked against. Confirm it exists before you rely on raw-markdown responses; the [machine-readable surfaces](architecture/machine-readable-surfaces.md) page tracks the gap.
+Some machine routes depend on a catch-all raw-bundle route, `src/app/okf/[...path]/route.ts`. It is the target of the `next.config.js` rewrites that send `/<dir>/<slug>.md` and `Accept: text/markdown` requests to `/okf/...`, and `agent:audit` exercises those paths. In the working tree this page was checked against, `src/app/okf/` holds only `page.tsx` (the browsable index), so the route handler is missing from disk even though the git index still lists the path. Run `git status` and confirm the file before you rely on raw-markdown responses; the [machine-readable surfaces](architecture/machine-readable-surfaces.md) page tracks the gap.
 
 ## Verification before you finish
 
@@ -121,7 +125,7 @@ Run from the repo root:
 bun run content:validate && bun run type-check && bun run lint && bun run build
 ```
 
-If you touched routes or redirects, also run `bun run start` in one terminal, then `bun run links:audit` (every pre-redesign URL still resolves) and `bun run agent:audit` (markdown negotiation, 404s, metadata, trust pages) in another. CI runs the same gates on every pull request to `main`; `bun run agent:audit -- --base https://psd401.ai` checks production. The full list of checks, what each covers and what it leaves out is in [Validation, tests and audits](testing/validation-and-audits.md).
+If you touched routes or redirects, also run `bun run start` in one terminal, then `bun run links:audit` (every pre-redesign URL still resolves) and `bun run agent:audit` (markdown negotiation, 404s, metadata, trust pages) in another. `.github/workflows/ci.yml` runs the same gates on every pull request to `main`, and `psd-ci.yml` also runs the PSD401 reusable CI on pull requests, with `bun run type-check` and `bun run content:validate && bun run field-notes:selftest` as its commands. `bun run agent:audit -- --base https://psd401.ai` checks production. The full list of checks, what each covers and what it leaves out is in [Validation, tests and audits](testing/validation-and-audits.md).
 
 Other commands: `bun run dev` (http://localhost:3000), `bun run lint:fix`, `bun run format` / `bun run format:check`, `bun run validate` (lint, format check and content validation together). `bun run field-notes:send -- --issue <file.md> --preview out.html` renders an issue locally. `--dry-run`, `--test <addr>` and a real send need AWS (see [docs/field-notes.md](../docs/field-notes.md)).
 

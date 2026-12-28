@@ -1,13 +1,17 @@
 ---
 type: "Reference"
 title: "Architecture overview"
+description: "System-level map of the psd401.ai Next.js 16 App Router site: route map, the five numbered sections, rendering defaults, the single content loader, the one runtime AWS backend (Field Notes on DynamoDB and SES), and the stack and version table read from package.json."
+tags: ["architecture", "nextjs", "app-router", "content-loader", "routing", "field-notes", "aws", "stack"]
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-7eb3baf3e9deaac32df9d548
     resource: repo://amplify.yml
   - id: openwiki-source-4bc425e7f1981c364cf98e11
@@ -62,13 +66,13 @@ sources:
     resource: repo://src/lib/trust-pages.ts
   - id: openwiki-source-a0756c2724284a3163929428
     resource: repo://src/styles/tokens/colors.css
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 
 # Architecture overview
 
-psd401.ai is Peninsula School District's public record of its AI work: a Next.js 16 App Router site (React 19, strict TypeScript, Tailwind v4, no component library) with **no database for content**. Markdown files in `src/content/` are read through one loader and rendered by Next.js; the same files double as an agent-readable bundle ([content bundle](content-bundle.md)). The only runtime backend is the [Field Notes newsletter](../integrations/field-notes-newsletter.md) on AWS (DynamoDB + SES). The site is built and hosted on AWS Amplify (SSR) ([CI and deploy](../operations/ci-and-deploy.md)).
+psd401.ai is Peninsula School District's public record of its AI work: a Next.js 16 App Router site (React 19, strict TypeScript, Tailwind v4, no component library). The content itself has **no database**. Markdown files in `src/content/` are read through one loader and rendered by Next.js; the same files double as an agent-readable bundle ([content bundle](content-bundle.md)). The only runtime backend is the [Field Notes newsletter](../integrations/field-notes-newsletter.md) on AWS (DynamoDB + SES), used only by the subscription flow. The site is built and hosted on AWS Amplify (SSR) ([CI and deploy](../operations/ci-and-deploy.md)).
 
 ```mermaid
 flowchart LR
@@ -82,22 +86,22 @@ flowchart LR
   Sub["SubscribeForm"] --> API["api/subscribe route"] --> AWS[("DynamoDB and SES")]
 ```
 
-*Content flows one way: files, then the loader, then pages and machine surfaces.*
+*Content flows one way: files, then the loader, then pages and machine surfaces. The subscription flow is the only path that leaves the content pipeline, and it writes to DynamoDB and SES, not to content files.*
 
 ## Stack and versions
 
-Versions below are read from `package.json`; the ranges are the declared dependency ranges, and `bun.lock` pins the resolved versions.
+Versions below are read from `package.json`; the ranges are the declared dependency ranges, and `bun.lock` pins the resolved versions. `next` is the one exact pin (no caret), so it is the only framework version that changes only by an explicit edit.
 
 | Concern | Declared in `package.json` | Notes |
 | --- | --- | --- |
-| Framework | `next` `16.4.6` (exact pin) | App Router, `next.config.js` owns redirects and rewrites. |
+| Framework | `next` `16.5.1` (exact pin) | App Router, `next.config.js` owns redirects and rewrites. |
 | UI | `react` and `react-dom` `^19.3.1` | Server components by default. |
 | Language | `typescript` `~6.0.3` | `tsconfig.json` runs `strict` with `@/*` mapped to `./src/*`. |
 | Styling | `tailwindcss` and `@tailwindcss/postcss` `^4.3.5` | Tailwind v4 through PostCSS. |
 | Validation | `zod` `^4.6.7` | Frontmatter schemas in `src/lib/schemas.ts`. |
-| AWS | `@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`, `@aws-sdk/client-sesv2` `^3.1178.0` | AWS SDK v3, used only by the Field Notes driver. |
+| AWS | `@aws-sdk/client-dynamodb`, `@aws-sdk/lib-dynamodb`, `@aws-sdk/client-sesv2` `^3.1189.0` | AWS SDK v3, used only by the Field Notes driver. |
 | Content parsing | `gray-matter` `^4.0.3`, `react-markdown` `^10.1.0` | Frontmatter and markdown body rendering. |
-| Runtime | `engines.node` `>=24` | CI and Amplify both set Node 24; Bun `1.2.23` installs and runs scripts. |
+| Runtime | `engines.node` `>=24` | `ci.yml`, `psd-ci.yml` and `amplify.yml` all set Node 24; Bun `1.2.23` installs and runs scripts in all three. |
 
 ## Sections
 
@@ -128,7 +132,7 @@ The App Router has no route groups: `src/app` contains no parenthesised folders.
 | Trust pages | `about`, `contact`, `privacy` | Each page renders from `src/lib/trust-pages.ts` through the shared `TrustPage` component. See [trust pages](trust-pages.md). |
 | Field Notes pages | `field-notes/confirm`, `field-notes/unsubscribe` | Pages for the double opt-in and unsubscribe links. Their API counterparts are under `api/field-notes/*`. |
 | Machine/API | `llms.txt`, `llms-full.txt`, `okf/page.tsx`, `markdown/[page]`, `sitemap.xml`, `feed.xml`, `api/content.json`, `api/robots`, `api/subscribe`, `api/field-notes/*` | See [machine-readable surfaces](machine-readable-surfaces.md). `okf/page.tsx` is the human-facing description of the bundle; the `/okf/...` markdown paths that the rewrites target are covered in the request path below. |
-| Chrome | `layout.tsx`, `providers.tsx`, `opengraph-image.tsx`, `not-found.tsx` | `layout.tsx` loads four `next/font` families and Google Analytics `lazyOnload`; the privacy text must track this. |
+| Chrome | `layout.tsx`, `providers.tsx`, `opengraph-image.tsx`, `not-found.tsx` | `layout.tsx` self-hosts four `next/font/google` families and loads Google Analytics with `lazyOnload`; the privacy text must track this. |
 
 Pre-redesign URLs still resolve: `next.config.js` holds permanent redirects for the retired paths (for example `/blog`, `/policies`, `/aistudio` and the old `/openadaptivedistrict` index). `/tools`, `/articles` and `/use-cases` were deliberately not moved and have no redirects. Redirects are checked by `bun run links:audit`.
 
@@ -200,4 +204,4 @@ sequenceDiagram
 - Adding or changing a section: edit `src/lib/site.ts` first, then the pieces listed in the [recipe](content-bundle.md#change-recipes).
 - New page: copy the sibling `[slug]/page.tsx` pattern (metadata, `JsonLd`, `Breadcrumb`, `Related`).
 - Validate: `bun run type-check && bun run lint`; `bun run build` is the conditional full check when routes, metadata or static params change.
-- Route-level checks are scripts rather than unit tests: `scripts/links-audit.ts` checks the pre-redesign routes and redirects, and `scripts/agent-audit.ts` checks markdown negotiation, 404s and trust pages. CI runs both after `bun run start`. No `*.test` or `*.spec` files exist in the repository; the Field Notes consent flow is exercised by `bun run field-notes:selftest`.
+- Route-level checks are scripts rather than unit tests: `scripts/links-audit.ts` rebuilds every pre-redesign URL from a pinned baseline commit and checks that each one resolves (including the redirects in `next.config.js`), and `scripts/agent-audit.ts` checks markdown negotiation, 404s and trust pages. CI runs both after `bun run start`. No `*.test` or `*.spec` files exist in the repository; the Field Notes consent flow is exercised by `bun run field-notes:selftest`, which the CI workflow and `psd-ci.yml` run alongside `bun run content:validate`.

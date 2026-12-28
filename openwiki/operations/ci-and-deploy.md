@@ -1,7 +1,7 @@
 ---
 type: Operations
 title: CI, validation scripts, deploy and repo automation
-description: How psd401.ai is validated, built and deployed (GitHub Actions workflows, PSD401/.github reusable pins, Amplify bun build spec, husky pre-commit hook, Dependabot) and which audit scripts act as the repository's tests.
+description: How psd401.ai is validated, built and deployed (GitHub Actions workflows with their triggers and token scopes, PSD401/.github reusable pins, Claude review and Claude Code workflows, Dependabot auto-merge, Amplify bun build spec, husky pre-commit hook) and which audit scripts act as the repository's tests.
 tags: [ci, github-actions, amplify, bun, audits, dependabot]
 openwiki:
   roles: [operations, delivery, testing]
@@ -12,14 +12,14 @@ openwiki:
     - There is no unit-test runner; the content validator and the Field Notes self-test are the tests.
     - links:audit needs full git history because it reads a pinned pre-redesign baseline commit.
     - Workflow uses refs are pinned to commit SHAs and kept current by Dependabot.
-    - The org reusable callers pin PSD401/.github at three refs: v1.24.0 (35a8234) for psd-ci, the claude-review review job and dependabot-auto-merge, and v1.25.0 (498efc8) for openwiki-update, security-scan and the claude-review skip job.
+    - The org reusable callers pin PSD401/.github at v1.29.2 (a594985) everywhere except the claude-review skip job, which pins v1.28.4 (599c4f1).
     - bun installs and runs scripts; Node 24 runs next build and tsx.
     - "Node 24 is the runtime everywhere: ci.yml, psd-ci.yml, amplify.yml (nvm install 24) and the engines floor >=24 in package.json. @types/node tracks it and Dependabot ignores its semver-major bumps."
-    - Write scopes are granted at job level only. openwiki-update and dependabot-auto-merge are the only workflows that grant contents write and pull-requests write; the Claude workflows grant id-token write for OIDC; the rest are read-only.
+    - Write scopes are granted at job level only. Only openwiki-update and dependabot-auto-merge grant contents write; id-token write appears only in claude.yml; the rest are read-only or grant pull-requests write for the review comment.
   validation_commands: ['bun run content:validate', 'bun run field-notes:selftest', 'bun run type-check', 'bun run lint']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:16:45.212Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -51,7 +51,7 @@ sources:
     resource: repo://package.json
   - id: openwiki-source-3afed8861dcfde25369bd3e5
     resource: repo://scripts/links-audit.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:45.212Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # CI, validation and deploy
@@ -64,7 +64,7 @@ The pre-commit hook (`.husky/pre-commit`) is a single line, `bun run lint-staged
 
 ## What counts as a test
 
-There is no test framework and no `test` script in `package.json`. The checks are:
+There is no test framework and no `test` script in `package.json`. The checks are listed below; [Validation and audits](../testing/validation-and-audits.md) describes them from the testing side.
 
 | Check | Command | Covers | Cost |
 | --- | --- | --- | --- |
@@ -72,86 +72,96 @@ There is no test framework and no `test` script in `package.json`. The checks ar
 | Field Notes self-test | `bun run field-notes:selftest` | Consent flow, routes, issue sending on the memory driver ([Field Notes](../integrations/field-notes-newsletter.md)) | Fast; run when `src/lib/field-notes/`, `subscribe.ts` or the API routes change |
 | Types and lint | `bun run type-check`, `bun run lint` | TypeScript strict, ESLint | Fast; default for code edits |
 | Build | `bun run build` | Static params, route handlers, rewrites compile | Conditional: routes, config, or before PR |
-| Redirect audit | `bun run links:audit` | Every pre-redesign URL (from baseline commit `e776864`) plus every `STATIC_ROUTES` entry resolves | Conditional: needs `build` + `start`; run when routes, redirects or slugs change |
+| Redirect audit | `bun run links:audit` | Every pre-redesign URL (from baseline commit `e776864`, the `BASELINE` constant in `scripts/links-audit.ts`) plus every redirect and static route resolves | Conditional: needs `build` + `start`; run when routes, redirects or slugs change ([changing public URLs](../workflows/changing-public-urls.md)) |
 | Agent audit | `bun run agent:audit` | Markdown negotiation, `Vary`, markdown 404, homepage metadata, JSON-LD, trust pages | Conditional: same trigger as above ([surfaces](../architecture/machine-readable-surfaces.md)) |
 
 `links:audit` refuses to run against a ref that lacks the pre-redesign content directories, so a shallow clone fails loudly rather than checking less than it claims. The default `actions/checkout` depth of 1 is therefore not enough for CI; `ci.yml` sets `fetch-depth: 0`.
 
 ## Workflow inventory
 
-All workflows live in `.github/workflows/`. Triggers and permissions below are taken from each file.
+All workflows live in `.github/workflows/` (seven files). Triggers and permissions below are taken from each file.
 
 | File | Triggers | Token permissions | What it runs |
 | --- | --- | --- | --- |
-| `ci.yml` | `pull_request` to `main` | `contents: read` | Install, content validation, Field Notes self-test, type-check, lint, build, then start the server and run both audits |
+| `ci.yml` | `pull_request` to `main` | Top level `contents: read` | Install, content validation, Field Notes self-test, type-check, lint, build, then start the server and run both audits |
 | `psd-ci.yml` | `pull_request` (any branch) | `contents: read` | Org reusable PSD CI with `type-check` and the content plus Field Notes tests |
-| `security-scan.yml` | `pull_request`, `push` to `main`, weekly cron (Monday 09:00 UTC), `workflow_dispatch` | `contents: read` | Org reusable security scan |
-| `claude-review.yml` | `pull_request` (opened, synchronize, ready_for_review, reopened) | Job grants `contents`, `pull-requests` and `issues` read plus `id-token: write` | Org reusable Claude review; a skip job reports the same check name for Dependabot PRs |
-| `claude.yml` | `issue_comment`, `pull_request_review_comment` and `issues` (opened, assigned) created or submitted events | Job grants `contents`, `pull-requests`, `issues` read, `id-token: write` and `actions: read` | `anthropics/claude-code-action` when an `@claude` mention appears |
+| `security-scan.yml` | `pull_request`, `push` to `main`, weekly cron (Monday 09:00 UTC), `workflow_dispatch` | Top level and job `contents: read` | Org reusable security scan |
+| `claude-review.yml` | `pull_request` (opened, synchronize, ready_for_review, reopened) | Review job grants `contents` read, `pull-requests` write and `issues` read; skip job grants `{}` | Org reusable Claude review for non-Dependabot PRs; a skip job reports the same check name for Dependabot PRs |
+| `claude.yml` | `issue_comment` and `pull_request_review_comment` (created), `issues` (opened, assigned), `pull_request_review` (submitted) | Job grants `contents`, `pull-requests`, `issues` read, `id-token: write` and `actions: read` | `anthropics/claude-code-action` when an `@claude` mention appears |
 | `dependabot-auto-merge.yml` | `pull_request` | Top level `{}`; job grants `contents: write` and `pull-requests: write` | Org reusable auto-merge for Dependabot PRs, squash merge |
 | `openwiki-update.yml` | `workflow_dispatch`, `push` to `main`, weekly cron (Monday 08:00 UTC) | Job grants `contents: write` and `pull-requests: write` | Org reusable OpenWiki regeneration |
 
 Every `uses:` reference is pinned to a full commit SHA with a version comment. The SHA is what runs; the comment is for humans.
 
-### CI pipeline (`ci.yml`)
+### Pull-request check sequence
 
 ```mermaid
-flowchart TD
-  A["pull_request to main"] --> B["checkout with fetch-depth 0"]
-  B --> C["setup-node 24 and setup-bun 1.2.23"]
-  C --> D["bun install --frozen-lockfile"]
-  D --> E["content:validate"]
-  E --> F["field-notes:selftest"]
-  F --> G["type-check"]
-  G --> H["lint"]
-  H --> I["build"]
-  I --> J["start server in background and wait for port 3000"]
-  J --> K["links:audit and agent:audit"]
-  K --> L["kill server and exit with audit status"]
+sequenceDiagram
+  participant PR as Pull request
+  participant CI as ci.yml
+  participant PSD as psd-ci.yml
+  participant SEC as security-scan.yml
+  participant REV as claude-review.yml
+  participant DEP as dependabot-auto-merge.yml
+  PR->>CI: pull_request to main
+  PR->>PSD: pull_request any branch
+  PR->>SEC: pull_request
+  PR->>REV: opened, synchronize, ready_for_review, reopened
+  CI->>CI: content validate, Field Notes self-test, type-check, lint, build
+  CI->>CI: start server, links audit, agent audit
+  PSD->>PSD: reusable psd-ci runs type-check and the two tests
+  SEC->>SEC: reusable security scan
+  REV->>REV: reusable Claude review, or no-op skip job for dependabot[bot]
+  PR->>DEP: Dependabot PRs only, enables squash auto-merge
 ```
 
-Order matters. Content validation runs first because a malformed markdown file is the most likely breakage and the cheapest to catch. The audits run last because they need a built, running server. The server is killed in every case, and the step exits with the audits' status.
+The diagram shows which checks start on a pull request. The CI gate runs its steps in sequence; the other checks run in parallel. The caption above describes the flow for a non-Dependabot PR, and the Dependabot branch replaces the review with the skip job.
+
+### CI pipeline (`ci.yml`)
+
+Order matters inside `ci.yml`. Checkout (with `fetch-depth: 0`) and `setup-node` 24 and `setup-bun` 1.2.23 come first, then `bun install --frozen-lockfile`, so a lockfile drift fails the build. Content validation runs next because a malformed markdown file is the most likely breakage and the cheapest to catch. The Field Notes self-test, type-check, lint and build follow. The audits run last because they need a built, running server: the workflow starts `bun run start` in the background, waits up to 60 seconds for `http://localhost:3000/`, runs `links:audit` and `agent:audit`, then kills the server in every case and exits with the audits' status.
 
 ## Permission model
 
 Every workflow sets a top-level or job-level `permissions` block. The org default token is read-only, and the reusable workflows cannot elevate it, so each caller must grant what it needs. The consequences:
 
-- **Read-only.** `ci.yml`, `psd-ci.yml`, `security-scan.yml` and `claude.yml` only read repository contents and metadata. `ci.yml` also sets `persist-credentials: false` on checkout. `claude.yml` adds `actions: read` so Claude can read CI results.
-- **Writes.** Only two jobs write. `openwiki-update.yml` needs `contents: write` to commit regenerated `openwiki/` pages and `pull-requests: write` to open them. `dependabot-auto-merge.yml` needs `contents: write` and `pull-requests: write` to enable squash auto-merge.
-- **OIDC.** `id-token: write` appears only in the Claude workflows, where the reusable and action authenticate.
-- **Dependabot callers.** Dependabot-triggered runs cannot grant `id-token: write` to a reusable, so `claude-review.yml` skips the real review for `dependabot[bot]` and runs a no-op job named `claude-review` instead. That job keeps the required status check green. The reusable also self-guards.
+- **Read-only.** `ci.yml`, `psd-ci.yml` and `security-scan.yml` only read repository contents and metadata. `ci.yml` also sets `persist-credentials: false` on checkout. `claude.yml` adds `actions: read` so Claude can read CI results.
+- **Writes.** Only two workflows grant `contents: write`. `openwiki-update.yml` needs it to commit regenerated `openwiki/` pages and `pull-requests: write` to open them. `dependabot-auto-merge.yml` needs `contents: write` and `pull-requests: write` to enable squash auto-merge. The `claude-review.yml` review job grants `pull-requests: write` only, because the reusable posts the review comment.
+- **OIDC.** `id-token: write` appears only in `claude.yml`. The `claude-review.yml` review job does not grant it.
+- **Dependabot callers.** Dependabot PRs do not get the review. The file says Dependabot PRs cannot read the `BEDROCK_API_KEY` Actions secret, so `claude-review.yml` skips the real review for `dependabot[bot]` and runs a no-op job named `claude-review` with `permissions: {}`. That job keeps the required `claude-review / claude-review` status check green.
 
 ## Reusable workflow pins
 
-The org reusable workflows come from `PSD401/.github`. Three refs are in use, each read from its caller file:
+The org reusable workflows come from `PSD401/.github`. Each caller pins one ref in its `uses:` line:
 
 | Caller | Reusable | Pin |
 | --- | --- | --- |
-| `psd-ci.yml` | `reusable-psd-ci.yml` | v1.24.0 (`35a8234`) |
-| `claude-review.yml`, review job | `reusable-claude-review.yml` | v1.24.0 (`35a8234`) |
-| `claude-review.yml`, skip job | `reusable-claude-review-skip.yml` | v1.25.0 (`498efc8`) |
-| `openwiki-update.yml` | `reusable-openwiki.yml` | v1.25.0 (`498efc8`) |
-| `security-scan.yml` | `reusable-security-scan.yml` | v1.25.0 (`498efc8`) |
-| `dependabot-auto-merge.yml` | `reusable-dependabot-auto-merge.yml` | v1.24.0 (`35a8234`) |
+| `psd-ci.yml` | `reusable-psd-ci.yml` | v1.29.2 (`a594985`) |
+| `claude-review.yml`, review job | `reusable-claude-review.yml` | v1.29.2 (`a594985`) |
+| `claude-review.yml`, skip job | `reusable-claude-review-skip.yml` | v1.28.4 (`599c4f1`) |
+| `openwiki-update.yml` | `reusable-openwiki.yml` | v1.29.2 (`a594985`) |
+| `security-scan.yml` | `reusable-security-scan.yml` | v1.29.2 (`a594985`) |
+| `dependabot-auto-merge.yml` | `reusable-dependabot-auto-merge.yml` | v1.29.2 (`a594985`) |
 
-The pins are not one shared version: `35a8234` and `498efc8` are both in use across callers. Moving a pin is a Dependabot change in the caller file, not a code change in this repo. The `psd-ci.yml` comments also record that `typecheck-command` must be `bun run type-check`, because the script is named `type-check`, not `typecheck`.
+Six of the seven org reusable calls are pinned to `a594985` (tag v1.29.2). The one exception is the claude-review skip job, which is still pinned to `599c4f1` (tag v1.28.4). Moving a pin is a Dependabot change in the caller file, not a code change in this repo. The `psd-ci.yml` comments also record that `typecheck-command` must be `bun run type-check`, because the script is named `type-check`, not `typecheck`.
+
+Non-org actions are pinned too: `actions/checkout` is `v7.0.1` (in `ci.yml` and `claude.yml`), `actions/setup-node` is `v7.2.0` (in `ci.yml`), `oven-sh/setup-bun` is `v2` (in `ci.yml`), and `anthropics/claude-code-action` is `v1.0.298` (`bbf0250`, in `claude.yml`).
 
 ### Per-workflow notes
 
-- **`ci.yml`** is the gate. It uses Node 24 via `setup-node`, Bun 1.2.23 via `setup-bun`, and `bun install --frozen-lockfile`, so a lockfile drift fails the build.
+- **`ci.yml`** is the gate. It uses Node 24 via `setup-node`, Bun 1.2.23 via `setup-bun`, and `bun install --frozen-lockfile`. Its steps and order are described in the CI pipeline section above.
 - **`psd-ci.yml`** passes `node-version: '24'`, the type-check command, and a `test-command` of `bun run content:validate && bun run field-notes:selftest`. The repo has no `test` script, so the reusable is given these two commands as its tests.
-- **`psd-ci.yml`** calls `reusable-psd-ci.yml` at `35a8234` (v1.24.0).
-- **`security-scan.yml`** runs on PRs, on pushes to `main`, weekly and on demand. It calls `reusable-security-scan.yml` at `498efc8` (v1.25.0).
-- **`claude-review.yml`** runs the review on PR open, synchronize, ready-for-review and reopen events. The review job calls `reusable-claude-review.yml` at `35a8234` (v1.24.0); the skip job calls `reusable-claude-review-skip.yml` at `498efc8` (v1.25.0).
-- **`claude.yml`** is a mention bot, not an org reusable. It calls `anthropics/claude-code-action` directly, and only when the comment, review, or issue text contains `@claude`. The action's OAuth token is read from a repository secret the file names.
-- **`openwiki-update.yml`** calls `reusable-openwiki.yml` at `498efc8` (v1.25.0). It has a concurrency group `openwiki` with `cancel-in-progress: true`. Several merges in a row therefore queue one regeneration. The reusable receives `base_branch: main` and two secrets that the file names. Generated pages in `openwiki/` should not be hand-edited, since the next run overwrites them.
-- **`dependabot-auto-merge.yml`** applies to Dependabot PRs only. Per the file's header comment, it auto-merges PRs whose updates are patch bumps to development dependencies, or patch or minor bumps of the shared PSD401 workflows. Other Dependabot PRs wait for a person. The file sets `merge_method: squash` and `psd_reusable_pins: true`; GitHub merges once required checks pass.
+- **`security-scan.yml`** runs on PRs, on pushes to `main`, weekly on Monday 09:00 UTC and on demand.
+- **`claude-review.yml`** runs the review on PR open, synchronize, ready-for-review and reopen events. The review job passes the `BEDROCK_API_KEY` secret to the reusable. The skip job for Dependabot PRs is described under the permission model.
+- **`claude.yml`** is a mention bot, not an org reusable. It calls `anthropics/claude-code-action` directly, and only when the comment, review, or issue text contains `@claude`. The action's OAuth token is read from the repository secret `CLAUDE_CODE_OAUTH_TOKEN`.
+- **`openwiki-update.yml`** runs on `workflow_dispatch`, on push to `main` and weekly on Monday 08:00 UTC. It calls `reusable-openwiki.yml` at `a594985` (v1.29.2) with `base_branch: main` and two secrets that the file names. It has a concurrency group `openwiki` with `cancel-in-progress: true`, so several merges in a row queue one regeneration. Generated pages in `openwiki/` should not be hand-edited, since the next run overwrites them.
+- **`dependabot-auto-merge.yml`** applies to Dependabot PRs only. Per the file's header comment, it auto-merges PRs whose updates are patch bumps to development dependencies, or patch or minor bumps of the shared workflows in `PSD401/.github`. Other Dependabot PRs wait for a person. The file sets `merge_method: squash` and `psd_reusable_pins: true`; GitHub merges once required checks pass.
 
 ## Dependabot
 
 `.github/dependabot.yml` has two ecosystems, both on a weekly schedule:
 
-- `github-actions` keeps the SHA-pinned `uses:` refs current. It keeps a 7-day cooldown for third-party actions. The `PSD401/.github/*` org reusables are excluded from that cooldown, so an org reusable bump opens as soon as a release exists rather than after 7 days. The exclusion was decided by a staff member (2026-12-17). The file's comment says Dependabot names each reusable `PSD401/.github/.github/workflows/<file>.yml` and matches the exclude pattern case-sensitively, so the owner must be written the way the `uses:` lines write it.
+- `github-actions` keeps the SHA-pinned `uses:` refs current. It keeps a 7-day cooldown for third-party actions. The `PSD401/.github/*` org reusables are excluded from that cooldown, so an org reusable bump opens as soon as a release exists rather than after 7 days. The exclusion was decided (a staff member, 2026-12-17). The file's comment says Dependabot names each reusable `PSD401/.github/.github/workflows/<file>.yml` and matches the exclude pattern case-sensitively, so the owner must be written the way the `uses:` lines write it.
 - `bun`, read from `bun.lock`, has a 7-day cooldown and groups minor and patch updates into one PR. Major updates arrive alone.
 
 The `bun` ecosystem ignores three things:
@@ -184,4 +194,4 @@ Server-side configuration for Field Notes (`FIELD_NOTES_*` variables, compute-ro
 - Validating a dev-tool bump: `bun run lint` and `bun run format:check` cover the ESLint and Prettier changes; a pre-commit run confirms the hook still starts on the local Node version.
 - Do not run the audits by default; only when routing, redirects, rewrites or machine-readable surfaces changed. They fail with a clear message if the baseline commit is missing (shallow clone).
 - Changing a reusable pin: edit the `uses:` line in the caller file together with its version comment. Do not mix pins within one reusable unless the reusable's behaviour is confirmed for both versions.
-- Changing the `openwiki-update` permissions: it is one of two workflows that write (with `dependabot-auto-merge`). Keep write grants at job level and do not widen the top-level `permissions` of the read-only workflows.
+- Changing the `openwiki-update` permissions: it is one of two workflows that write `contents` (with `dependabot-auto-merge`). Keep write grants at job level and do not widen the top-level `permissions` of the read-only workflows.
