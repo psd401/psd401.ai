@@ -19,7 +19,7 @@ openwiki:
   validation_commands: ['bun run field-notes:selftest']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:16:45.212Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -67,7 +67,7 @@ sources:
     resource: repo://src/lib/subscribe.ts
   - id: openwiki-source-594bbe8266b7b5dc1dacb434
     resource: repo://src/lib/trust-pages.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:45.212Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # Field Notes newsletter
@@ -223,7 +223,9 @@ Unsubscribing deletes the record outright. Nothing is kept about former subscrib
 - **Route handlers** imported from the real `/api/subscribe`, `/api/field-notes/confirm` and `/api/field-notes/unsubscribe` modules, with `FIELD_NOTES_DRIVER=memory`. It covers the honeypot, the time trap, 415 and 400 responses, identical sign-up responses, and the RFC 8058 body check.
 - **Issue sending** with the in-memory store. It covers subject and id validation, HTML sanitising, confirmed-only delivery, per-recipient headers, safe re-runs, failures and retries, mid-send unsubscribes, dry runs, and rate spacing. It ends by posting an issue's own `List-Unsubscribe` URL to the real route.
 
-The script exits non-zero on the first failed assertion. `.github/workflows/ci.yml` runs it as a named step after `bun run content:validate` and before type-check, lint and build. `.github/workflows/psd-ci.yml` is a separate pull-request workflow. It calls the org reusable PSD CI pinned to commit `35a8234` (v1.24.0), with `node-version: '24'`, `typecheck-command: bun run type-check`, and a `test-command` of `bun run content:validate && bun run field-notes:selftest`. The repository has no `test` script, so those two scripts are the tests that the reusable runs.
+The script exits non-zero on the first failed assertion. `.github/workflows/ci.yml` runs it as a named step after `bun run content:validate` and before type-check, lint and build. `.github/workflows/psd-ci.yml` is a separate pull-request workflow. It calls the org reusable PSD CI pinned to commit `a594985` (v1.29.2), with `node-version: '24'`, `typecheck-command: bun run type-check`, and a `test-command` of `bun run content:validate && bun run field-notes:selftest`. The repository has no `test` script, so those two scripts are the tests that the reusable runs.
+
+In `package.json`, `field-notes:selftest` and `field-notes:send` are the only Field Notes scripts. The `validate` script (lint, format check and content validation) does not include the self-test, so running `bun run validate` locally does not prove the consent flow; run `bun run field-notes:selftest` as well.
 
 The self-test does not cover `aws.ts`, the IAM policies, or the Amplify environment. Those need a manual check in a real account, following docs/field-notes.md step 6: sign up, confirm from the email, look for the item with `status = confirmed`, unsubscribe, and confirm the item is gone.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ecafa4800d6666b259c0b0b1aee809b2e7fe9b820044579721067e137a3cb810",
+  "pageVersion": "sha256:964018db233a0d6c057bcae0b33bac785c62bfded769ee5a82fe0586d2baf325",
   "claims": [
     {
       "id": "claim_ca4f8c42c39448c2a4842d72d3b4ebdc",
@@ -380,15 +380,15 @@
     },
     {
       "id": "claim_78d048a038b64f889417cdef5c2e2153",
-      "statement": "No UI or component test files exist in the repository, so UI changes are verified by type-check and lint, and a route or metadata change additionally needs a build, as the pre-finish checklist states.",
+      "statement": "The repository has no UI or component test files (no *.test.* or *.spec.* files) and package.json defines no test script, so UI changes are verified by the type-check (tsc --noEmit) and lint (eslint .) scripts, and route or metadata changes also need the build (next build) script, as the AGENTS.md pre-finish checklist states.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L150-L170",
-          "version": "repo-lines-v1:sha256:9647f80e15504306ed7fe42b1ab3c2cbef4ca92f7c842616e9751e1983ddc0fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTEyY2E4ZDZkY2UxZjNmNDU0YWQ0MWNlZWJhYTI1ZGE5YWVjN2NlNzk5MDczMzZiYWJkNzk1MjQyYWExZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YzU5MmJlMTg2YTllMmM5NjFhOTA0ODQzNDQ1ZWZjNWU2ZjI1NGIwZGM2OWFjZmZiOTE2YmJkMDU4OTQ1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODIxY2UwYjA0NDA2ZjM1Yjg1Yjg2ZDM5MzhkYTExYjQ2ZTI4MmRhMDUyMWNiZTAyNjQ1ODJmNGZlZGZiNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NGJjMGU5MmNlYTVmYjhhMmFlNjQ2ZDA3ZTQzNTA2MWYyMGZkZmNhYzk0NGZjYzk4NmE1NGUxNDc1YmI3ODcifQ"
+          "resource": "repo://AGENTS.md#L128-L140",
+          "version": "repo-lines-v1:sha256:3cb4bded4a8316f1593b8f27f427a65ab77b900c52f6ac7b4a9a844f826fa9ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODhkZjE5MmZjMzM3NDI3M2NkYjMyZDM2ODA1NjdiODU2YzdkMjQ0OTBjZjZmMDMxZDJkZGIxZjA5M2ZmZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTg3ODMwMTY0YzE3NTAwMzViOTU5MzlkNzJkMWY2NmUwMDQ5ZjdiODQwNGI1MjNiMDNlNzg5MTAzOWY3YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4Nzg0NmI1NzBlZWJkYTM1ODg4ZGJlMWE4N2FlMDEzN2RkNGUzOTA1Njk1M2FkN2RlOTZlOTNhNTJkZTkzMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZDNjN2FkZjE4YjQ4MjA4ODk2ZDQzMWM5NTU0YzM3MzIyYjU4MjNkZmQyYjQ2MTkxYjY2ZjY5ZTkzMzJhZjAifQ"
         },
         {
-          "resource": "repo://package.json#L1-L40",
-          "version": "repo-lines-v1:sha256:3b0ea990576602d1ce81984508af94937dd5b68d4c897e6911cc220b774127f2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MWY1N2VkZGYwODE2ZGJkZDEzM2M4Y2VhYmU2OTk3M2EzNDQyZjAwOGRiZGFiYTI3YjA1MmU2YTJhZTFmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZmU1NWFmMmE3MTBmYTE3M2IwNDE0MDc2ZDc2ODAzOThhNmRjZWRiMzc3YzQyZjEwMzc5YTRiMDhlNGYwMGEifQ"
+          "resource": "repo://package.json#L6-L26",
+          "version": "repo-lines-v1:sha256:26515510c0823213124a5c909f5de166759f1878f2883ecb16600d94106dbcde:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNGY2YTQ2MmQxMmUxMTM3NTBiNjU0M2M0M2M0MzA0ODYyMjkxMTViMjVhNWU3YTNhNWMxZDU3MmE1NWY5MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZDBmNDkwZDI0OTcyZGViMmJmOGI3YWNjMDU2ZDVjNjZlNDFiYWRhZDg5Njk0MmE4YzM2N2EwZWVlYmUyOTIifQ"
         }
       ]
     },
@@ -401,10 +401,68 @@
           "version": "repo-lines-v1:sha256:51f922391b3a5267a8c2c8db32386a0cd600f780f9136e03660fd1d70df4ddc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_de0c938d56a54a68971da70b933e40ce",
+      "statement": "The UI stack is declared in package.json by dependency name: next provides the App Router, next-themes supplies the theme provider, react-markdown with remark-gfm and rehype-raw renders markdown bodies, and tailwindcss v4 is loaded through @tailwindcss/postcss from postcss.config.mjs, with component styling written as .ds-* rules in ds.css.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L8-L40",
+          "version": "repo-lines-v1:sha256:73f6388aa4b9e8fd3987d700d80abe5f2e77670b111d6c0b7c439d8b715f984a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTJmNGQ2MWViNDYyY2E3MGI2ZWEyZmM4OGQ5NzlhYWFiYTY5ZjA3ZTc4OTllMjI0ZjAzMzdiN2U2NTBjYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MWY1N2VkZGYwODE2ZGJkZDEzM2M4Y2VhYmU2OTk3M2EzNDQyZjAwOGRiZGFiYTI3YjA1MmU2YTJhZTFmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNmU0ZWMwMjYyNjZmMTEyM2RmNWU3NGYzZTI3Zjc5MGExY2JkNzIxYTM3NjE3NGUwMzE4YWZmMTNhMWQ3YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyZmU1NWFmMmE3MTBmYTE3M2IwNDE0MDc2ZDc2ODAzOThhNmRjZWRiMzc3YzQyZjEwMzc5YTRiMDhlNGYwMGEifQ"
+        },
+        {
+          "resource": "repo://postcss.config.mjs#L1-L8",
+          "version": "repo-lines-v1:sha256:3aac0d047d7dd505eea362c918e2ddd0436428682c5de5cb18feda70d46aa5cb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmZlYjBhYmNiMjcwZmFiYmYyZGQxMDljMTMyODlmZDliNDljYzNjOTJjMzA1OWFmZjU0MjAyZDBhYjA2ZGU2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JmOTNmZmE0ODg2YTk3ZjJmYjUwOTMxOTI0Y2FkNjU1MjZkZGMzYWMwMDg2Yzk4NGQ3YTQxZmQwZTBkMjUzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/app/globals.css#L1-L2",
+          "version": "repo-lines-v1:sha256:093dbacb8fd828f625a36c48a5f98a6e078c114fbeefe5dc8dc40ea1a06e648f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFiOGU2OWU4OWEzMWU4N2UyNWVjNDNjOTJmZmNkZGQwY2I3OTRkYjc1N2Q2MTY3YWUzMWVlMDU4ZjllYTQyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFlN2M4MzkzYThkZmMwMmY1ZDY4NDg1ZTQ3M2YwZWI2N2MxYzZjNjI4OGQwNjFmYzNjMDg5ZjBmOGFlMzYyOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b04a06b6fb2f4b9b84c9e8f185e73e18",
+      "statement": "MarkdownContent passes raw HTML inside markdown bodies through via rehype-raw, and rehype-sanitize, although declared in package.json, is not imported by any file under src/, so the safety of rendered markdown bodies depends on the content being authored in the repository rather than on sanitisation at render time.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L38-L38",
+          "version": "repo-lines-v1:sha256:c13c17e7705d0662595abeacca1ee01fda25f270067b32763d6388a07e011b65:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzEzYzE3ZTc3MDVkMDY2MjU5NWFiZWFjY2ExZWUwMWZkYTI1ZjI3MDA2N2IzMjc2M2Q2Mzg4YTA3ZTAxMWI2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzEzYzE3ZTc3MDVkMDY2MjU5NWFiZWFjY2ExZWUwMWZkYTI1ZjI3MDA2N2IzMjc2M2Q2Mzg4YTA3ZTAxMWI2NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRhNWVmNTdiN2RkZGEzYTdmY2MyZTkwOWRmYTE5OTNiOWJjNWI4NjFjM2M3ZTkyODRjZDIwY2MwYzFiMDRhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA5NThlZDAxNDIzYzE0MzVkMDMwODVmNjdmZGUzMzAxMTdkNGVmYWE4YTNiODRjZTEzYTE0NTNkNTYwZjg2MiJ9"
+        },
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx#L1-L30",
+          "version": "repo-lines-v1:sha256:a87ea119418800fb91aa39f8f0640ed09d92cdeba9305cc20eca4f9537b37265:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMzdkYjFiOGRiM2ZiZWEzNmE1ZDJhNmZmZDVmMzM5M2E1M2VmMDUwNDdlMGI1ZTZlMTRhNDM0ZTQwNmZkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZGIxZWY1MGU2N2UxMGQxZjAyNzBjYTY2ZGI1YzEyMzNiZmI3MzhlODJjYTAwNjQ5MzJkMjVhYmQ5ZWQ3NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NDcyNTY3MDdjZGFjMTk1MWY2MzdkYTc2MGMyYTBlYWUwMmEwNzRkMTFiMTUwZmExNWEyYmNiY2M0YzY0NWEifQ"
+        },
+        {
+          "resource": "repo://src/components/MarkdownContent.tsx#L150-L160",
+          "version": "repo-lines-v1:sha256:6dd333e700c6ebe67607e897d90326af7f9b9d7ff14d9444166ce406de9b8783:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMmE0ZTdkOGJkODgwN2NiMzkxYTFlNjM5MDAxNjY1NzY2MWEyYzI1MDRmNDE4Yzc1ZGYyZjhhNjE5ZjFlMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmZTI0OTkzODViYTBmMmZjOGI0Zjg4MzlmZDM3YWM1NWI5MDg2NTY5YzM3MjBhYjBlMDYwMjcxYTI4MmQ5ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZThmOGM2YWE4YWE1MTIwN2EzYjAyODRiMjNmYWY5OTc0OTI5OTA4ZjdkMzJmYzlhYmFjZjZkMzIzNzk5YTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e0dcd8749d44fc1ba77128a1f8195b3",
+      "statement": "Design-system components express styling as .ds-* class names rather than inline styles, because inline styles cannot express :hover, :focus-visible or media queries; some page and feature components (for example ContentIndex, Related and the search form) still set inline style objects for layout.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/search/page.tsx",
+          "version": "repo-file-v1:sha256:47c61b3ab709b4a93450d17b555b88208adeda7a7d8cfc8767390a39029aefb6"
+        },
+        {
+          "resource": "repo://src/components/ContentIndex.tsx",
+          "version": "repo-file-v1:sha256:bfaff9f65b9b65a00bd7b48c970c90a3f67828aac45a244d7319d3590abd6971"
+        },
+        {
+          "resource": "repo://src/components/Related.tsx",
+          "version": "repo-file-v1:sha256:6c4de1e4f68497f76ae465dcc67d46822e87203bf5ca1d4b0c7c3c1ced13b016"
+        },
+        {
+          "resource": "repo://src/styles/ds.css#L1-L15",
+          "version": "repo-lines-v1:sha256:be174474b92b5ce82143dbb944b6ae222e7dc373b3f7304cf9a2d1f2a16c7a7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjU2MjRlZjg0ZTNiMzkzNjY2YjBkM2M5NTE5N2QyZTk3YzEyODRlN2JjODc5MGE5MTM0NjEyZWVmYmI1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZjk4ZjRkZmEyNjcxNzJmYjcwMGUwYzdlM2IwYmM1MGQyNjU3NDQ5NDNjNTBmN2E4MTQ4ZTA3ZDRkMjZjNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NWE4M2FhYmZhNGY1M2JmMGE5N2UxMWFjZmJjYmQ0MzQ3ZmE0OTI1MWNmNDJjMDE4NzEyZTQ3Nzc1Yzg1MTAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

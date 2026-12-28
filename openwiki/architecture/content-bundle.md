@@ -16,7 +16,7 @@ openwiki:
   validation_commands: [bun run content:validate]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-21T08:16:45.212Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -26,6 +26,8 @@ sources:
     resource: repo://next.config.js
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
+  - id: openwiki-source-2bfb5420d038980fe162a368
+    resource: repo://scripts/content-new.ts
   - id: openwiki-source-99968ca2db041c219bc34b7d
     resource: repo://scripts/content-validate.ts
   - id: openwiki-source-1e5d3eed97a6af672bdaec5b
@@ -54,7 +56,7 @@ sources:
     resource: repo://src/lib/search.ts
   - id: openwiki-source-0a7f1c57b09c1d0bf13d2505
     resource: repo://src/lib/use-cases.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:16:45.212Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # The OKF content bundle
@@ -162,7 +164,7 @@ Every number the site shows about its content is supposed to come from `getCount
 2. **Schema, lifecycle, images and links.** Each concept is checked against its schema. `status: draft`, a date past `stale_after`, and a description over 300 characters are warnings. A frontmatter `image` or `thumbnail` that starts with `/` must exist under `public/`, or the run fails. Body links are checked: a `*.md` bundle link must resolve to a file under `src/content/`, and a site-absolute link must match a known target or a file under `public/`. Section landing pages and standalone routes such as `/search` are also valid targets.
 3. **Index freshness.** Each `<dir>/index.md` must link to exactly the current slugs. A missing index, or an index that is missing or still lists removed slugs, is an error. Any non-reserved `.md` directly under `src/content/` is an error, because the bundle root must contain only reserved files.
 
-`.github/workflows/ci.yml` runs the validator on pull requests to `main`, as its first step (`bun run content:validate`), before the Field Notes self-test, type-check, lint, build and redirect audits. The organisation's reusable PSD CI, called from `.github/workflows/psd-ci.yml` on pull requests, is pinned to commit `35a8234` (`v1.24.0`) and receives `bun run content:validate && bun run field-notes:selftest` as its `test-command`, so the validator reruns as a gate there too (see [CI and deploy](../operations/ci-and-deploy.md)). The repository has no unit-test runner, so the content validator and the Field Notes self-test are its test suite. Treat the validator's errors as build breakers and its warnings as review items.
+`.github/workflows/ci.yml` runs the validator on pull requests to `main` as a named step (`Validate content`, running `bun run content:validate`). It comes after checkout, Node and Bun setup and dependency installation, and before the Field Notes self-test, type-check, lint, build and redirect audits. The organisation's reusable PSD CI, called from `.github/workflows/psd-ci.yml` on pull requests, is pinned to commit `a594985` (`v1.29.2`). That workflow receives `bun run content:validate && bun run field-notes:selftest` as its `test-command`, so the validator reruns there inside that combined command, alongside the Field Notes self-test (see [CI and deploy](../operations/ci-and-deploy.md)). The repository has no unit-test runner, so the content validator and the Field Notes self-test are its test suite. Treat the validator's errors as build breakers and its warnings as review items.
 
 The validator is stricter than OKF requires. OKF says consumers must not reject a bundle for unknown keys or broken cross-links; that rule governs readers of someone else's bundle. This script is the producer's own gate, so a broken link or missing image is a bug in this repository.
 
@@ -179,6 +181,8 @@ The validator is stricter than OKF requires. OKF says consumers must not reject 
 Re-run `okf:build` after adding or removing a concept, or the validator's index-freshness pass fails.
 
 ## Change recipes
+
+To create a concept, run `bun run content:new -- --type <type> --title "<title>"` (`scripts/content-new.ts`). It writes every required field for the type, sets a `resource` that matches the file's location, and validates the result before writing, so it cannot produce a file that `content:validate` rejects. Use `--force` to overwrite an existing file.
 
 **Add a content type**: add the string to `OKF_TYPES` (`src/lib/okf.ts`); add a schema, `SCHEMAS` entry, `DIR_TO_TYPE` and `DIR_TO_URL` entries (`src/lib/schemas.ts`); add the section to `src/lib/site.ts` (`SECTIONS`, or `PRACTICE_SECTIONS`, which `ALL_SECTIONS` concatenates); extend `DIRS` in `all-content.ts`, `search.ts` and `related.ts`; add `DIR_TITLES` and `DIR_BLURBS` in `scripts/okf-build.ts` and the ordering in `src/app/llms.txt/route.ts`; add the directory to `CONCEPT_DIRS` in `next.config.js` so `.md` and `Accept: text/markdown` rewrites apply (use cases have their own rewrite rule); add list and `[slug]` pages under `src/app/`; document it in `docs/CONTENT.md`. Validate with `bun run okf:build && bun run content:validate && bun run type-check`, then `bun run build` and the audits in [CI and deploy](../operations/ci-and-deploy.md) if routes changed.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ba2aa7ac9f2b0f83128d8e7939d46d8551f40f5b4da2e1dbfb2be6988c8234a5",
+  "pageVersion": "sha256:81c51f346519e554aac3d36d9dd86db0c9357d22580607f22ba486d50cfa18d2",
   "claims": [
     {
       "id": "claim_f3547f910ce7468c9a8728d9c0ad793b",
@@ -432,15 +432,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
+          "version": "repo-file-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2"
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://scripts/field-notes-selftest.ts",
@@ -488,25 +488,39 @@
     },
     {
       "id": "claim_7fbdeb0a00eb423ab6ec837b502b83b7",
-      "statement": "psd-ci.yml is a separate pull-request workflow that calls the org reusable PSD CI pinned to commit 35a8234 (v1.24.0) with node-version 24, typecheck-command 'bun run type-check', and test-command 'bun run content:validate && bun run field-notes:selftest'; the repository has no test script. ci.yml runs content:validate and then the Field Notes self-test as named steps before type-check, lint and build.",
+      "statement": "psd-ci.yml is a separate pull-request workflow that calls the org reusable PSD CI pinned to commit a594985 (v1.29.2) with node-version 24, typecheck-command 'bun run type-check', and test-command 'bun run content:validate && bun run field-notes:selftest'; the repository has no test script. ci.yml runs content:validate and then the Field Notes self-test as named steps before type-check, lint and build.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "resource": "repo://.github/workflows/ci.yml#L19-L47",
+          "version": "repo-lines-v1:sha256:dab89056f29f8879ef2c6b4e80594d88355fa1bd0db3acc6ddc2b15e9c0fed87:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOTQ3YWE3MmIxZDgyNTcxMWIxMjJjYjMyNDQ1ZjI2NGU0NDAzYTZjNDNlNzUzNTkwODc3OTFkMjNlOTZlMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODAxMmViNjQ5ZGM4ODhkZGU2ZTQzNzAxZWU2ZmIyNjg5MTFjMDIxNzlhZjFkNjU3ODgyNWNkMDNiN2NhN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YzEwNjFjODIwNWI3NDYyNGQ5YzdmNDk2YjJmMmQ1ZTZhNDgxNTYxYmFjMzQ5YWE3NmVjYTdkMDRkOGYxYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MzA1YmMyMTE5NGVmY2M1MWU4MTMzZTczNGNmYWU0N2RiMzBkYWFiZjQ3ZjQ2OGI5M2NkNjBjMDlmODI1YmIifQ"
         },
         {
-          "resource": "repo://.github/workflows/psd-ci.yml",
-          "version": "repo-file-v1:sha256:fdcfef9ddb0ee9994cd090f01199f153fcce2ee2654efbbfba1ae50973585b4a"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_732bf5bef1a74b2b80d3c4b73751221a",
+      "statement": "The package.json validate script (lint, format:check and content:validate) does not include field-notes:selftest, so bun run validate does not exercise the Field Notes consent flow; the self-test runs only through its own script and the CI workflows.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L47",
+          "version": "repo-lines-v1:sha256:6d6cb7d49fbf2181849530f8b9c7d203088259ce74f1aa36ae9498f86d4cb3d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODAxMmViNjQ5ZGM4ODhkZGU2ZTQzNzAxZWU2ZmIyNjg5MTFjMDIxNzlhZjFkNjU3ODgyNWNkMDNiN2NhN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MzA1YmMyMTE5NGVmY2M1MWU4MTMzZTczNGNmYWU0N2RiMzBkYWFiZjQ3ZjQ2OGI5M2NkNjBjMDlmODI1YmIifQ"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-21T08:16:45.212Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:269ce25678ccc9e54caf7392cc2897305877d81e8db1432bd0c33f2b91696f7a",
+  "pageVersion": "sha256:debfb93c28da6cb3419093c8b1b6b9227e569c8bbc68e6f5c77c891a49068984",
   "claims": [
     {
       "id": "claim_f75714966d1f4ec9af64faeac8acb266",
@@ -269,10 +269,52 @@
           "version": "repo-file-v1:sha256:f48b7acf2ee5456378495029dcc51c0a903d6c5327aa61713c969eb7fd89841a"
         }
       ]
+    },
+    {
+      "id": "claim_49b28021e54b44cdb7d763bc04982f50",
+      "statement": "src/app/okf/page.tsx is the only file under src/app/okf in the checkout. It is a human-readable page that describes the Open Knowledge bundle, shows example HTTP paths (/okf/index.md, /okf/<dir>/index.md, /okf/<dir>/<slug>.md, /api/content.json, /llms-full.txt), and counts concepts per directory with getAllConcepts. It does not serve bundle markdown itself.",
+      "evidence": [
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1e00ec248924bab81ea3f09c2f5a48d",
+      "statement": "homeMarkdown in agent-markdown.ts renders the homepage as markdown: the site description, the sections, the reference library, the five newest non-draft writing posts, and links to the machine surfaces. Requests for markdown on / reach it through the /markdown/home route.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        },
+        {
+          "resource": "repo://src/lib/agent-markdown.ts",
+          "version": "repo-file-v1:sha256:f48b7acf2ee5456378495029dcc51c0a903d6c5327aa61713c969eb7fd89841a"
+        }
+      ]
+    },
+    {
+      "id": "claim_26bdfa34e5f04883b3cb346b6b1d3808",
+      "statement": "Browser-facing 404s come from src/app/not-found.tsx, which sets robots to noindex, follow. Only requests that ask for markdown and not HTML receive the markdown 404 body; all other unmatched URLs keep the HTML 404.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/not-found.tsx",
+          "version": "repo-file-v1:sha256:00461ebbff044a254f5dd4b873195c6c74e18e27bc225b11cca5764ba7e1f45d"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

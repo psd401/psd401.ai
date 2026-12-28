@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0ead02e1716212c42b1ef406b5667ad67bdba699550cc84991d0d4e54f076ef4",
+  "pageVersion": "sha256:c5b3c24da640afde41de5c1e7dde9190a5f40f192ead841b37d9a0dec642420a",
   "claims": [
     {
       "id": "claim_f3cfb26e0eec401983cc7550a97dddf2",
@@ -138,11 +138,15 @@
     },
     {
       "id": "claim_cc69fb358b3f485dbfc8088bf0780457",
-      "statement": "CI runs bun run content:validate on pushes and pull requests, so content validation failures break the CI build.",
+      "statement": "CI runs bun run content:validate as the first validation step on pull requests targeting main, so a content validation failure fails the CI build.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "resource": "repo://.github/workflows/ci.yml#L3-L6",
+          "version": "repo-lines-v1:sha256:32ef2745c59380f89e8ffcdbee5e4668c1c1f2eab0078af1e259af5653c2e9c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk2ZGM0ODE0OWY1YTgzZDFlZDZkYmIzOWJiYzdlMmI5MDJhYTNkMzRkNmJkNWFlNGIyOTFiNjhkZjBjYTc5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWJjYjQ0MzQyMjVkOWMyNThjZTE5NTEzZjgxNTJiYzhhZDljYzExMzE3MzdmMjc1ZjAzMDNlOGU0MjA2MzNiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYzMGZkYjQzZjA4M2E3ZjQ3ZWY5ZDBjOThlMzc2N2YyM2UyODc4MjllNWY0MjRkNTY3MTJlZjhlOTMwZjc2YiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L35-L42",
+          "version": "repo-lines-v1:sha256:92e4b8aad2bfb4689a94b2f1855189652fd10619ef9f421c8af812216b501bef:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwYzM0NDZlNGM4YTA3M2E0MWNmZGM4MzMxMWE4ZDA1ZGZhOGM3ODNhNThkNThjNDcxZjI3YTlhMTM0NzQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIxMWFjNDlkY2Y1OWVmM2E1ZmM0M2E0ZDFiYTAyNzE2NDk0M2YxNWVmMTExNzBjNWQzYjUwMGY5MWY2MWVlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU3ZjgyMDkwNmQwMWMxN2Y0MGE1ODdlOWNjNjEyZmNiYjBmY2I0MzRhNDYyNTE1MjJiNzAwZjg1OTg1OTMxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcxMzlkMTI1NmYxZTcyZjJhOWY3MzJlMDM2YzkwYTE2YmUwMzcwNDkzNjlkYjQ1YTMwN2JkZGZjZDNmZTNlNiJ9"
         }
       ]
     },
@@ -247,10 +251,24 @@
           "version": "repo-file-v1:sha256:5ebbc55c493cb6dff208e1f500a052c189e2fdb4b726e590d37931d495e38d27"
         }
       ]
+    },
+    {
+      "id": "claim_4c69705a5f544cb8ad6f953051a3b076",
+      "statement": "The psd-ci.yml pull-request workflow calls the reusable PSD CI with a test-command of bun run content:validate && bun run field-notes:selftest, so the content validator runs a second time there, and the repository has no test script of its own.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjYjkxMjIzNzVmOTM4MDFkMWQ5NGE1MThhZmRjYTdiYWE2NmJjZjUzOWQxNmYxOTU4MGVkNDYxMTY0MTJiNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTNlZGFhOGJmMmM2NTE3MGVmMGMxZTU0ZjY5MTEwYjRhNWE3ZjdmZTA3YzhmYjVlNjljNWRkZmVkN2Q1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://package.json#L14-L16",
+          "version": "repo-lines-v1:sha256:293113616110eb7587d01e3cb8f3c1a80038d160257c9e7e2ba565366043792e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVmNjMzZjhiMzM4YWEwM2IwZDJkYjY3YjIwM2ZlYmVhNjljMjllMTUwZGJjZWUwYTIzMGE2ZjA4MDU3NWU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgyNTU0NTE0ZDNkODViMGM0ZjY2OWMzZmExOGQ5OTQzYmRmNjA0YWQ0NjVjNjJhZDg2NGNkMmM5OGZkOTE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMyNzFhMTUyNjQzMzQzYWQ4YzZjM2VkNzBjMjU2Y2MyNjE1MzAxYTdlNDU4MDM3MTI2ODc3NjMxZGEwNjA3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmU2NTk2YTNmMjFlNGVhNzcwYjMzNzRhYzgxMWM3NmIyNmUzNDRiMzk3ZmVlOTc4YjFjMDE1YTRlNjg5NTg0ZCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

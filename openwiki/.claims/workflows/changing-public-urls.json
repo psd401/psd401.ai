@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8c99ebb7883721e73b808da769bf0d0e34293c3a681fac334c2f4bf992a341a2",
+  "pageVersion": "sha256:5775ce0962dc4b4d7fcbcf4db73e9942bf34fbbd4af68f27d96e28427b6d5960",
   "claims": [
     {
       "id": "claim_f1c56824657a43d3ae6c2c0e772b04b5",
@@ -198,11 +198,15 @@
     },
     {
       "id": "claim_cb8931fede23420a8b02e0f750e6ff0e",
-      "statement": "In CI, content:validate and the build run before the audits; the audits run against a server started in the background after build, and the checkout uses fetch-depth 0 because links:audit needs the pinned baseline commit.",
+      "statement": "In CI, the Audit redirects step is the last step: it runs after content:validate, the Field Notes self-test, type-check, lint and build. It starts bun run start in the background, polls http://localhost:3000/ up to 60 times at one-second intervals, runs links:audit and then agent:audit, stops the server and exits with the audit status. The checkout uses fetch-depth 0 because links:audit reads the pinned baseline commit.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
+        },
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
         }
       ]
     },
@@ -233,10 +237,58 @@
           "version": "repo-file-v1:sha256:b1a4f9d5d8413bd1623689d54d3dc6e89dd76222a56850baa79669c706466fdd"
         }
       ]
+    },
+    {
+      "id": "claim_f9d609a20d0743cd9194f88349e95b70",
+      "statement": "The CI workflow runs only on pull requests that target main, and it has read-only repository permissions: it checks out, installs, validates and builds, and writes nothing.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml",
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3e57fda04664be4b951d7110f9584ac",
+      "statement": "next.config.js defines exactly eight redirect sources and no others: /blog and /blog/:slug to /writing and /writing/:slug; /aistudio to /software/ai-studio; /policies and /policies/:slug to /guidance and /guidance/:slug; /openadaptivedistrict and /openadaptivedistrict/index.html to /open-adaptive-district; and /openadaptivedistrict/first-draft/03-Fellowship-Action-Plan-FILLED.html to /open-adaptive-district/action-plan. Every entry is permanent: true.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        }
+      ]
+    },
+    {
+      "id": "claim_37a3f8427d294eb2bd309713145ac12b",
+      "statement": "The rewrites in next.config.js are not redirects. The beforeFiles rules map /<dir>/<slug>.md and /use-cases/<category>/<slug>.md to /okf paths, and the negotiation rules map requests whose Accept header asks for text/markdown without text/html to the same /okf paths. A fallback rewrite maps unmatched requests that ask for markdown to /markdown/not-found.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js",
+          "version": "repo-file-v1:sha256:5b3177f2070cb37bb77c802a350ff1866603fbe371f3738ba2bf030c8381af0f"
+        },
+        {
+          "resource": "repo://src/app/markdown/%5Bpage%5D/route.ts",
+          "version": "repo-file-v1:sha256:673624220a8b9ebc562096eeb5434536fe2019a0d0fe6ce88997a991f0d9f5f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_e085c178977748cc8f7c732d44944af2",
+      "statement": "links:audit lists /okf and /okf/index.md, together with /llms-full.txt and /api/content.json, among its new-surface URLs, so a missing /okf route fails the links audit as well as agent:audit.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/links-audit.ts",
+          "version": "repo-file-v1:sha256:64e0010a1ddc75d758f4110922d3d6423f317ba34070eb55005d327f6e698a92"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }

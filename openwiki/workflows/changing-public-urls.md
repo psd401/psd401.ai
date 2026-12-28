@@ -5,7 +5,7 @@ description: Checklist for changing a slug, category, section path or Open Adapt
 tags: [urls, redirects, workflow, sitemap, seo, open-adaptive-district, audits]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:20:01.091Z
+    at: 2026-12-28T08:16:13.397Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -21,6 +21,8 @@ sources:
     resource: repo://scripts/content-validate.ts
   - id: openwiki-source-3afed8861dcfde25369bd3e5
     resource: repo://scripts/links-audit.ts
+  - id: openwiki-source-7e5ed59b199e4f45df56568d
+    resource: repo://src/app/markdown/%5Bpage%5D/route.ts
   - id: openwiki-source-d2cbd855c55eb93b5660937f
     resource: repo://src/app/okf/page.tsx
   - id: openwiki-source-df145297226bfa14fedb9fa3
@@ -43,7 +45,7 @@ sources:
     resource: repo://src/lib/site.ts
   - id: openwiki-source-0a7f1c57b09c1d0bf13d2505
     resource: repo://src/lib/use-cases.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:20:01.091Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-28T08:16:13.397Z" }
 ---
 
 # Changing public URLs and redirects
@@ -87,9 +89,21 @@ flowchart TD
 
 *Every branch that actually moves a URL ends in the same verification steps.*
 
+### The redirect contract
+
+`redirects` in [next.config.js](../../next.config.js) holds eight sources, and nothing else is redirected:
+
+- `/blog` and `/blog/:slug` go to `/writing` and `/writing/:slug`. The `:slug` parameter carries the slug through unchanged.
+- `/aistudio` goes to `/software/ai-studio`.
+- `/policies` and `/policies/:slug` go to `/guidance` and `/guidance/:slug`.
+- `/openadaptivedistrict` and `/openadaptivedistrict/index.html` go to `/open-adaptive-district`.
+- `/openadaptivedistrict/first-draft/03-Fellowship-Action-Plan-FILLED.html` goes to `/open-adaptive-district/action-plan`.
+
+Every entry uses `permanent: true`, which emits a 308. The `rewrites()` function is separate from `redirects` and does not redirect anything. Its `beforeFiles` rules map `/<dir>/<slug>.md` and `/use-cases/<category>/<slug>.md` to `/okf/...` paths, and its content-negotiation rules send a request with `Accept: text/markdown` and no `text/html` to the same `/okf/...` paths. A `fallback` rule sends unmatched requests that ask for markdown to `/markdown/not-found`. The `/okf/...` routes are discussed in the caveats below.
+
 ### Slugs and file names
 
-Renaming a file changes its URL, and the URL is supposed to be permanent. Keep the file name. If a rename is truly necessary, add a redirect in `redirects` in [next.config.js](../../next.config.js). Every redirect there uses `permanent: true`, which emits a 308. The redirect targets a single path segment, so a `:slug` pattern maps `/blog/:slug` to `/writing/:slug` without touching the slug. The body links inside other concepts also point at the old path, and `content:validate` will report them as broken. Fix those links, or the validator will fail the build.
+Renaming a file changes its URL, and the URL is supposed to be permanent. Keep the file name. If a rename is truly necessary, add a redirect in `redirects` in [next.config.js](../../next.config.js) and keep the slug in the target. The body links inside other concepts also point at the old path, and `content:validate` will report them as broken. Fix those links, or the validator will fail the build.
 
 ### Use-case categories
 
@@ -147,13 +161,15 @@ bun run agent:audit -- --base https://psd401.ai
 
 `links:audit` reads the pre-redesign content tree from git at the pinned baseline `e776864`. It refuses to run if that ref is missing the required directories, so the checkout needs full history, which CI provides with `fetch-depth: 0`. A 200 passes. A 3xx passes only if it resolves to a 200. Any other status fails, and the audit exits non-zero. The five printable OAD URLs are part of this list.
 
-`agent:audit` checks markdown negotiation over real HTTP. It confirms that `Vary: Accept` is present, that the markdown body matches the `.md` source, that browsers still get HTML, that a redirected old URL negotiates after the redirect, that missing URLs return markdown 404s, and that the trust pages appear in the sitemap. It also requests `/okf/index.md`. CI runs both audits after `bun run build`, starting the server in the background ([ci.yml](../../.github/workflows/ci.yml)). See [CI and deploy](../operations/ci-and-deploy.md) for the surrounding pipeline.
+`agent:audit` checks markdown negotiation over real HTTP. It confirms that `Vary: Accept` is present, that the markdown body matches the `.md` source, that browsers still get HTML, that a redirected old URL negotiates after the redirect, that missing URLs return markdown 404s, and that the trust pages appear in the sitemap. It also requests `/okf/index.md`.
+
+CI runs these checks in [ci.yml](../../.github/workflows/ci.yml). The workflow runs only on pull requests that target `main`, and it is read-only. Its steps run in this order: `content:validate`, the Field Notes self-test, `type-check`, `lint` and `build`. The last step, **Audit redirects**, starts `bun run start` in the background, polls `http://localhost:3000/` up to 60 times at one-second intervals, runs `links:audit && agent:audit`, then stops the server and exits with the audit status. The checkout uses `fetch-depth: 0` because `links:audit` reads the pinned baseline commit, and a shallow clone would make the audit fail. See [CI and deploy](../operations/ci-and-deploy.md) for the surrounding pipeline.
 
 ## Caveats
 
 - **The redirect comment overstates coverage.** The comment in `next.config.js` says that adding a redirect means the audit covers it automatically. `links-audit.ts` does not read `next.config.js`. Its URL list is the pre-redesign baseline plus a hard-coded set of new surfaces, so a new redirect source is covered only when you add it to that list by hand.
 - **`STATIC_ROUTES` is not audited.** Neither audit reads it. `agent:audit` checks only that the three trust pages are in the sitemap.
-- **The raw-markdown route is absent from this checkout.** The `.md` rewrites and the negotiated `Accept: text/markdown` rules send requests to `/okf/...`. In the checkout reviewed here, `src/app/okf/` contains only [page.tsx](../../src/app/okf/page.tsx), and the catch-all `[...path]` route is not present. `agent:audit` requests `/okf/index.md`, so markdown checks depend on that route being restored. Confirm it exists before you rely on a markdown result.
+- **The raw-markdown route is absent from this checkout.** The `.md` rewrites and the negotiated `Accept: text/markdown` rules send requests to `/okf/...`. In the checkout reviewed here, `src/app/okf/` contains only [page.tsx](../../src/app/okf/page.tsx), and the catch-all `[...path]` route is not present. `agent:audit` requests `/okf/index.md`, and `links:audit` lists `/okf` and `/okf/index.md` among the new-surface URLs, so both audits depend on that route being restored. Confirm it exists before you rely on a markdown result.
 - **`resource` and file location can drift.** No check compares them. Compare the two by hand when you move a file.
 
 ## Related pages

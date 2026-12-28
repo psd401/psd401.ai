@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b4719ccb50a2dcd421bdbc1a08cb6b0669255e5bfa837a8df01ebc309912dab4",
+  "pageVersion": "sha256:f2d96f5a284ff04d402bc16efc7f5798323f491e82c933c17ce10268f8ed84b4",
   "claims": [
     {
       "id": "claim_97dd6de0013b4c1fbccd08d90c50c619",
@@ -12,7 +12,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -58,11 +58,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://scripts/field-notes-selftest.ts",
@@ -76,7 +76,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         }
       ]
     },
@@ -96,7 +96,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml",
-          "version": "repo-file-v1:sha256:ab74352736092ca956665db270f8986a6b847afa1fa8de799012278508d9469f"
+          "version": "repo-file-v1:sha256:6f024c9f1d948dd6ab3955549d8813d18718dde3939518a3e608e1d833f53acb"
         },
         {
           "resource": "repo://scripts/links-audit.ts#L1-L40",
@@ -252,7 +252,7 @@
         },
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         },
         {
           "resource": "repo://scripts/content-new.ts#L198-L198",
@@ -286,7 +286,7 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:869990532852b4ff285fda7ef7bca38a953a5656b2693aef8f54aff412dfa62e"
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
         }
       ]
     },
@@ -299,10 +299,68 @@
           "version": "repo-file-v1:sha256:142f16b030efa634ba028f0e65fe89790c7c55bcffc4d7e1213ebfa51c6454a1"
         }
       ]
+    },
+    {
+      "id": "claim_747af9e45f544564960431bdcc64ccb2",
+      "statement": "The psd401.ai site pins next exactly at 16.5.1 in package.json, while the AWS SDK client packages use caret ranges (^3.1189.0), so Next.js upgrades are deliberate pin changes while SDK updates resolve within the caret range and the committed bun.lock.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_956186ef4b5244a983bfef13b553c054",
+      "statement": "The psd-ci.yml workflow delegates to a PSD401 organisation reusable workflow pinned to a commit on every pull_request, passing node-version 24, typecheck-command bun run type-check, and test-command bun run content:validate && bun run field-notes:selftest, because the repository has no test script.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:6c82d6ae84783ae6efef4bfa803db1ab1a1c9d42e384b674b1b53ed9a1bf96b2"
+        },
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:81df46791306a34917fbfa85beb7810b26e10d31d0803327b6a41b65592747d4"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4cbae162cd84b67b7756961e1bf9de3",
+      "statement": "The openwiki-update.yml workflow regenerates this wiki by calling a PSD401 reusable OpenWiki workflow on pushes to main, on a weekly cron and on manual dispatch, with contents and pull-request write permissions granted by the caller and a concurrency group that cancels superseded runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:a08b8adb1a9a64173e03871f4a6cf05ce6c4fae82b989de27d0e0767d1c9ccaa"
+        }
+      ]
+    },
+    {
+      "id": "claim_349831e6af774cd9acd97f65099d4819",
+      "statement": "The Next.js rewrites in next.config.js send /<dir>/<slug>.md and Accept: text/markdown requests to /okf/... raw-bundle paths, and unmatched markdown-accepting requests fall back to /markdown/not-found, but the catch-all handler src/app/okf/[...path]/route.ts that the /okf/... targets need is absent from the working tree; src/app/okf contains only page.tsx.",
+      "evidence": [
+        {
+          "resource": "repo://next.config.js#L92-L130",
+          "version": "repo-lines-v1:sha256:d8d044e5b48cf96f011c3a97ea06af8aa511ec1ab87aa1fd0c5e210f97e5e4c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMjViZDMwYmU2YzI1YjFmYjQ2YzQ0NmNmNDAyNmQ3MzRjYmE1ZTE5ZTcxMDA3MDhiYWQxNDA5YTcxMGQ4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYTE4NmM5NjE4Nzk2OTg1MTZjNDY5ODBjYjVhMjY4YjA3MjUwMWIzMmI3ZWNmYjY2Mjk1YmMzMWYyODY1ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwOTcwNWUzZDVkODlhNjVjMmU3ZTRkYWI3YmE2MzY0NWYyZDg5NDY1MmRhMTE4OWExN2I0YjRjNmY1NWM0NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjNTk3MTAzNTU0MTYyNTY0ODQxMGQ1MjE5YjNkMzVkOGY1ZjhmZGU0ZWI4Mzg4Y2M0MjI1NGRlOGVjMTc2NWUifQ"
+        },
+        {
+          "resource": "repo://src/app/okf/page.tsx",
+          "version": "repo-file-v1:sha256:55adc70d72c286e4d5d7dd97be6432044c0cc78b8895868e91e8f3907cda184b"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ac743bf647c45c4a6d6eda672f6f9a9",
+      "statement": "The Amplify build spec in amplify.yml installs Node 24 and bun 1.2.23, installs dependencies with bun install --frozen-lockfile, runs bun run build, and publishes the .next directory, so the repository's build spec, not the Amplify console, defines the production build.",
+      "evidence": [
+        {
+          "resource": "repo://amplify.yml",
+          "version": "repo-file-v1:sha256:18c104bedd83d98af09dd5a8321a8a9c53fdc728466f3e45665cb7fd2051e5d1"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:20:01.091Z"
+    "at": "2026-12-28T08:16:13.397Z"
   }
 }
